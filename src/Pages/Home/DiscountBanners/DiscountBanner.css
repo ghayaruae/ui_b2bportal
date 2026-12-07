@@ -7,7 +7,7 @@
 
 .side-unit {
   position: fixed;
-  bottom: 0;
+  bottom: 50px;
   left: calc(-1 * min(500px, calc(100vw - 72px)));
   display: flex;
   align-items: flex-end;
