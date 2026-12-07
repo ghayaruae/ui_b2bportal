@@ -8,16 +8,13 @@
 }
 
 /* =========================================
-   LOGO BAR  (always visible – logo is
-   pinned to the exact horizontal center
-   of the browser viewport)
+   LOGO BAR
 ========================================= */
 
 .ghx-logo-bar {
   position: relative;
   width: 100%;
   background: #fff;
-  border-bottom: 1px solid #e8e8e8;
   overflow: hidden;
 }
 
@@ -43,9 +40,10 @@
 
 .ghx-top-wrapper {
   width: 100%;
-  padding: 7px 10px 7px 0;
+  padding: 7px 10px;
   background: #fff;
   border-bottom: 1px solid #e8e8e8;
+  overflow: visible;
 }
 
 .ghx-top-content {
@@ -53,21 +51,28 @@
   min-height: 58px;
 
   display: grid;
-  grid-template-columns: auto minmax(180px, 1fr) auto auto auto;
+
+  /* LEFT | CENTER | RIGHT */
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(300px, 550px)
+    minmax(0, 1fr);
 
   align-items: center;
   column-gap: 20px;
 }
 
 /* =========================================
-   BRAND (now only holds the vehicle toggle)
+   LEFT - VEHICLE SELECTION
 ========================================= */
 
 .ghx-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  justify-content: flex-start;
 
+  gap: 11px;
+  min-width: 0;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -88,8 +93,10 @@
   color: #17352b;
   height: 60px;
   padding-top: 0 !important;
+
   display: flex;
   align-items: center;
+
   border-bottom: 1px solid #eeeeee;
   border-top: 1px solid #f5f5f5;
   overflow: hidden;
@@ -122,6 +129,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+
   color: #17352b;
   font-size: 13px;
   font-weight: 700;
@@ -141,6 +149,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+
   text-decoration: none !important;
   transition: all 0.2s ease;
 }
@@ -154,9 +163,12 @@
 .gh-marquee-discount {
   background: #fff0f0;
   color: #cc000b;
+
   border: 1px solid #ffd6d6;
   border-radius: 20px;
+
   padding: 3px 9px;
+
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.3px;
@@ -182,6 +194,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -227,36 +240,41 @@
 }
 
 /* =========================================
-   SEARCH & VEHICLE TOGGLE
+   CENTER - SEARCH BAR
 ========================================= */
 
 .ghx-search-section {
   display: flex;
   align-items: center;
-  gap: 0px;
+  justify-content: center;
+
   width: 100%;
   min-width: 0;
 }
 
 .ghx-search-wrapper {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   max-width: 550px;
-  margin: 0;
+  min-width: 0;
+
+  margin: 0 auto;
   padding: 0;
 }
+
+/* =========================================
+   VEHICLE TOGGLE
+========================================= */
 
 .ghx-vehicle-toggle {
   display: flex;
   align-items: center;
   gap: 8px;
+
   flex-shrink: 0;
   z-index: 2;
 }
 
-/* -------------------------------------------------
-   IMAGE-BASED VEHICLE BUTTONS (Car / Truck)
-------------------------------------------------- */
+/* IMAGE BASED VEHICLE BUTTONS */
 
 .ghx-vehicle-img-btn {
   display: flex;
@@ -269,6 +287,7 @@
 
   background: transparent;
   border: none;
+
   cursor: pointer;
   flex-shrink: 0;
   outline: none;
@@ -278,6 +297,7 @@
   display: block;
   height: 100%;
   width: auto;
+
   object-fit: contain;
   pointer-events: none;
   user-select: none;
@@ -289,7 +309,8 @@
   border-radius: 4px;
 }
 
-/* Mobile toggle adjustments */
+/* MOBILE VEHICLE TOGGLE */
+
 .ghx-sidebar-search .ghx-vehicle-toggle {
   margin-top: 12px;
   margin-left: 0;
@@ -308,13 +329,24 @@
 }
 
 /* =========================================
-   USER OPTIONS
+   RIGHT - USER OPTIONS
 ========================================= */
+
+.ghx-user-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 15px;
+  min-width: 0;
+  white-space: nowrap;
+}
 
 .ghx-user-option {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+
   gap: 9px;
 
   flex-shrink: 0;
@@ -471,13 +503,9 @@
   transform: translateY(-2px);
 }
 
-/* Click animation */
-
 .ghx-navigation-item:active {
   transform: scale(0.94);
 }
-
-/* Keyboard focus */
 
 .ghx-navigation-item:focus-visible {
   outline: 2px solid #cc000b;
@@ -491,8 +519,10 @@
 
 .ghx-special-offer-item {
   animation: pulseSpecialOfferScale 1.8s infinite ease-in-out;
+
   border-radius: 6px;
   z-index: 2;
+
   border-right: 1px solid transparent !important;
   background-color: transparent !important;
 }
@@ -500,12 +530,16 @@
 .ghx-special-offer-item i,
 .ghx-special-offer-item span {
   display: inline-block;
+
   background: linear-gradient(90deg, #e3000f, #172433, #e3000f);
   background-size: 200% auto;
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+
   color: transparent;
+
   animation: specialOfferGradient 2.5s linear infinite;
   font-weight: 900;
 }
@@ -515,6 +549,7 @@
   100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.08);
   }
@@ -524,6 +559,7 @@
   0% {
     background-position: 0% center;
   }
+
   100% {
     background-position: -200% center;
   }
@@ -740,7 +776,7 @@
   }
 }
 
-/* Drawer header */
+/* DRAWER HEADER */
 
 .ghx-sidebar-head {
   flex-shrink: 0;
@@ -791,7 +827,7 @@
   color: #fff;
 }
 
-/* Drawer body */
+/* DRAWER BODY */
 
 .ghx-sidebar-body {
   flex: 1;
@@ -809,7 +845,7 @@
   width: 100%;
 }
 
-/* Drawer groups */
+/* DRAWER GROUPS */
 
 .ghx-sidebar-group {
   padding: 6px 0;
@@ -820,7 +856,7 @@
   border-bottom: none;
 }
 
-/* Drawer items */
+/* DRAWER ITEMS */
 
 .ghx-sidebar-item {
   display: flex;
@@ -900,7 +936,7 @@
   transform: rotate(180deg);
 }
 
-/* Drawer actions */
+/* DRAWER ACTIONS */
 
 .ghx-sidebar-actions {
   display: flex;
@@ -960,17 +996,26 @@
    LARGE LAPTOP
 ========================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1200px) and (min-width: 992px) {
   .ghx-top-content {
-    column-gap: 10px;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(220px, 450px)
+      minmax(0, 1fr);
+
+    column-gap: 12px;
   }
 
   .ghx-brand {
     gap: 8px;
   }
 
-  .ghx-brand > span {
-    font-size: 10px;
+  .ghx-vehicle-img-btn {
+    height: 34px;
+  }
+
+  .ghx-user-options {
+    gap: 9px;
   }
 
   .ghx-user-option {
@@ -978,7 +1023,7 @@
   }
 
   .ghx-user-option > i {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .ghx-user-details strong {
@@ -1004,7 +1049,15 @@
 }
 
 /* =========================================
-   TABLET / MOBILE  →  MOBILE BAR + DRAWER
+   RTL SUPPORT
+========================================= */
+
+.ghx-header[dir="rtl"] .ghx-user-options {
+  direction: rtl;
+}
+
+/* =========================================
+   TABLET / MOBILE
 ========================================= */
 
 @media (max-width: 991px) {
@@ -1029,14 +1082,13 @@
     border-bottom: 1px solid #e8e8e8;
   }
 
-  /* With only hamburger + cart inside the bar,
-     force the cart into the 3rd (right-most) column */
   .ghx-mobile-cart {
     grid-column: 3;
   }
 }
 
-/* Sidebar is a mobile-only pattern */
+/* SIDEBAR IS MOBILE ONLY */
+
 @media (min-width: 992px) {
   .ghx-sidebar-overlay,
   .ghx-sidebar {

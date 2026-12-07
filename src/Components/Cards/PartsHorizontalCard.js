@@ -671,7 +671,7 @@ const PartsHorizontalCard = ({
             qty > 0 && price > 0 && (currency || "").toLowerCase() !== "usd" &&
 
             <tr>
-              <td colSpan={7}>
+              <td colSpan={8}>
                 <HorizontalDeliveryDaysComponent
                   stock_delivery_days={stock_delivery_days}
                   business_delivery_days={business_delivery_days}
