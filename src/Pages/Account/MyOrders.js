@@ -320,7 +320,7 @@ const MyOrders = () => {
                         <div className="container-fluid account-container custom-account-container">
                             <div className="row">
                                 <AccountSiderBar />
-                                <div className="col-12 col-lg-9 order-lg-last order-1 tab-content">
+                                <div className="col-12 col-lg-12 order-lg-last order-1 tab-content">
                                     <div className="tab-pane fade show active" id="address" role="tabpanel">
                                         <div className="order-content">
                                             <div style={{
