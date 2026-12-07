@@ -1,3 +1,4 @@
+
 name: Build and Deploy React App
 
 on:
@@ -49,74 +50,34 @@ jobs:
             exit 1
           fi
 
-          mv build uae-build
-
           echo "✅ UAE build completed"
 
       # =====================================================
-      # 5. Build KSA
+      # 5. Verify UAE build
       # =====================================================
-      - name: Build KSA
-        run: |
-          CI=false npm run build:ksa
-
-          if [ ! -d "build" ]; then
-            echo "❌ KSA build directory not found"
-            exit 1
-          fi
-
-          if [ ! -f "build/index.html" ]; then
-            echo "❌ KSA build/index.html not found"
-            exit 1
-          fi
-
-          mv build ksa-build
-
-          echo "✅ KSA build completed"
-
-      # =====================================================
-      # 6. Verify both builds
-      # =====================================================
-      - name: Verify builds
+      - name: Verify UAE build
         run: |
           echo "===== UAE BUILD ====="
-          ls -la uae-build
-
-          echo "===== KSA BUILD ====="
-          ls -la ksa-build
+          ls -la build
 
       # =====================================================
-      # 7. Deploy UAE
+      # 6. Deploy UAE
       # =====================================================
       - name: Deploy UAE
         uses: burnett01/rsync-deployments@5.2
         with:
           switches: -avz --delete --omit-dir-times --no-g
-          path: uae-build/
+          path: build/
           remote_path: /opt/uae/apps/ui_b2bportal/build/
           remote_host: ${{ secrets.DEPLOY_HOST }}
           remote_user: ${{ secrets.DEPLOY_USER }}
           remote_key: ${{ secrets.DEPLOY_KEY }}
 
       # =====================================================
-      # 8. Deploy KSA
-      # =====================================================
-      - name: Deploy KSA
-        uses: burnett01/rsync-deployments@5.2
-        with:
-          switches: -avz --delete --omit-dir-times --no-g
-          path: ksa-build/
-          remote_path: /opt/ksa/apps/ksa_ui_b2bportal/build/
-          remote_host: ${{ secrets.DEPLOY_HOST }}
-          remote_user: ${{ secrets.DEPLOY_USER }}
-          remote_key: ${{ secrets.DEPLOY_KEY }}
-
-      # =====================================================
-      # 9. Deployment completed
+      # 7. Deployment completed
       # =====================================================
       - name: Deployment completed
         run: |
           echo "========================================"
           echo "✅ UAE deployment completed"
-          echo "✅ KSA deployment completed"
           echo "========================================"
