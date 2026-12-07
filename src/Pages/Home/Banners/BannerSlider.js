@@ -869,8 +869,7 @@ const BannerSlider = ({
         }
     };
 
-    const getVehicleID = (vehicle) =>
-        isTruck
+    const getVehicleID = (vehicle) => isTruck
             ? vehicle?.CV_ID || vehicle?.PC_ID
             : vehicle?.PC_ID;
 
@@ -1392,7 +1391,7 @@ const BannerSlider = ({
                     window.location.href = `/Car-Brands/${e.label}`;
                 }
             }}
-            placeholder={GetPlaceHolder("MAKE") ?? t("Car Make")}
+            placeholder={GetPlaceHolder("MAKE") ?? isTruck ?  t("Truck Make") :t("Car Make")}
             value={
                 selectedCarMake
                     ? makes?.find(
@@ -1423,7 +1422,7 @@ const BannerSlider = ({
                 setSelectedVehicleID(null);
                 setSeries([]);
             }}
-            placeholder={GetPlaceHolder("MODEL") ?? t("Car Model")}
+            placeholder={GetPlaceHolder("MODEL") ?? isTruck  ?  t("Truck Model") : t("Car Model")}
             value={
                 models?.find(
                     (item) =>
@@ -1450,7 +1449,7 @@ const BannerSlider = ({
             onChange={(e) => {
                 setSelectedVehicleID(e ? e.value : null);
             }}
-            placeholder={GetPlaceHolder("SERIES") ?? t("Car Series")}
+            placeholder={GetPlaceHolder("SERIES") ?? isTruck ? t("Truck Series") : t("Car Series")}
             value={
                 selectedVehicleID
                     ? series.find(
