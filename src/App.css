@@ -509,3 +509,34 @@
   opacity: 1 !important;
   filter: none !important;
 }
+
+
+
+.product-details {
+  width: 450px;
+  min-width: 450px;
+  max-width: 450px;
+}
+
+
+.product-title {
+  width: 440px;
+  min-width: 440px;
+  max-width: 440px;
+
+  margin-right: 5px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.product-title a {
+  display: block;
+  width: 100%;
+
+  text-decoration: none;
+  color: inherit;
+
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}

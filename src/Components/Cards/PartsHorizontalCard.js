@@ -324,36 +324,6 @@ const PartsHorizontalCard = ({
     "MXO5W30LSB1DFS",
   ].includes(number?.toString().trim().toUpperCase());
 
-  // const productTitle = [
-  //   title,
-
-  //   batteryVoltage &&
-  //     !titleLower.includes(`${batteryVoltage.toLowerCase()}v`)
-  //     ? `${batteryVoltage}V`
-  //     : null,
-
-  //   batteryCapacity &&
-  //     !titleLower.includes(`${batteryCapacity.toLowerCase()}ah`)
-  //     ? `${batteryCapacity}Ah`
-  //     : null,
-
-  //   oilLubesSAE &&
-  //     !titleLower.includes(`${oilLubesSAE.toLowerCase()}v`)
-  //     ? `${oilLubesSAE}`
-  //     : null,
-
-  //   oilLubesCapacity &&
-  //     !titleLower.includes(`${oilLubesCapacity.toLowerCase()}l`)
-  //     ? `${oilLubesCapacity}`
-  //     : null,
-
-  //   hidePartNumber ? null : number,
-
-  //   brand
-  // ]
-  //   .filter(Boolean)
-  //   .join(" ") || `${title} - ${brand}`;
-
   const productTitle = [
     title,
     batteryVoltage && batteryCapacity
@@ -438,36 +408,16 @@ const PartsHorizontalCard = ({
 
     <div className="product-details responsive-width-part-desc" style={{ minHeight: '300px' }} >
 
-      <h3 className="product-title">
-        <NavLink
-          onClick={saveScrollPosition}
-          to={partURL}
-        >
-          {productTitle}
-        </NavLink>
-      </h3>
+     
+    <h3 className="product-title">
+      <NavLink
+      onClick={saveScrollPosition}
+      to={partURL}
+      >
+      {productTitle}
+    </NavLink>
+  </h3>
 
-      <style>
-        {
-          `
-          .product-title {
-  margin: 0;
-  line-height: 1.4;
-}
-
-.product-title a {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-
-  /* Text wrap */
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-          `
-        }
-      </style>
 
       <div className="ratings-container" style={{ margin: 0 }}>
 
