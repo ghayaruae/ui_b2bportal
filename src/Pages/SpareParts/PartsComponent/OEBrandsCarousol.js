@@ -27,27 +27,6 @@ const OEBrandsCarousol = ({
 
     const brands = brandsData || [];
 
-    // const toggleBrand = (brandName) => {
-    //     let updated;
-
-    //     if (selectedBrands.includes(brandName)) {
-    //         updated = selectedBrands.filter((b) => b !== brandName);
-    //     } else {
-    //         updated = [...selectedBrands, brandName];
-    //     }
-
-    //     setSelectedBrands(updated);
-    //     setSelectedOEBrandsArray(updated);
-
-    //     setPage(1);
-    //     setAFMSelectedBrands([]);
-    //     setSelectedBrandsArray([]);
-    //     setSelectedBrandTags([]);
-
-    //     window.scrollTo({ top: 0, behavior: "smooth" });
-    // };
-
-
     const toggleBrand = (brandName) => {
         const updated = selectedBrands.includes(brandName)
             ? selectedBrands.filter((brand) => brand !== brandName)
@@ -106,7 +85,8 @@ const OEBrandsCarousol = ({
                         position: "absolute",
                         right: 0,
                         top: "8px",
-                        // marginRight: "-30px",
+                        // marginRight: "-18px",
+                        marginRight: "-10px",
                     }}
                     className="btn btn-outline-dark btn-sm"
                     onClick={next}

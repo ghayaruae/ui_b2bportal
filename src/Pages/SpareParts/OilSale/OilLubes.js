@@ -1341,7 +1341,7 @@ const OilLubes = () => {
                 </div>
             ) : (
                 <div
-                    className="header-bottom main-container"
+                    className="header-bottom"
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",
                         marginBottom: "10px",
@@ -1476,11 +1476,7 @@ const OilLubes = () => {
                                                 ></div>
 
                                                 <div
-                                                    className={
-                                                        isSticky
-                                                            ? "col-12 col-md-8"
-                                                            : ""
-                                                    }
+                                                    className={isSticky ? "col-12 col-md-8": ""}
                                                 >
                                                     <div
                                                         className={
@@ -1489,8 +1485,7 @@ const OilLubes = () => {
                                                                 : ""
                                                         }
                                                     >
-                                                        {afmBrands.length >
-                                                            0 && (
+                                                        {afmBrands.length > 0 && (
                                                                 <BrandsOptions />
                                                             )}
                                                     </div>
