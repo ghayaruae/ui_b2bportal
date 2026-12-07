@@ -67,7 +67,7 @@
 .gh-marquee-header {
   background: #ffffff;
   color: #17352b;
-  height: 45px;
+  height: 60px;
   padding-top: 0 !important;
   display: flex;
   align-items: center;
@@ -208,17 +208,85 @@
 }
 
 /* =========================================
-   SEARCH
+   SEARCH & VEHICLE TOGGLE
 ========================================= */
 
-.ghx-search-wrapper {
+.ghx-search-section {
+  display: flex;
+  align-items: center;
+  gap: 0px;
   width: 100%;
   min-width: 0;
-  margin-left: 12px;
 }
 
-.ghx-search-wrapper > * {
+.ghx-search-wrapper {
+  flex: 1;
+  min-width: 0;
+  max-width: 550px; /* Search bar ki width choti karne ke liye */
+  margin: 0;
+  padding: 0;
+}
+
+.ghx-vehicle-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-right: 25px; /* Right side ke section se spacing ke liye */
+  z-index: 2;
+}
+
+/* -------------------------------------------------
+   IMAGE-BASED VEHICLE BUTTONS (Car / Truck)
+------------------------------------------------- */
+
+.ghx-vehicle-img-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 38px;
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.ghx-vehicle-img-btn img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghx-vehicle-img-btn:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Mobile toggle adjustments */
+.ghx-sidebar-search .ghx-vehicle-toggle {
+  margin-top: 12px;
+  margin-left: 0;
+  margin-right: 0;
   width: 100%;
+}
+
+.ghx-sidebar-search .ghx-vehicle-img-btn {
+  flex: 1;
+  height: 42px;
+}
+
+.ghx-sidebar-search .ghx-vehicle-img-btn img {
+  height: 100%;
+  width: auto;
 }
 
 /* =========================================
@@ -320,7 +388,7 @@
   display: grid;
 
   grid-template-columns:
-    repeat(8, minmax(0, 1fr))
+    repeat(6, minmax(0, 1fr))
     140px
     145px;
 
@@ -385,76 +453,6 @@
   transform: translateY(-2px);
 }
 
-/* =========================================
-   CARS & TRUCKS ACTIVE STATE
-========================================= */
-
-.ghx-navigation-item.active {
-  color: #cc000b;
-  background: #fff7f7;
-  border-radius: 6px;
-  font-weight: 800;
-}
-
-.ghx-navigation-item.active i {
-  color: #cc000b;
-  animation: vehicleIconActive 0.45s ease;
-}
-
-.ghx-navigation-item.active span {
-  color: #cc000b;
-  letter-spacing: 0.3px;
-}
-
-/* Animated underline */
-
-.ghx-navigation-item.active::after {
-  content: "";
-  position: absolute;
-
-  bottom: -1px;
-  left: 50%;
-
-  width: 65%;
-  height: 3px;
-
-  background: #cc000b;
-  border-radius: 10px;
-
-  transform: translateX(-50%) scaleX(1);
-  transform-origin: center;
-
-  animation: vehicleIndicator 0.35s ease;
-}
-
-/* Vehicle icon animation */
-
-@keyframes vehicleIconActive {
-  0% {
-    transform: scale(0.8) translateY(2px);
-  }
-
-  60% {
-    transform: scale(1.18) translateY(-2px);
-  }
-
-  100% {
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Underline animation */
-
-@keyframes vehicleIndicator {
-  0% {
-    transform: translateX(-50%) scaleX(0);
-  }
-
-  100% {
-    transform: translateX(-50%) scaleX(1);
-  }
-}
-
 /* Click animation */
 
 .ghx-navigation-item:active {
@@ -467,6 +465,50 @@
   outline: 2px solid #cc000b;
   outline-offset: 3px;
   border-radius: 5px;
+}
+
+/* =========================================
+   SPECIAL OFFERS ANIMATION
+========================================= */
+
+.ghx-special-offer-item {
+  animation: pulseSpecialOfferScale 1.8s infinite ease-in-out;
+  border-radius: 6px;
+  z-index: 2;
+  border-right: 1px solid transparent !important;
+  background-color: transparent !important;
+}
+
+.ghx-special-offer-item i,
+.ghx-special-offer-item span {
+  display: inline-block;
+  background: linear-gradient(90deg, #e3000f, #172433, #e3000f);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: specialOfferGradient 2.5s linear infinite;
+  font-weight: 900;
+}
+
+@keyframes pulseSpecialOfferScale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes specialOfferGradient {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
 }
 
 /* =========================================
@@ -544,7 +586,6 @@
 
 /* =========================================
    MOBILE TOP BAR
-   (hidden on desktop)
 ========================================= */
 
 .ghx-mobile-bar {
@@ -930,10 +971,6 @@
     font-size: 10px;
   }
 
-  .ghx-search-wrapper {
-    margin-left: 5px;
-  }
-
   .ghx-user-option {
     gap: 6px;
   }
@@ -952,7 +989,7 @@
 
   .ghx-navigation-content {
     grid-template-columns:
-      repeat(8, minmax(0, 1fr))
+      repeat(6, minmax(0, 1fr))
       125px
       130px;
 
@@ -969,19 +1006,16 @@
 ========================================= */
 
 @media (max-width: 991px) {
-  /* Header becomes a clean full-width strip */
   .ghx-header {
     padding-left: 0;
     padding-right: 0;
   }
 
-  /* Hide desktop header pieces */
   .ghx-top-wrapper,
   .ghx-navigation {
     display: none;
   }
 
-  /* Show mobile bar */
   .ghx-mobile-bar {
     display: grid;
     grid-template-columns: 44px 1fr 44px;
@@ -1057,13 +1091,15 @@
 @media (prefers-reduced-motion: reduce) {
   .ghx-navigation-item,
   .ghx-navigation-item i,
-  .ghx-navigation-item span {
+  .ghx-navigation-item span,
+  .ghx-special-offer-item,
+  .ghx-special-offer-item i,
+  .ghx-special-offer-item span {
     transition: none;
     animation: none;
-  }
-
-  .ghx-navigation-item.active::after {
-    animation: none;
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: #171717;
   }
 
   .ghx-sidebar,

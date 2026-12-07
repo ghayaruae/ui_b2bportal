@@ -1341,7 +1341,7 @@ const OilLubes = () => {
                 </div>
             ) : (
                 <div
-                    className="header-bottom"
+                    className="header-bottom main-container"
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",
                         marginBottom: "10px",

@@ -745,15 +745,6 @@ const PartsHorizontalCard = ({
                     >
                       <i className="fas fa-cart-plus mr-2"></i>{t('buy')}
                     </button>
-                    {/* <button
-                    onClick={isFavorite ? handleRemoveFromFavorite : handleAddToFavorite}
-                    className={`btn mt-1 add-cart  ${isFavorite ? 'btn-danger' : 'btn-outline-danger'}`} 
-                    
-                    title={t('add_to_favorite')}
-                    style={{ marginLeft: '8px' }}
-                  >
-                    <i className="fas fa-heart"></i>
-                  </button> */}
                   </>
                 }
               </td>
@@ -763,7 +754,7 @@ const PartsHorizontalCard = ({
           {qty > 0 && price > 0 &&
             <tr>
               <td colSpan={3}>
-                <div className=" mt-2 text-left" style={{ cursor: 'pointer' }} onClick={() => isFavorite ? handleRemoveToFavorite() : handleAddToFavorite()}>
+                <div className="mt-1 text-left" style={{ cursor: 'pointer' }} onClick={() => isFavorite ? handleRemoveToFavorite() : handleAddToFavorite()}>
                   <i className={`isFavorite ${isFavorite ? 'fas' : 'far'} fa-heart favHeart ${isFavorite ? 'active' : ''}`} style={{ fontSize: '18px' }} ></i> <span style={{ fontSize: '14px', fontWeight: '500', paddingBottom: '2px' }}>{t('add_to_wishlist')}</span>
                 </div>
               </td>
@@ -777,7 +768,7 @@ const PartsHorizontalCard = ({
               title={SUP_WARRANTY}
               style={{
                 width: '100px',
-                marginTop: "10px"
+                marginTop: "0px"
               }}
             />
           }

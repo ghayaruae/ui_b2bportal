@@ -3,76 +3,381 @@
 ========================================= */
 
 .ghx-header {
+  width: 100%;
+  padding: 0;
   background: #fff;
   font-family: Arial, sans-serif;
+  position: relative;
+  z-index: 100;
+}
+
+.ghx-header * {
+  box-sizing: border-box;
 }
 
 /* =========================================
-   TOP HEADER
+   DESKTOP TOP HEADER
 ========================================= */
 
 .ghx-top-wrapper {
   width: 100%;
-  padding: 7px 10px 7px 0;
+  padding: 10px 15px;
   background: #fff;
   border-bottom: 1px solid #e8e8e8;
 }
 
-.ghx-top-content {
+.ghx-top-wrapper > .ghx-logo-row,
+.ghx-top-wrapper > .ghx-top-content {
   width: 100%;
-  min-height: 58px;
-
-  display: grid;
-  grid-template-columns: auto minmax(180px, 1fr) auto auto auto;
-
-  align-items: center;
-  column-gap: 20px;
 }
 
 /* =========================================
-   BRAND / LOGO
+   LOGO ROW - TOP CENTER
 ========================================= */
 
-.ghx-brand {
+.ghx-logo-row {
   display: flex;
   align-items: center;
-  gap: 11px;
+  justify-content: center;
+  width: 100%;
+  padding: 2px 0 12px;
+}
 
-  flex-shrink: 0;
+.ghx-center-logo {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 210px;
+  object-fit: contain;
   cursor: pointer;
+}
+
+/* =========================================
+   SECOND ROW
+   VEHICLE | SEARCH | USER OPTIONS
+========================================= */
+
+.ghx-top-content {
+  width: 100%;
+  min-height: 52px;
+
+  display: grid;
+  grid-template-columns:
+    minmax(125px, 0.75fr)
+    minmax(250px, 1.5fr)
+    minmax(280px, 1fr);
+
+  align-items: center;
+  column-gap: 18px;
+}
+
+/* =========================================
+   VEHICLE SECTION
+========================================= */
+
+.ghx-top-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.ghx-vehicle-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.ghx-vehicle-img-btn {
+  width: auto;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  background: transparent;
+  border: 0;
+  outline: none;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ghx-vehicle-img-btn img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghx-vehicle-img-btn:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.ghx-center-search {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ghx-center-search > * {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   RIGHT USER OPTIONS
+========================================= */
+
+.ghx-top-right {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 15px;
   white-space: nowrap;
 }
 
-.ghx-brand img {
-  display: block;
-  width: auto;
-  max-width: 225px;
-  height: 48px;
-  object-fit: contain;
-}
+.ghx-user-option {
+  position: relative;
 
-.ghx-brand-divider {
-  width: 1px;
-  height: 30px;
-  flex-shrink: 0;
-  background: #dedede;
-}
-
-.ghx-brand > span {
-  font-size: 12px;
-  font-weight: 600;
-  color: #333;
-}
-
-.gh-marquee-header {
-  background: #ffffff;
-  color: #17352b;
-  height: 60px;
-  padding-top: 0 !important;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #eeeeee;
+  justify-content: center;
+
+  gap: 8px;
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.ghx-user-option > i {
+  font-size: 22px;
+  color: #171717;
+}
+
+.ghx-user-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ghx-user-details strong {
+  color: #222;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.ghx-user-details small {
+  color: #555;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.ghx-user-details small i {
+  margin-left: 3px;
+  font-size: 9px;
+}
+
+/* =========================================
+   CART
+========================================= */
+
+.ghx-cart-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.ghx-cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ghx-cart-icon > i {
+  font-size: 25px;
+  color: #171717;
+}
+
+.ghx-cart-icon span {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #cc000b;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+/* =========================================
+   CART DROPDOWN
+========================================= */
+
+.ghx-cart-option .dropdown-content {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 400px;
+  max-width: calc(100vw - 20px);
+
+  padding: 18px;
+
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+
+  z-index: 999999;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+
+  white-space: normal;
+}
+
+.ghx-cart-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.ghx-cart-product img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ghx-cart-product-details {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ghx-cart-product-details strong {
+  font-size: 12px;
+  color: #222;
+}
+
+.ghx-cart-product-details small {
+  color: #888;
+  font-size: 11px;
+}
+
+.ghx-cart-product-details span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ghx-empty-cart {
+  text-align: center;
+  padding: 20px 10px;
+  color: #777;
+  font-size: 14px;
+}
+
+.ghx-out-of-stock {
+  padding: 5px 7px;
+  color: #cc000b;
+  background: #fff0f0;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+.ghx-cart-subtotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+.ghx-checkout-btn,
+.ghx-basket-btn {
+  width: 100%;
+  padding: 11px;
+  margin-top: 7px;
+
+  background: #132530;
+  color: #fff;
+
+  border: 1px solid #132530;
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.ghx-checkout-btn:hover {
+  background: #cc000b;
+  border-color: #cc000b;
+}
+
+.ghx-basket-btn {
+  background: #fff;
+  color: #132530;
+}
+
+.ghx-basket-btn:hover {
+  background: #f5f5f5;
+}
+
+/* =========================================
+   DISCOUNT MARQUEE
+========================================= */
+
+.gh-marquee-header {
+  width: 100%;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 !important;
+
+  background: #fff;
   border-top: 1px solid #f5f5f5;
+  border-bottom: 1px solid #eee;
+
   overflow: hidden;
 }
 
@@ -94,8 +399,8 @@
 .gh-marquee-track {
   display: flex;
   align-items: center;
-  white-space: nowrap;
   flex-shrink: 0;
+  white-space: nowrap;
   padding-right: 30px;
 }
 
@@ -103,10 +408,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-right: 22px;
+
   color: #17352b;
   font-size: 13px;
   font-weight: 700;
-  margin-right: 22px;
 }
 
 .gh-marquee-star {
@@ -123,7 +429,6 @@
   align-items: center;
   gap: 8px;
   text-decoration: none !important;
-  transition: all 0.2s ease;
 }
 
 .gh-marquee-brand {
@@ -133,20 +438,16 @@
 }
 
 .gh-marquee-discount {
+  padding: 3px 9px;
+
   background: #fff0f0;
   color: #cc000b;
+
   border: 1px solid #ffd6d6;
   border-radius: 20px;
-  padding: 3px 9px;
+
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.3px;
-}
-
-.gh-marquee-arrow {
-  color: #cc000b;
-  font-size: 19px;
-  font-weight: 700;
 }
 
 .gh-marquee-item a:hover .gh-marquee-brand {
@@ -155,7 +456,7 @@
 
 .gh-marquee-item a:hover .gh-marquee-discount {
   background: #cc000b;
-  color: #ffffff;
+  color: #fff;
   border-color: #cc000b;
 }
 
@@ -163,212 +464,10 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
-}
-
-@media (max-width: 576px) {
-  .gh-marquee-header {
-    height: 40px;
-  }
-
-  .gh-marquee-title {
-    font-size: 11px;
-    margin-right: 12px;
-    gap: 5px;
-  }
-
-  .gh-marquee-star {
-    font-size: 14px;
-  }
-
-  .gh-marquee-item {
-    margin: 0 9px;
-  }
-
-  .gh-marquee-brand {
-    font-size: 11px;
-  }
-
-  .gh-marquee-discount {
-    font-size: 10px;
-    padding: 3px 7px;
-  }
-
-  .gh-marquee-arrow {
-    font-size: 15px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gh-marquee-content {
-    animation: none;
-  }
-}
-
-/* =========================================
-   SEARCH & VEHICLE TOGGLE
-========================================= */
-
-.ghx-search-section {
-  display: flex;
-  align-items: center;
-  gap: 0px;
-  width: 100%;
-  min-width: 0;
-}
-
-.ghx-search-wrapper {
-  flex: 1;
-  min-width: 0;
-  max-width: 550px; /* Search bar ki width choti karne ke liye */
-  margin: 0;
-  padding: 0;
-}
-
-.ghx-vehicle-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  margin-right: 25px; /* Right side ke section se spacing ke liye */
-  z-index: 2;
-}
-
-/* -------------------------------------------------
-   IMAGE-BASED VEHICLE BUTTONS (Car / Truck)
-------------------------------------------------- */
-
-.ghx-vehicle-img-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  height: 38px;
-  padding: 0;
-  margin: 0;
-
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  flex-shrink: 0;
-  outline: none;
-}
-
-.ghx-vehicle-img-btn img {
-  display: block;
-  height: 100%;
-  width: auto;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-}
-
-.ghx-vehicle-img-btn:focus-visible {
-  outline: 2px solid #cc000b;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Mobile toggle adjustments */
-.ghx-sidebar-search .ghx-vehicle-toggle {
-  margin-top: 12px;
-  margin-left: 0;
-  margin-right: 0;
-  width: 100%;
-}
-
-.ghx-sidebar-search .ghx-vehicle-img-btn {
-  flex: 1;
-  height: 42px;
-}
-
-.ghx-sidebar-search .ghx-vehicle-img-btn img {
-  height: 100%;
-  width: auto;
-}
-
-/* =========================================
-   USER OPTIONS
-========================================= */
-
-.ghx-user-option {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
-
-  flex-shrink: 0;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.ghx-user-option > i {
-  font-size: 24px;
-  color: #171717;
-}
-
-.ghx-user-details {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.ghx-user-details strong {
-  font-size: 11px;
-  font-weight: 700;
-  color: #222;
-  line-height: 16px;
-}
-
-.ghx-user-details small {
-  font-size: 10px;
-  color: #444;
-  line-height: 14px;
-}
-
-.ghx-user-details small i {
-  font-size: 9px;
-  margin-left: 2px;
-}
-
-/* =========================================
-   CART
-========================================= */
-
-.ghx-cart-option {
-  position: relative;
-  justify-self: end;
-}
-
-.ghx-cart-icon {
-  position: relative;
-}
-
-.ghx-cart-icon > i {
-  font-size: 25px;
-  color: #171717;
-}
-
-.ghx-cart-icon span {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-
-  width: 18px;
-  height: 18px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #cc000b;
-  color: #fff;
-
-  font-size: 10px;
-  font-weight: 700;
-  border-radius: 50%;
 }
 
 /* =========================================
@@ -377,7 +476,7 @@
 
 .ghx-navigation {
   width: 100%;
-  padding: 5px 0;
+  padding: 5px 10px;
   background: #fff;
   border-top: 1px solid #eee;
 }
@@ -386,7 +485,6 @@
   width: 100%;
 
   display: grid;
-
   grid-template-columns:
     repeat(6, minmax(0, 1fr))
     140px
@@ -396,13 +494,9 @@
   gap: 8px;
 }
 
-/* =========================================
-   NAVIGATION ITEMS
-========================================= */
-
 .ghx-navigation-item {
-  position: relative;
-  height: 36px;
+  height: 38px;
+  min-width: 0;
 
   display: flex;
   flex-direction: column;
@@ -410,28 +504,20 @@
   justify-content: center;
 
   gap: 2px;
-  min-width: 0;
 
+  color: #171717;
   border-right: 1px solid #dedede;
 
   cursor: pointer;
   white-space: nowrap;
 
-  color: #171717;
-
-  transition:
-    color 0.3s ease,
-    background 0.3s ease,
-    transform 0.25s ease;
+  transition: all 0.25s ease;
 }
 
 .ghx-navigation-item i {
   font-size: 18px;
   line-height: 19px;
-
-  transition:
-    transform 0.3s ease,
-    color 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .ghx-navigation-item span {
@@ -439,10 +525,6 @@
   font-weight: 800;
   line-height: 12px;
   text-align: center;
-
-  transition:
-    color 0.3s ease,
-    letter-spacing 0.3s ease;
 }
 
 .ghx-navigation-item:hover {
@@ -453,43 +535,32 @@
   transform: translateY(-2px);
 }
 
-/* Click animation */
-
-.ghx-navigation-item:active {
-  transform: scale(0.94);
-}
-
-/* Keyboard focus */
-
 .ghx-navigation-item:focus-visible {
   outline: 2px solid #cc000b;
   outline-offset: 3px;
-  border-radius: 5px;
 }
 
 /* =========================================
-   SPECIAL OFFERS ANIMATION
+   SPECIAL OFFERS
 ========================================= */
 
 .ghx-special-offer-item {
+  border-right: 0 !important;
   animation: pulseSpecialOfferScale 1.8s infinite ease-in-out;
-  border-radius: 6px;
-  z-index: 2;
-  border-right: 1px solid transparent !important;
-  background-color: transparent !important;
 }
 
 .ghx-special-offer-item i,
 .ghx-special-offer-item span {
-  display: inline-block;
   background: linear-gradient(90deg, #e3000f, #172433, #e3000f);
+
   background-size: 200% auto;
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: transparent;
-  animation: specialOfferGradient 2.5s linear infinite;
+
   font-weight: 900;
+  animation: specialOfferGradient 2.5s linear infinite;
 }
 
 @keyframes pulseSpecialOfferScale {
@@ -497,6 +568,7 @@
   100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.08);
   }
@@ -506,24 +578,24 @@
   0% {
     background-position: 0% center;
   }
+
   100% {
     background-position: -200% center;
   }
 }
 
 /* =========================================
-   NAVIGATION ACTIONS
+   NAVIGATION ACTION BUTTONS
 ========================================= */
 
 .ghx-navigation-action {
   width: 100%;
-  height: 36px;
+  height: 38px;
   padding: 0 10px;
 
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 7px;
 
   background: #cc000b;
@@ -534,13 +606,11 @@
 
   cursor: pointer;
   white-space: nowrap;
-  text-align: center;
 
   transition: all 0.2s ease;
 }
 
 .ghx-navigation-action i {
-  flex-shrink: 0;
   font-size: 16px;
   color: inherit;
 }
@@ -549,8 +619,6 @@
   font-size: 10px;
   font-weight: 800;
   color: inherit;
-  text-align: center;
-  line-height: 1;
 }
 
 .ghx-navigation-action:hover {
@@ -558,14 +626,9 @@
   border-color: #a90009;
 }
 
-/* =========================================
-   TRAINING ACTION
-========================================= */
-
 .ghx-training-action {
   background: #fff;
   color: #cc000b;
-  border: 1px solid #cc000b;
 }
 
 .ghx-training-action i,
@@ -575,7 +638,6 @@
 
 .ghx-training-action:hover {
   background: #cc000b;
-  border-color: #cc000b;
   color: #fff;
 }
 
@@ -585,7 +647,7 @@
 }
 
 /* =========================================
-   MOBILE TOP BAR
+   MOBILE HEADER
 ========================================= */
 
 .ghx-mobile-bar {
@@ -593,66 +655,45 @@
 }
 
 .ghx-hamburger {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 0;
   background: transparent;
-  border: none;
-  border-radius: 6px;
+  border: 0;
 
   color: #171717;
-  font-size: 22px;
+  font-size: 21px;
+
   cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.ghx-hamburger:hover,
-.ghx-hamburger:active {
-  background: #f4f4f4;
-  color: #cc000b;
-}
-
-.ghx-hamburger:focus-visible {
-  outline: 2px solid #cc000b;
-  outline-offset: 2px;
 }
 
 .ghx-mobile-logo {
-  justify-self: center;
-
   width: auto;
-  height: 38px;
   max-width: 145px;
-
+  height: 38px;
   object-fit: contain;
   cursor: pointer;
 }
 
 .ghx-mobile-cart {
   position: relative;
-  justify-self: end;
 
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  color: #171717;
   cursor: pointer;
 }
 
 .ghx-mobile-cart > i {
-  font-size: 22px;
+  font-size: 21px;
 }
 
 .ghx-mobile-cart span {
@@ -662,65 +703,32 @@
 
   min-width: 17px;
   height: 17px;
-  padding: 0 4px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  padding: 0 4px;
+
   background: #cc000b;
   color: #fff;
 
+  border-radius: 50%;
   font-size: 10px;
   font-weight: 700;
-  line-height: 1;
-  border-radius: 50%;
 }
 
 /* =========================================
-   MOBILE SIDEBAR DRAWER
+   SIDEBAR OVERLAY
 ========================================= */
 
 .ghx-sidebar-overlay {
   position: fixed;
   inset: 0;
-
   z-index: 999990;
+
   background: rgba(0, 0, 0, 0.55);
-
-  animation: ghxOverlayIn 0.25s ease forwards;
-}
-
-.ghx-sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
-
-  z-index: 999991;
-
-  width: 86%;
-  max-width: 340px;
-
-  display: flex;
-  flex-direction: column;
-
-  background: #fff;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
-
-  overflow: hidden;
-
-  animation: ghxDrawerIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
-}
-
-@keyframes ghxDrawerIn {
-  from {
-    transform: translateX(-100%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+  animation: ghxOverlayIn 0.25s ease;
 }
 
 @keyframes ghxOverlayIn {
@@ -733,26 +741,76 @@
   }
 }
 
-/* Drawer header */
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.ghx-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 86%;
+  max-width: 340px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fff;
+  overflow: hidden;
+
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
+
+  animation: ghxSidebarIn 0.3s ease;
+}
+
+@keyframes ghxSidebarIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.ghx-sidebar[dir="rtl"] {
+  left: auto;
+  right: 0;
+  animation-name: ghxSidebarInRTL;
+}
+
+@keyframes ghxSidebarInRTL {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   SIDEBAR HEADER
+========================================= */
 
 .ghx-sidebar-head {
-  flex-shrink: 0;
+  width: 100%;
+  min-height: 65px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  gap: 10px;
-  padding: 12px 14px;
-
-  border-bottom: 1px solid #ececec;
+  padding: 10px 16px;
+  border-bottom: 1px solid #eee;
 }
 
 .ghx-sidebar-head img {
   width: auto;
-  height: 38px;
-  max-width: 155px;
-
+  max-width: 150px;
+  max-height: 42px;
   object-fit: contain;
   cursor: pointer;
 }
@@ -761,181 +819,161 @@
   width: 36px;
   height: 36px;
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  background: #f5f5f5;
-  color: #171717;
-
+  background: transparent;
   border: none;
-  border-radius: 50%;
 
-  font-size: 15px;
+  color: #171717;
+  font-size: 22px;
+
   cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
 }
 
 .ghx-sidebar-close:hover {
-  background: #cc000b;
-  color: #fff;
+  color: #cc000b;
 }
 
-/* Drawer body */
+/* =========================================
+   SIDEBAR BODY
+========================================= */
 
 .ghx-sidebar-body {
   flex: 1;
+  width: 100%;
 
-  padding: 12px 0 24px;
+  padding: 14px 15px 25px;
+
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
+/* =========================================
+   SIDEBAR SEARCH
+========================================= */
+
 .ghx-sidebar-search {
-  padding: 0 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding-bottom: 15px;
 }
 
 .ghx-sidebar-search > * {
   width: 100%;
+  min-width: 0;
 }
 
-/* Drawer groups */
+.ghx-sidebar-search .ghx-vehicle-toggle {
+  justify-content: center;
+}
+
+/* =========================================
+   SIDEBAR GROUP
+========================================= */
 
 .ghx-sidebar-group {
-  padding: 6px 0;
-  border-bottom: 1px solid #f0f0f0;
+  width: 100%;
+  margin-bottom: 15px;
+
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 7px;
+
+  overflow: hidden;
 }
 
-.ghx-sidebar-group:last-child {
+/* =========================================
+   SIDEBAR ITEMS
+========================================= */
+
+.ghx-sidebar-item {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 10px 13px;
+
+  color: #171717;
+  background: #fff;
+
+  border-bottom: 1px solid #eee;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ghx-sidebar-item:last-child {
   border-bottom: none;
 }
 
-/* Drawer items */
-
-.ghx-sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 11px 16px;
-
-  color: #171717;
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
 .ghx-sidebar-item > i:first-child {
-  flex-shrink: 0;
-
   width: 22px;
-  text-align: center;
+  color: #cc000b;
   font-size: 17px;
-}
-
-.ghx-sidebar-text {
-  flex: 1;
-  min-width: 0;
-
-  display: flex;
-  flex-direction: column;
-}
-
-.ghx-sidebar-text strong {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 18px;
-  color: inherit;
-}
-
-.ghx-sidebar-text small {
-  font-size: 10px;
-  line-height: 14px;
-  color: #777;
-}
-
-.ghx-sidebar-arrow {
+  text-align: center;
   flex-shrink: 0;
+}
 
+.ghx-sidebar-item span {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ghx-sidebar-item:hover {
+  background: #fff6f6;
+}
+
+.ghx-sidebar-item .fa-chevron-right {
+  color: #999;
   font-size: 11px;
-  color: #b3b3b3;
-
-  transition: color 0.2s ease;
 }
 
-.ghx-sidebar-item:hover,
-.ghx-sidebar-item:active {
-  background: #fdf3f3;
-  color: #cc000b;
-}
-
-.ghx-sidebar-item.active {
-  background: #fff7f7;
-  color: #cc000b;
-}
-
-.ghx-sidebar-item.active > i:first-child,
-.ghx-sidebar-item.active .ghx-sidebar-text strong {
-  color: #cc000b;
-}
-
-.ghx-sidebar-item:focus-visible {
-  outline: 2px solid #cc000b;
-  outline-offset: -2px;
-}
-
-[dir="rtl"] .ghx-sidebar-arrow {
-  transform: rotate(180deg);
-}
-
-/* Drawer actions */
+/* =========================================
+   SIDEBAR ACTIONS
+========================================= */
 
 .ghx-sidebar-actions {
+  padding: 12px;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
 
-  padding: 14px 16px;
+  border: none;
+  background: transparent;
 }
 
 .ghx-sidebar-action {
+  width: 100%;
+  min-height: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  height: 42px;
-
   background: #cc000b;
   color: #fff;
 
   border: 1px solid #cc000b;
-  border-radius: 8px;
+  border-radius: 6px;
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
 
   cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.ghx-sidebar-action i,
-.ghx-sidebar-action span {
-  color: inherit;
 }
 
 .ghx-sidebar-action:hover {
   background: #a90009;
-  border-color: #a90009;
 }
 
 .ghx-sidebar-action-outline {
@@ -945,30 +983,25 @@
 
 .ghx-sidebar-action-outline:hover {
   background: #cc000b;
-  border-color: #cc000b;
   color: #fff;
 }
 
 /* =========================================
-   LARGE LAPTOP
+   LAPTOP RESPONSIVE
 ========================================= */
 
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .ghx-top-content {
-    column-gap: 10px;
+    grid-template-columns:
+      minmax(110px, 0.7fr)
+      minmax(220px, 1.3fr)
+      minmax(260px, 1fr);
+
+    column-gap: 12px;
   }
 
-  .ghx-brand {
-    gap: 8px;
-  }
-
-  .ghx-brand img {
-    height: 43px;
-    max-width: 190px;
-  }
-
-  .ghx-brand > span {
-    font-size: 10px;
+  .ghx-top-right {
+    gap: 10px;
   }
 
   .ghx-user-option {
@@ -976,7 +1009,7 @@
   }
 
   .ghx-user-option > i {
-    font-size: 21px;
+    font-size: 19px;
   }
 
   .ghx-user-details strong {
@@ -986,53 +1019,100 @@
   .ghx-user-details small {
     font-size: 9px;
   }
+}
 
-  .ghx-navigation-content {
-    grid-template-columns:
-      repeat(6, minmax(0, 1fr))
-      125px
-      130px;
+/* =========================================
+   SMALL LAPTOP
+========================================= */
 
-    gap: 5px;
+@media (max-width: 1100px) {
+  .ghx-top-wrapper {
+    padding: 9px;
   }
 
-  .ghx-navigation-item span {
+  .ghx-logo-row {
+    padding-bottom: 10px;
+  }
+
+  .ghx-center-logo {
+    height: 43px;
+  }
+
+  .ghx-top-content {
+    grid-template-columns:
+      minmax(95px, 0.6fr)
+      minmax(180px, 1.2fr)
+      minmax(235px, 1fr);
+
+    column-gap: 8px;
+  }
+
+  .ghx-top-right {
+    gap: 7px;
+  }
+
+  .ghx-user-option > i {
+    font-size: 17px;
+  }
+
+  .ghx-user-details strong {
+    font-size: 9px;
+  }
+
+  .ghx-user-details small {
     font-size: 8px;
+  }
+
+  .ghx-vehicle-img-btn {
+    height: 32px;
+  }
+
+  .ghx-navigation-content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 8px;
   }
 }
 
 /* =========================================
-   TABLET / MOBILE  →  MOBILE BAR + DRAWER
+   TABLET
 ========================================= */
 
-@media (max-width: 991px) {
-  .ghx-header {
-    padding-left: 0;
-    padding-right: 0;
+@media (max-width: 850px) and (min-width: 768px) {
+  .ghx-top-content {
+    grid-template-columns:
+      minmax(85px, 0.55fr)
+      minmax(150px, 1fr)
+      minmax(200px, 1fr);
+
+    column-gap: 6px;
   }
 
-  .ghx-top-wrapper,
-  .ghx-navigation {
-    display: none;
+  .ghx-top-right {
+    gap: 5px;
   }
 
-  .ghx-mobile-bar {
-    display: grid;
-    grid-template-columns: 44px 1fr 44px;
-    align-items: center;
-
-    padding: 6px 10px;
-
-    background: #fff;
-    border-bottom: 1px solid #e8e8e8;
+  .ghx-user-option {
+    gap: 4px;
   }
-}
 
-/* Sidebar is a mobile-only pattern */
-@media (min-width: 992px) {
-  .ghx-sidebar-overlay,
-  .ghx-sidebar {
-    display: none;
+  .ghx-user-option > i {
+    font-size: 15px;
+  }
+
+  .ghx-user-details strong {
+    font-size: 8px;
+  }
+
+  .ghx-user-details small {
+    font-size: 7px;
+  }
+
+  .ghx-vehicle-img-btn {
+    height: 27px;
+  }
+
+  .ghx-center-logo {
+    height: 40px;
   }
 }
 
@@ -1040,28 +1120,48 @@
    MOBILE
 ========================================= */
 
-@media (max-width: 575px) {
+@media (max-width: 767px) {
+  .ghx-top-wrapper,
+  .ghx-navigation {
+    display: none !important;
+  }
+
   .ghx-mobile-bar {
-    padding: 6px 8px;
+    width: 100%;
+    min-height: 58px;
+
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) 45px;
+
+    align-items: center;
+    padding: 5px 12px;
+
+    background: #fff;
+    border-bottom: 1px solid #eee;
   }
 
   .ghx-mobile-logo {
-    height: 34px;
-    max-width: 130px;
+    display: block;
+    justify-self: center;
+
+    width: auto;
+    max-width: 145px;
+    height: 38px;
+
+    object-fit: contain;
   }
 
-  .ghx-hamburger,
-  .ghx-mobile-cart {
-    width: 40px;
-    height: 40px;
+  .gh-marquee-header {
+    height: 42px;
   }
 
-  .ghx-hamburger {
-    font-size: 20px;
+  .gh-marquee-title,
+  .gh-marquee-brand {
+    font-size: 11px;
   }
 
-  .ghx-mobile-cart > i {
-    font-size: 20px;
+  .gh-marquee-discount {
+    font-size: 10px;
   }
 }
 
@@ -1069,14 +1169,44 @@
    SMALL MOBILE
 ========================================= */
 
-@media (max-width: 380px) {
-  .ghx-mobile-logo {
-    height: 30px;
-    max-width: 108px;
+@media (max-width: 480px) {
+  .ghx-mobile-bar {
+    min-height: 55px;
+    padding: 4px 9px;
   }
 
-  .ghx-hamburger {
-    font-size: 19px;
+  .ghx-mobile-logo {
+    height: 34px;
+    max-width: 130px;
+  }
+
+  .ghx-sidebar {
+    width: 88%;
+    max-width: 320px;
+  }
+
+  .gh-marquee-header {
+    height: 38px;
+  }
+
+  .gh-marquee-content {
+    animation-duration: 25s;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .ghx-mobile-bar {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    padding: 4px 7px;
+  }
+
+  .ghx-mobile-logo {
+    height: 31px;
+    max-width: 115px;
   }
 
   .ghx-sidebar {
@@ -1085,32 +1215,37 @@
 }
 
 /* =========================================
-   REDUCED MOTION
+   RTL SUPPORT
+========================================= */
+
+[dir="rtl"] .ghx-top-content {
+  direction: rtl;
+}
+
+[dir="rtl"] .ghx-top-right {
+  direction: rtl;
+}
+
+[dir="rtl"] .ghx-cart-option .dropdown-content {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .ghx-sidebar {
+  left: auto;
+  right: 0;
+}
+
+/* =========================================
+   ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .ghx-navigation-item,
-  .ghx-navigation-item i,
-  .ghx-navigation-item span,
-  .ghx-special-offer-item,
-  .ghx-special-offer-item i,
-  .ghx-special-offer-item span {
-    transition: none;
-    animation: none;
-    background: none;
-    -webkit-text-fill-color: initial;
-    color: #171717;
-  }
-
+  .ghx-header *,
   .ghx-sidebar,
   .ghx-sidebar-overlay {
-    animation: none;
-  }
-
-  .ghx-sidebar-item,
-  .ghx-sidebar-action,
-  .ghx-hamburger,
-  .ghx-sidebar-close {
-    transition: none;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
