@@ -121,7 +121,7 @@ const Wiper = () => {
         },
         desktop: {
             breakpoint: { max: 1599, min: 1024 },
-            items: 10,
+            items: 9,
             slidesToSlide: 3,
         },
         tablet: {
@@ -771,7 +771,7 @@ const Wiper = () => {
                         position: "absolute",
                         right: 0,
                         top: "8px",
-                        marginRight: "-30px",
+                        marginRight: "-10px",
                     }}
                     className="btn btn-outline-dark btn-sm"
                     onClick={() => next()}
@@ -806,7 +806,7 @@ const Wiper = () => {
             >
                 <Carousel
                     arrows={false}
-                    renderButtonGroupOutside={afmBrands.length > 10}
+                    renderButtonGroupOutside={afmBrands.length > 9}
                     customButtonGroup={<ButtonGroup />}
                     responsive={responsive}
                     swipeable
