@@ -1,0 +1,114 @@
+.floating-flash-wrapper {
+  position: fixed;
+  top: 150px;
+  left: max(12px, calc((100vw - 1560px) / 2 - 220px));
+  z-index: 9999;
+}
+
+.floating-flash {
+  /* width: 135px; */
+  width: 200px;
+  position: relative;
+  animation: snakeTravel 10s linear infinite;
+}
+
+.floating-flash img {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.floating-flash img:hover {
+  transform: scale(1.08);
+}
+
+/* Only Up & Down Animation */
+@keyframes snakeTravel {
+  0% {
+    transform: translateY(0);
+  }
+
+  10% {
+    transform: translateY(90px);
+  }
+
+  20% {
+    transform: translateY(190px);
+  }
+
+  30% {
+    transform: translateY(300px);
+  }
+
+  40% {
+    transform: translateY(420px);
+  }
+
+  50% {
+    transform: translateY(540px);
+  }
+
+  /* Bottom to Top */
+
+  60% {
+    transform: translateY(420px);
+  }
+
+  70% {
+    transform: translateY(300px);
+  }
+
+  80% {
+    transform: translateY(190px);
+  }
+
+  90% {
+    transform: translateY(90px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1500px) {
+  .floating-flash-wrapper,
+  .flying-girl-wrapper {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-flash-wrapper,
+  .flying-girl-wrapper {
+    display: none;
+  }
+}
+
+.flying-girl-wrapper {
+  position: fixed;
+  right: max(12px, calc((100vw - 1560px) / 2 - 320px));
+  z-index: 9999;
+}
+
+.flying-girl-wrapper.top {
+  top: 0;
+}
+
+.flying-girl-wrapper.bottom {
+  bottom: 0;
+}
+
+.flying-girl-wrapper .bottom-girl-image {
+  width: 240px;
+  display: block;
+  cursor: pointer;
+}
+
+.top-girl-image {
+  width: 300px;
+  display: block;
+  cursor: pointer;
+  object-fit: contain;
+}

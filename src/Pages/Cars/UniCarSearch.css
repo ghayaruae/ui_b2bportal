@@ -1,0 +1,303 @@
+/* UniCarSearch.css */
+
+/* Common Styles */
+.uni-car-search-horizontal,
+.uni-car-search-vertical {
+  background-color: #eeeeee;
+  border-radius: 0;
+}
+
+.select-sr-no {
+  background-color: #cc000b;
+  border-radius: 50px;
+  width: 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 10px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  margin-right: 8px;
+}
+
+/* Horizontal Layout */
+.uni-car-search-horizontal {
+  padding: 30px 20px 20px;
+  margin: 0 20px;
+}
+
+.car-icon-wrapper {
+  margin-top: -5px;
+}
+
+.car-icon {
+  margin-left: 10px;
+  padding: 5px;
+  border: 2px solid #132531;
+  border-radius: 0;
+  width: 50px;
+  height: 50px;
+}
+
+.vin-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.vin-input {
+  border-radius: 0;
+  height: 38px;
+  padding-right: 30px;
+}
+
+.vin-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+}
+
+.vin-search-btn,
+.search-btn {
+  border-radius: 0;
+  font-weight: bold;
+  height: 43px;
+  padding: 0 15px;
+  background: #132531;
+  color: #eee;
+  border: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.vin-search-btn:hover,
+.search-btn:hover {
+  background: #0d1c25;
+  color: #fff;
+}
+
+.vin-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Vertical Layout */
+.uni-car-search-vertical .search-container {
+  padding: 20px;
+}
+
+.uni-car-search-vertical .section-label {
+  color: #132531;
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.uni-car-search-vertical .separator {
+  width: 100%;
+  text-align: center;
+  border-bottom: 1px solid rgb(204 199 199);
+  line-height: 0.1em;
+  position: relative;
+}
+
+.uni-car-search-vertical .separator-text {
+  background-color: #eeeeee;
+  color: #132531;
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.uni-car-search-vertical .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.uni-car-search-vertical .reload-icon {
+  color: #132531;
+  cursor: pointer;
+  font-size: 16px;
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.uni-car-search-vertical .reload-icon:hover {
+  transform: rotate(450deg);
+}
+
+/* Media Queries */
+@media (max-width: 1200px) {
+  .uni-car-search-horizontal {
+    padding: 25px 15px 15px;
+    margin: 0 15px;
+  }
+
+  .car-icon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 992px) {
+  .uni-car-search-horizontal {
+    padding: 20px 10px 15px;
+    margin: 0 10px;
+  }
+
+  .car-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .vin-input,
+  .vin-search-btn,
+  .search-btn {
+    height: 36px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .uni-car-search-horizontal {
+    padding: 15px;
+    margin: 0;
+  }
+
+  .uni-car-search-horizontal .car-icon-wrapper {
+    display: none;
+  }
+
+  .vin-search-btn,
+  .search-btn {
+    height: 40px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .uni-car-search-vertical .search-container {
+    padding: 15px;
+  }
+
+  .uni-car-search-vertical .section-label {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .uni-car-search-horizontal {
+    padding: 10px;
+  }
+
+  .vin-input,
+  .vin-search-btn,
+  .search-btn {
+    height: 38px;
+  }
+
+  .uni-car-search-vertical .search-container {
+    padding: 12px;
+  }
+
+  .select-sr-no {
+    width: 18px;
+    font-size: 9px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .uni-car-search-horizontal .col-sm-6 {
+    margin-bottom: 10px;
+  }
+
+  .vin-input-wrapper {
+    margin-bottom: 5px;
+  }
+
+  .uni-car-search-vertical .row.g-2 {
+    margin-bottom: 5px;
+  }
+
+  .vin-input,
+  .vin-search-btn,
+  .search-btn {
+    height: 36px;
+    font-size: 13px;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .select-sr-no {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+[dir="rtl"] .vin-icon {
+  right: auto;
+  left: 10px;
+}
+
+[dir="rtl"] .vin-input {
+  padding-right: 10px;
+  padding-left: 30px;
+}
+
+[dir="rtl"] .car-icon {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+/* Print Styles */
+@media print {
+  .uni-car-search-horizontal,
+  .uni-car-search-vertical {
+    display: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .uni-car-search-vertical .reload-icon {
+    transition: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .uni-car-search-horizontal,
+  .uni-car-search-vertical {
+    border: 1px solid #000;
+  }
+
+  .vin-search-btn,
+  .search-btn {
+    border: 2px solid #000;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .uni-car-search-horizontal,
+  .uni-car-search-vertical {
+    background-color: #2d2d2d;
+  }
+
+  .uni-car-search-vertical .section-label {
+    color: #ffffff;
+  }
+
+  .vin-input {
+    background-color: #3d3d3d;
+    color: #ffffff;
+    border-color: #4d4d4d;
+  }
+
+  .vin-search-btn,
+  .search-btn {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+}

@@ -1,0 +1,192 @@
+/* ===== 5 cards per row (Bootstrap 4 compatible) ===== */
+.col-md-2-4 {
+  position: relative;
+  width: 100%;
+}
+
+/* Desktop: 5 cards */
+@media (min-width: 992px) {
+  .col-md-2-4 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
+/* Tablet: 3 cards */
+@media (min-width: 768px) and (max-width: 991px) {
+  .col-md-2-4 {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+}
+
+/* Mobile: 2 cards */
+@media (max-width: 767px) {
+  .col-md-2-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+.redeem-alert {
+  background: linear-gradient(135deg, #cc000b, #132530);
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+.redeem-alert:hover {
+  transform: translateY(-3px);
+}
+
+.redeem-alert i {
+  color: #ffc107;
+  margin-right: 20px;
+}
+
+.redeem-alert .shine-effect {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  transform: skewX(-20deg);
+  animation: shine 3s infinite;
+}
+
+.categories-filter {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  border-bottom: 2px solid #eee;
+}
+
+.categories-filter li {
+  font-weight: 500;
+  color: #132530;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.categories-filter li:hover {
+  background-color: rgba(204, 0, 11, 0.1);
+  color: #cc000b;
+}
+
+.categories-filter li.active {
+  background-color: #cc000b;
+  color: #fff;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+/* 🌟 Shimmer Effect Styles */
+.shimmer-card {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: #e2e2e2;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150px;
+  height: 100%;
+  width: 150px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.shimmer-image {
+  height: 200px;
+  border-bottom: 1px solid #ddd;
+}
+
+.shimmer-title {
+  height: 18px;
+  width: 80%;
+  border-radius: 4px;
+}
+
+.shimmer-text {
+  height: 14px;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.bg-gift-cards {
+  background: #09a9c3 !important;
+  color: #fff !important;
+}
+
+.bg-home-essentials {
+  background: #ff7143 !important;
+  color: #fff !important;
+}
+
+.bg-travel {
+  background: #8c6e63 !important;
+  color: #fff !important;
+}
+
+.bg-fashion {
+  background: #9375cd !important;
+  color: #fff !important;
+}
+
+.bg-gaming {
+  background: #9ccd64 !important;
+  color: #fff !important;
+}
+
+.gaming {
+  background: #9ccd64 !important;
+  color: #fff !important;
+}
+
+.bg-tech {
+  background: #607d8b !important;
+  color: #fff !important;
+}

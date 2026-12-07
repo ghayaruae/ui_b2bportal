@@ -1,0 +1,89 @@
+.grade-carousel-wrapper {
+  position: relative;
+  width: 98%;
+  background: #fff;
+}
+
+.grade-carousel-container {
+  overflow: hidden;
+}
+
+.grade-carousel-item-padding {
+  padding: 5px 1px;
+}
+
+.grade-carousel-item-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grade-carousel-item {
+  white-space: nowrap;
+  background: #fff;
+  border: 1.5px solid #d5d5d5;
+  border-radius: 4px;
+  color: #0e1f2a;
+  padding: 9px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 15px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+  white-space: nowrap;
+  width: 95%;
+}
+
+.grade-carousel-item:hover {
+  background: #cc000b;
+  border-color: #cc000b;
+  color: #fff;
+}
+
+.grade-carousel-item.active {
+  background: #cc000b;
+  border-color: #cc000b;
+  color: #fff;
+}
+
+.grade-carousel-button-group button {
+  padding: 2px 6px;
+  position: absolute;
+  left: 0;
+  top: 8px;
+  z-index: 10;
+  background: #fff;
+  color: #cc000b;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.grade-carousel-button-group button:hover {
+  color: #cc000b;
+}
+
+.grade-carousel-button-group button.disable,
+.grade-carousel-button-group button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.grade-carousel-button-group .grade-carousel-next {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 767px) {
+  .grade-carousel-item {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+
+  .grade-carousel-item-padding {
+    padding: 5px 3px;
+  }
+}

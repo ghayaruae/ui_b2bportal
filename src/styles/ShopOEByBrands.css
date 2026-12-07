@@ -1,0 +1,141 @@
+.oe-header {
+  text-align: start;
+  margin-bottom: 25px;
+}
+
+.oe-brand-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: #111;
+}
+
+.oe-brand-title span {
+  color: #cc000b;
+  font-weight: 800;
+}
+
+.blog-section .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.blog-section .row span {
+  display: inline-flex;
+}
+
+.oe-brand-card {
+  /* margin: 5px; */
+  height: 150px;
+  width: 150px;
+  border: 1px solid #eee;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding-top: 30px;
+}
+
+.oe-brand-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #cc000b;
+}
+
+.oe-brand-card:hover .parts-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.oe-brand-image-container {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.oe-brand-image {
+  max-height: 60px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.oe-brand-card:hover .oe-brand-image {
+  transform: scale(1.05);
+}
+
+.fallback-text {
+  font-size: 12px;
+  text-align: center;
+  padding: 6px;
+  color: #555;
+  font-weight: 600;
+}
+
+.oem-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #cc000b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.show-more-btn {
+  cursor: pointer;
+  color: #cc000b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.show-more-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .oe-brand-card {
+    width: 130px;
+    height: 130px;
+  }
+
+  .oe-brand-image {
+    max-height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .oe-brand-card {
+    width: 112px;
+    height: 112px;
+    padding-top: 22px;
+    margin: 4px;
+  }
+
+  .oe-brand-image {
+    max-height: 44px;
+  }
+}
+
+.parts-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font-size: 11px;
+  padding: 6px 0;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}

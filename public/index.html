@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://business.ghayar.com/assets/images/Logo/car7_transparent.png"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Ghayar offers high-quality spare parts for all vehicle types with fast delivery, guaranteed quality, and flexible returns. Shop now for reliable auto parts!"
+    />
+    <meta
+      name="keywords"
+      content="car parts, auto parts, vehicle spare parts, car accessories, auto components, car maintenance, car repair parts"
+    />
+    <meta name="author" content="Ghayar Spare Parts" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="Ghayar Spare Parts - Fast, Reliable, and Guaranteed Quality"
+    />
+    <meta
+      property="og:description"
+      content="Your trusted source for high-quality vehicle spare parts with fast delivery and guaranteed satisfaction."
+    />
+    <meta
+      property="og:image"
+      content="https://business.ghayar.com/assets/images/Logo/car7_transparent.png"
+    />
+    <meta property="og:url" content="https://ghayar.com" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ghayar Spare Parts - Fast, Reliable, and Guaranteed Quality"
+    />
+    <meta
+      name="twitter:description"
+      content="Your trusted source for high-quality vehicle spare parts with fast delivery and guaranteed satisfaction."
+    />
+    <meta
+      name="twitter:image"
+      content="https://business.ghayar.com/assets/images/Logo/car7_transparent.png"
+    />
+    <link rel="canonical" href="https://ghayar.com" />
+    <link rel="apple-touch-icon" href="https://business.ghayar.com/assets/images/Logo/car7_transparent.png" />
+
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <title>Ghayar Spare Parts - Fast, Reliable, and Guaranteed Quality</title>
+
+    <!-- Plugins CSS File -->
+    <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/style.min.css" />
+    <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/drawer.css" />
+    <!-- Main CSS File -->
+
+    <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/demo4.min.css" />
+    <link rel="stylesheet" href="%PUBLIC_URL%/assets/css/Custom/Custom.css" />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="%PUBLIC_URL%/assets/vendor/fontawesome-free/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="%PUBLIC_URL%/assets/vendor/simple-line-icons/css/simple-line-icons.min.css"
+    />
+    <link rel="stylesheet" href="/assets/drawer/hc-offcanvas-nav.css" />
+    <script src="/assets/drawer/hc-offcanvas-nav.js"></script>
+    <style>
+      /* body {
+        min-width: 1300px;
+        overflow-x: auto;
+      } */
+
+      .prevent-select {}
+      .enable-select {
+        -webkit-user-select: text; /* Safari */
+        -ms-user-select: text; /* IE 10 and IE 11 */
+        user-select: text; /* Standard syntax */
+      }
+      .arrow {
+        position: absolute;
+        border-radius: 3px;
+        font-size: 26px;
+        top: 50%;
+      }
+      .ReactModal__Overlay ReactModal__Overlay--after-open {
+        z-index: 10000000000000 !important;
+      }
+      .arrow:hover {
+        background: #869791;
+        color: #fff;
+      }
+
+      .next {
+        right: 10px;
+      }
+
+      .prev {
+        left: 10px;
+      }
+      ul.menu li ul.submenu {
+        display: none;
+        position: absolute;
+        /* Other styles */
+      }
+
+      ul.menu li:hover > ul.submenu {
+        display: block;
+      }
+      .react-multiple-carousel__arrow {
+        border-radius: 0px !important;
+      }
+      .react-multiple-carousel__arrow--right {
+        right: 0px !important;
+        background-color: #fff !important;
+        border: 1px solid #ccc !important;
+      }
+      .react-multiple-carousel__arrow--left {
+        left: 0px !important;
+        background-color: #fff !important;
+        border: 1px solid #ccc !important;
+      }
+      .react-multiple-carousel__arrow::before {
+        color: #000 !important;
+      }
+
+      .responsive-width-part-desc {
+        width: auto !important;
+        flex: 1 1 280px;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      @media (max-width: 991.98px) {
+        .responsive-width-part-desc {
+          width: 100% !important;
+          flex: 1 1 100%;
+        }
+      }
+      .itemBB {
+        border: 1px solid #dee2e6;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .menuIcon {
+        height: 22px;
+        float: inline-start;
+        filter: invert(99%) sepia(0%) saturate(1380%) hue-rotate(195deg)
+          brightness(111%) contrast(81%);
+        vertical-align: middle;
+        margin-right: 10px;
+        margin-top: -3px;
+      }
+      .menuItemStyle {
+        padding-left: 8px 6px !important;
+        color: #fff;
+        z-index: 100000;
+      }
+      
+      .lightColor {
+        background-color: #132530;
+      }
+      .lightColorText {
+        color: #132530;
+      }
+      .darkColor {
+        background-color: #0e1f2a;
+      }
+      .sticky-header.fixed {
+        background: #0e1f2a !important;
+      }
+
+      .my_title {
+        font-family: Montserrat, Arial, sans-serif;
+        font-size: 22px !important;
+        font-weight: 500 !important;
+        line-height: 24px !important;
+        color: #333;
+      }
+      .no-arrows::-webkit-outer-spin-button,
+      .no-arrows::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .no-arrows {
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+      .submenutabforsection {
+        color: #333333;
+        cursor: pointer;
+      }
+      .submenutabforsection:hover {
+        color: #cc000b;
+        cursor: pointer;
+      }
+      .sectiontab:hover {
+        border: 1px solid #cc000b;
+      }
+
+      .custom-tooltip .rc-tooltip-inner {
+        background-color: #cc010c;
+        transition: none !important;
+      }
+      .rc-tooltip-arrow {
+        border-right-color: #cc010c !important;
+      }
+      .cart-box-header:focus {
+        border: 2px solid #cc010c;
+      }
+
+      .main-nav .menu > li {
+        margin-right: 26px;
+      }
+
+      .no-select {
+        -webkit-user-select: none; /* Safari */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE 10+ */
+        user-select: none; /* Standard syntax */
+      }
+      .favHeart {
+        color: black;
+      }
+
+      .favHeart.active {
+        color: red;
+      }
+
+      .favHeart:hover {
+        color: #cc010c;
+      }
+
+      .truck-animation {
+        width: 100px;
+        position: absolute;
+        bottom: 30px;
+        left: 0px;
+        animation: truckTravel 10s ease-in-out infinite;
+      }
+
+      .truck-animation2 {
+        width: 100px;
+        position: absolute;
+        bottom: 30px;
+        left: 0px;
+        animation: truckTravel 10s ease-in-out infinite;
+      }
+      .truck-animation-hide {
+        display: none;
+      }
+      @keyframes truckTravel {
+        0% {
+          left: 0%;
+        }
+        33% {
+          left: 33%;
+        }
+        66% {
+          left: 66%;
+        }
+      }
+
+      .blinking-text {
+        animation: blink-animation 1s linear infinite;
+      }
+
+      @keyframes blink-animation {
+        50% {
+          opacity: 0;
+        }
+      }
+
+    </style>
+
+    <!-- Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-FX7VSESJD7"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-FX7VSESJD7");
+    </script>
+  </head>
+  <body class="prevent-select">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <div class="page-wrapper prevent-select" style="display: none"></div>
+
+    <a id="scroll-top" href="#top" title="Top" role="button"
+      ><i class="icon-angle-up"></i
+    ></a>
+    
+    <script src="%PUBLIC_URL%/assets/js/jquery.min.js"></script>
+    <script src="%PUBLIC_URL%/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="%PUBLIC_URL%/assets/js/plugins.min.js"></script>
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <script src="%PUBLIC_URL%/assets/js/main.min.js"></script>
+  </body>
+</html>

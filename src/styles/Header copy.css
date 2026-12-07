@@ -1,0 +1,1080 @@
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.ghx-header {
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.ghx-top-wrapper {
+  width: 100%;
+  padding: 7px 10px 7px 0;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.ghx-top-content {
+  width: 100%;
+  min-height: 58px;
+
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) auto auto auto;
+
+  align-items: center;
+  column-gap: 20px;
+}
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.ghx-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ghx-brand img {
+  display: block;
+  width: auto;
+  max-width: 225px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.ghx-brand-divider {
+  width: 1px;
+  height: 30px;
+  flex-shrink: 0;
+  background: #dedede;
+}
+
+.ghx-brand > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+.gh-marquee-header {
+  background: #ffffff;
+  color: #17352b;
+  height: 45px;
+  padding-top: 0 !important;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+  border-top: 1px solid #f5f5f5;
+  overflow: hidden;
+}
+
+.gh-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gh-marquee-content {
+  display: flex;
+  width: max-content;
+  animation: ghMarqueeScroll 30s linear infinite;
+}
+
+.gh-marquee-content:hover {
+  animation-play-state: paused;
+}
+
+.gh-marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 30px;
+}
+
+.gh-marquee-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #17352b;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 22px;
+}
+
+.gh-marquee-star {
+  color: #cc000b;
+  font-size: 17px;
+}
+
+.gh-marquee-item {
+  margin: 0 13px;
+}
+
+.gh-marquee-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+
+.gh-marquee-brand {
+  color: #17352b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gh-marquee-discount {
+  background: #fff0f0;
+  color: #cc000b;
+  border: 1px solid #ffd6d6;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.gh-marquee-arrow {
+  color: #cc000b;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.gh-marquee-item a:hover .gh-marquee-brand {
+  color: #cc000b;
+}
+
+.gh-marquee-item a:hover .gh-marquee-discount {
+  background: #cc000b;
+  color: #ffffff;
+  border-color: #cc000b;
+}
+
+@keyframes ghMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 576px) {
+  .gh-marquee-header {
+    height: 40px;
+  }
+
+  .gh-marquee-title {
+    font-size: 11px;
+    margin-right: 12px;
+    gap: 5px;
+  }
+
+  .gh-marquee-star {
+    font-size: 14px;
+  }
+
+  .gh-marquee-item {
+    margin: 0 9px;
+  }
+
+  .gh-marquee-brand {
+    font-size: 11px;
+  }
+
+  .gh-marquee-discount {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+
+  .gh-marquee-arrow {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-marquee-content {
+    animation: none;
+  }
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.ghx-search-wrapper {
+  width: 100%;
+  min-width: 0;
+  margin-left: 12px;
+}
+
+.ghx-search-wrapper > * {
+  width: 100%;
+}
+
+/* =========================================
+   USER OPTIONS
+========================================= */
+
+.ghx-user-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ghx-user-option > i {
+  font-size: 24px;
+  color: #171717;
+}
+
+.ghx-user-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ghx-user-details strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: #222;
+  line-height: 16px;
+}
+
+.ghx-user-details small {
+  font-size: 10px;
+  color: #444;
+  line-height: 14px;
+}
+
+.ghx-user-details small i {
+  font-size: 9px;
+  margin-left: 2px;
+}
+
+/* =========================================
+   CART
+========================================= */
+
+.ghx-cart-option {
+  position: relative;
+  justify-self: end;
+}
+
+.ghx-cart-icon {
+  position: relative;
+}
+
+.ghx-cart-icon > i {
+  font-size: 25px;
+  color: #171717;
+}
+
+.ghx-cart-icon span {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #cc000b;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.ghx-navigation {
+  width: 100%;
+  padding: 5px 0;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.ghx-navigation-content {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(8, minmax(0, 1fr))
+    140px
+    145px;
+
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================
+   NAVIGATION ITEMS
+========================================= */
+
+.ghx-navigation-item {
+  position: relative;
+  height: 36px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 2px;
+  min-width: 0;
+
+  border-right: 1px solid #dedede;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  color: #171717;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.25s ease;
+}
+
+.ghx-navigation-item i {
+  font-size: 18px;
+  line-height: 19px;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.ghx-navigation-item span {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: center;
+
+  transition:
+    color 0.3s ease,
+    letter-spacing 0.3s ease;
+}
+
+.ghx-navigation-item:hover {
+  color: #cc000b;
+}
+
+.ghx-navigation-item:hover i {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CARS & TRUCKS ACTIVE STATE
+========================================= */
+
+.ghx-navigation-item.active {
+  color: #cc000b;
+  background: #fff7f7;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.ghx-navigation-item.active i {
+  color: #cc000b;
+  animation: vehicleIconActive 0.45s ease;
+}
+
+.ghx-navigation-item.active span {
+  color: #cc000b;
+  letter-spacing: 0.3px;
+}
+
+/* Animated underline */
+
+.ghx-navigation-item.active::after {
+  content: "";
+  position: absolute;
+
+  bottom: -1px;
+  left: 50%;
+
+  width: 65%;
+  height: 3px;
+
+  background: #cc000b;
+  border-radius: 10px;
+
+  transform: translateX(-50%) scaleX(1);
+  transform-origin: center;
+
+  animation: vehicleIndicator 0.35s ease;
+}
+
+/* Vehicle icon animation */
+
+@keyframes vehicleIconActive {
+  0% {
+    transform: scale(0.8) translateY(2px);
+  }
+
+  60% {
+    transform: scale(1.18) translateY(-2px);
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Underline animation */
+
+@keyframes vehicleIndicator {
+  0% {
+    transform: translateX(-50%) scaleX(0);
+  }
+
+  100% {
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+/* Click animation */
+
+.ghx-navigation-item:active {
+  transform: scale(0.94);
+}
+
+/* Keyboard focus */
+
+.ghx-navigation-item:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* =========================================
+   NAVIGATION ACTIONS
+========================================= */
+
+.ghx-navigation-action {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  background: #cc000b;
+  color: #fff;
+
+  border: 1px solid #cc000b;
+  border-radius: 7px;
+
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+
+  transition: all 0.2s ease;
+}
+
+.ghx-navigation-action i {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: inherit;
+}
+
+.ghx-navigation-action span {
+  font-size: 10px;
+  font-weight: 800;
+  color: inherit;
+  text-align: center;
+  line-height: 1;
+}
+
+.ghx-navigation-action:hover {
+  background: #a90009;
+  border-color: #a90009;
+}
+
+/* =========================================
+   TRAINING ACTION
+========================================= */
+
+.ghx-training-action {
+  background: #fff;
+  color: #cc000b;
+  border: 1px solid #cc000b;
+}
+
+.ghx-training-action i,
+.ghx-training-action span {
+  color: #cc000b;
+}
+
+.ghx-training-action:hover {
+  background: #cc000b;
+  border-color: #cc000b;
+  color: #fff;
+}
+
+.ghx-training-action:hover i,
+.ghx-training-action:hover span {
+  color: #fff;
+}
+
+/* =========================================
+   MOBILE TOP BAR
+   (hidden on desktop)
+========================================= */
+
+.ghx-mobile-bar {
+  display: none;
+}
+
+.ghx-hamburger {
+  width: 42px;
+  height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  color: #171717;
+  font-size: 22px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ghx-hamburger:hover,
+.ghx-hamburger:active {
+  background: #f4f4f4;
+  color: #cc000b;
+}
+
+.ghx-hamburger:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: 2px;
+}
+
+.ghx-mobile-logo {
+  justify-self: center;
+
+  width: auto;
+  height: 38px;
+  max-width: 145px;
+
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.ghx-mobile-cart {
+  position: relative;
+  justify-self: end;
+
+  width: 42px;
+  height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #171717;
+  cursor: pointer;
+}
+
+.ghx-mobile-cart > i {
+  font-size: 22px;
+}
+
+.ghx-mobile-cart span {
+  position: absolute;
+  top: 2px;
+  right: 0;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #cc000b;
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+/* =========================================
+   MOBILE SIDEBAR DRAWER
+========================================= */
+
+.ghx-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 999990;
+  background: rgba(0, 0, 0, 0.55);
+
+  animation: ghxOverlayIn 0.25s ease forwards;
+}
+
+.ghx-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  z-index: 999991;
+
+  width: 86%;
+  max-width: 340px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fff;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;
+
+  animation: ghxDrawerIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes ghxDrawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ghxOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Drawer header */
+
+.ghx-sidebar-head {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  padding: 12px 14px;
+
+  border-bottom: 1px solid #ececec;
+}
+
+.ghx-sidebar-head img {
+  width: auto;
+  height: 38px;
+  max-width: 155px;
+
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.ghx-sidebar-close {
+  width: 36px;
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f5f5f5;
+  color: #171717;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ghx-sidebar-close:hover {
+  background: #cc000b;
+  color: #fff;
+}
+
+/* Drawer body */
+
+.ghx-sidebar-body {
+  flex: 1;
+
+  padding: 12px 0 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ghx-sidebar-search {
+  padding: 0 14px 12px;
+}
+
+.ghx-sidebar-search > * {
+  width: 100%;
+}
+
+/* Drawer groups */
+
+.ghx-sidebar-group {
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ghx-sidebar-group:last-child {
+  border-bottom: none;
+}
+
+/* Drawer items */
+
+.ghx-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 16px;
+
+  color: #171717;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ghx-sidebar-item > i:first-child {
+  flex-shrink: 0;
+
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.ghx-sidebar-text {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.ghx-sidebar-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  color: inherit;
+}
+
+.ghx-sidebar-text small {
+  font-size: 10px;
+  line-height: 14px;
+  color: #777;
+}
+
+.ghx-sidebar-arrow {
+  flex-shrink: 0;
+
+  font-size: 11px;
+  color: #b3b3b3;
+
+  transition: color 0.2s ease;
+}
+
+.ghx-sidebar-item:hover,
+.ghx-sidebar-item:active {
+  background: #fdf3f3;
+  color: #cc000b;
+}
+
+.ghx-sidebar-item.active {
+  background: #fff7f7;
+  color: #cc000b;
+}
+
+.ghx-sidebar-item.active > i:first-child,
+.ghx-sidebar-item.active .ghx-sidebar-text strong {
+  color: #cc000b;
+}
+
+.ghx-sidebar-item:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: -2px;
+}
+
+[dir="rtl"] .ghx-sidebar-arrow {
+  transform: rotate(180deg);
+}
+
+/* Drawer actions */
+
+.ghx-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 14px 16px;
+}
+
+.ghx-sidebar-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 42px;
+
+  background: #cc000b;
+  color: #fff;
+
+  border: 1px solid #cc000b;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ghx-sidebar-action i,
+.ghx-sidebar-action span {
+  color: inherit;
+}
+
+.ghx-sidebar-action:hover {
+  background: #a90009;
+  border-color: #a90009;
+}
+
+.ghx-sidebar-action-outline {
+  background: #fff;
+  color: #cc000b;
+}
+
+.ghx-sidebar-action-outline:hover {
+  background: #cc000b;
+  border-color: #cc000b;
+  color: #fff;
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .ghx-top-content {
+    column-gap: 10px;
+  }
+
+  .ghx-brand {
+    gap: 8px;
+  }
+
+  .ghx-brand img {
+    height: 43px;
+    max-width: 190px;
+  }
+
+  .ghx-brand > span {
+    font-size: 10px;
+  }
+
+  .ghx-search-wrapper {
+    margin-left: 5px;
+  }
+
+  .ghx-user-option {
+    gap: 6px;
+  }
+
+  .ghx-user-option > i {
+    font-size: 21px;
+  }
+
+  .ghx-user-details strong {
+    font-size: 10px;
+  }
+
+  .ghx-user-details small {
+    font-size: 9px;
+  }
+
+  .ghx-navigation-content {
+    grid-template-columns:
+      repeat(8, minmax(0, 1fr))
+      125px
+      130px;
+
+    gap: 5px;
+  }
+
+  .ghx-navigation-item span {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   TABLET / MOBILE  →  MOBILE BAR + DRAWER
+========================================= */
+
+@media (max-width: 991px) {
+  /* Header becomes a clean full-width strip */
+  .ghx-header {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Hide desktop header pieces */
+  .ghx-top-wrapper,
+  .ghx-navigation {
+    display: none;
+  }
+
+  /* Show mobile bar */
+  .ghx-mobile-bar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+  }
+}
+
+/* Sidebar is a mobile-only pattern */
+@media (min-width: 992px) {
+  .ghx-sidebar-overlay,
+  .ghx-sidebar {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+  .ghx-mobile-bar {
+    padding: 6px 8px;
+  }
+
+  .ghx-mobile-logo {
+    height: 34px;
+    max-width: 130px;
+  }
+
+  .ghx-hamburger,
+  .ghx-mobile-cart {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ghx-hamburger {
+    font-size: 20px;
+  }
+
+  .ghx-mobile-cart > i {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .ghx-mobile-logo {
+    height: 30px;
+    max-width: 108px;
+  }
+
+  .ghx-hamburger {
+    font-size: 19px;
+  }
+
+  .ghx-sidebar {
+    width: 90%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ghx-navigation-item,
+  .ghx-navigation-item i,
+  .ghx-navigation-item span {
+    transition: none;
+    animation: none;
+  }
+
+  .ghx-navigation-item.active::after {
+    animation: none;
+  }
+
+  .ghx-sidebar,
+  .ghx-sidebar-overlay {
+    animation: none;
+  }
+
+  .ghx-sidebar-item,
+  .ghx-sidebar-action,
+  .ghx-hamburger,
+  .ghx-sidebar-close {
+    transition: none;
+  }
+}

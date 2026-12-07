@@ -1,0 +1,208 @@
+/* =========================================================
+   Global Responsive & Large / Ultrawide Screen Overrides
+   Preserves existing Bootstrap 4, Porto theme & UI design
+   ========================================================= */
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main.main {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Remove theme 1730px hr cap on ultrawide displays */
+hr {
+  max-width: 100% !important;
+}
+
+/* =========================================================
+   Large & Ultrawide Container Expansion
+   Overrides demo4.min.css 1300px cap cleanly
+   ========================================================= */
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1260px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1380px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container {
+    max-width: 1560px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container {
+    max-width: min(92vw, 1840px);
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  /* padding-left: clamp(12px, 1.5vw, 32px);
+  padding-right: clamp(12px, 1.5vw, 32px); */
+}
+
+/* Ensure nested containers don't double-constrain or clip */
+.container .container,
+.container-fluid .container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* =========================================================
+   Safe Media, Tables, Flex & Modal Behavior
+   ========================================================= */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal {
+  overflow-y: auto;
+}
+
+.modal-dialog {
+  max-width: calc(100vw - 24px);
+}
+
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: min(500px, calc(100vw - 32px));
+  }
+  .modal-dialog.modal-sm {
+    max-width: min(360px, calc(100vw - 32px));
+  }
+  .modal-dialog.modal-lg {
+    max-width: min(800px, calc(100vw - 32px));
+  }
+  .modal-dialog.modal-xl {
+    max-width: min(1140px, calc(100vw - 32px));
+  }
+}
+
+/* Fix hardcoded #addCartModal sizing from demo4.min.css on small screens */
+@media (max-width: 575.98px) {
+  .modal#addCartModal {
+    width: calc(100vw - 24px) !important;
+    max-width: 340px;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%);
+  }
+
+  main .sticky-header.fixed .product-action {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Fix product-list stacking on tablet/small screens */
+@media (max-width: 767.98px) {
+  .product-list {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .product-list figure {
+    max-width: 100% !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .product-list .product-details {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Fix horizontal part card description width without breaking flex */
+.responsive-width-part-desc {
+  width: auto !important;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .responsive-width-part-desc {
+    width: 100% !important;
+    flex: 1 1 100%;
+  }
+}
+
+/* =========================================================
+   Form Wizard Pills & Custom Controls Responsiveness
+   ========================================================= */
+
+@media (min-width: 768px) {
+  .react-form-wizard .wizard-nav-pills {
+    padding-left: clamp(16px, 6vw, 220px) !important;
+    padding-right: clamp(16px, 6vw, 220px) !important;
+  }
+}
+
+.crop-container {
+  max-width: 100%;
+}
+
+.crop-container img {
+  max-width: none;
+}
+
+.show-select-car,
+.show-items,
+.select-drop-btn {
+  max-width: 100%;
+}
+
+/* Make React Multi Carousel arrows stay inside container on narrow screens */
+@media (max-width: 767.98px) {
+  .carousel-button-group .react-multiple-carousel__arrow--left,
+  .carousel-button-group button[style*="-40px"] {
+    margin-left: 0 !important;
+  }
+
+  .carousel-button-group button[style*="-30px"] {
+    margin-right: 0 !important;
+  }
+}
+
+/* Global SelectCar.css bleed guard on non-SelectCar grids */
+@media (max-width: 768px) {
+  .row > .col-6.col-sm-4,
+  .row > .col-6.col-sm-3,
+  .row > .col-6.col-md-3 {
+    width: auto;
+  }
+}
+
+/* Sticky filter/product top bar responsiveness */
+.ghx-sticky-bar {
+  padding: 10px clamp(12px, 3vw, 50px) !important;
+  max-width: 100vw;
+  box-sizing: border-box;
+}

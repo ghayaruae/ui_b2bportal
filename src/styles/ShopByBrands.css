@@ -1,0 +1,445 @@
+/* .oe-brand-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: #111;
+  text-align: left;
+}
+
+.oe-brand-title span {
+  color: #111;
+  text-align: left;
+  font-weight: 800;
+}
+
+.blog-section .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.blog-section .row span {
+  display: inline-flex;
+}
+
+.brand-card {
+  margin: 5px;
+  height: 150px;
+  width: 150px;
+  border: 1px solid transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.brand-card:hover {
+  border: 1px solid #cc010c;
+  transform: translateY(-3px);
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.warranty-badge {
+  width: 45px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.warranty-badge-left {
+  width: 45px;
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.supplier-special-badge {
+  width: 55px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.brand-image-container {
+  width: 150px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.brand-image {
+  max-height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.oe-brand-image {
+  max-height: 70px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.fallback-text {
+  font-size: 10px;
+  text-align: center;
+  padding: 8px;
+  color: #333;
+}
+
+.parts-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font-size: 11px;
+  padding: 6px 0;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.brand-card:hover .parts-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.show-more-btn {
+  cursor: pointer;
+  color: #cc010c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.show-more-btn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .brand-card {
+    width: 130px;
+    height: 130px;
+  }
+
+  .brand-image {
+    max-height: 35px;
+  }
+}
+
+.shimmer-brand-card {
+  margin: 5px;
+  height: 150px;
+  width: 150px;
+  border: 1px solid #ddd;
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.shimmer-brand-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  height: 100%;
+  width: 150%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+
+  animation: shimmerMove 1.2s infinite;
+}
+
+@keyframes shimmerMove {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 150%;
+  }
+} */
+
+.oe-brand-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: #111;
+  text-align: left;
+}
+
+.oe-brand-title span {
+  color: #111;
+  text-align: left;
+  font-weight: 800;
+}
+
+/* Responsive Brand Grid */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px);
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.oe-brand-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px);
+  justify-content: center;
+  /* gap: 10px; */
+  width: 100%;
+}
+
+.brand-grid-item {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.brand-card {
+  height: 150px;
+  width: 150px;
+  border: 1px solid transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    transform 0.25s ease,
+    border 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.brand-card:hover {
+  border: 1px solid #cc010c;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.warranty-badge {
+  width: 45px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.warranty-badge-left {
+  width: 45px;
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.supplier-special-badge {
+  width: 55px;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.brand-image-container {
+  width: 150px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.brand-image {
+  max-height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.oe-brand-image {
+  max-height: 70px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.fallback-text {
+  font-size: 10px;
+  text-align: center;
+  padding: 8px;
+  color: #333;
+}
+
+/* Available Parts Overlay */
+.parts-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  font-size: 11px;
+  padding: 6px 0;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.brand-card:hover .parts-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.parts-count {
+  background: #cc000b;
+  border-radius: 50%;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.parts-label {
+  background: #cc000b;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #fff;
+  margin-left: 5px;
+}
+
+/* Show More / Less */
+.brand-show-more-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.show-more-btn {
+  cursor: pointer;
+  color: #cc010c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.show-more-btn:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .brand-grid {
+    grid-template-columns: repeat(auto-fill, 130px);
+    gap: 8px;
+  }
+
+  .brand-card {
+    width: 130px;
+    height: 130px;
+  }
+
+  .brand-image-container {
+    width: 130px;
+  }
+
+  .brand-image {
+    max-height: 35px;
+  }
+
+  .shimmer-brand-card {
+    width: 130px;
+    height: 130px;
+  }
+
+  .brand-title,
+  .oe-brand-title {
+    font-size: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .brand-grid {
+    grid-template-columns: repeat(auto-fill, 120px);
+    gap: 6px;
+  }
+
+  .brand-card {
+    width: 120px;
+    height: 120px;
+  }
+
+  .brand-image-container {
+    width: 120px;
+  }
+
+  .shimmer-brand-card {
+    width: 120px;
+    height: 120px;
+  }
+
+  .warranty-badge,
+  .warranty-badge-left {
+    width: 35px;
+  }
+
+  .supplier-special-badge {
+    width: 42px;
+  }
+
+  .brand-title,
+  .oe-brand-title {
+    font-size: 18px;
+  }
+}
+
+/* Shimmer Section */
+.shimmer-brand-card {
+  margin: 5px;
+  height: 150px;
+  width: 150px;
+  border: 1px solid #ddd;
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+.shimmer-brand-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  height: 100%;
+  width: 150%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerMove 1.2s infinite;
+}
+
+@keyframes shimmerMove {
+  0% {
+    left: -150%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}

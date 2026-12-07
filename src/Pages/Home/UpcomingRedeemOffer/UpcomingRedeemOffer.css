@@ -1,0 +1,792 @@
+/* ============================================================
+   UPCOMING REDEEM OFFER
+   ============================================================ */
+
+.upcoming-redeem-container {
+  /* width: 100%; */
+  font-family: inherit;
+}
+
+.upcoming-redeem-section,
+.upcoming-redeem-carousel {
+  width: 100%;
+}
+
+.upcoming-redeem-carousel-wrapper {
+  position: relative;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+}
+
+.upcoming-redeem-carousel {
+  position: relative;
+}
+
+/* ------------------------------------------------------------
+   CENTERED HEADER
+------------------------------------------------------------ */
+
+.upcoming-redeem-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.upcoming-redeem-header-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #cc000b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.upcoming-redeem-header-title {
+  margin: 0;
+  color: #17352b;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.upcoming-redeem-header-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin: 10px auto 0;
+  background: #cc000b;
+}
+
+/* ------------------------------------------------------------
+   TRACK / ITEMS
+------------------------------------------------------------ */
+
+.upcoming-redeem-carousel .react-multi-carousel-track {
+  align-items: stretch;
+  will-change: transform;
+}
+
+.upcoming-redeem-carousel-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  padding: 0 8px;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.upcoming-redeem-slide {
+  display: flex;
+  width: 100%;
+}
+
+.upcoming-redeem-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e7ebf1;
+  background: #ffffff;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+  cursor: pointer;
+}
+
+.upcoming-redeem-card:hover {
+  border-color: #f2ccce;
+  box-shadow: 0 14px 30px rgba(23, 53, 43, 0.09);
+  transform: translateY(-3px);
+}
+
+/* ------------------------------------------------------------
+   VISUAL
+------------------------------------------------------------ */
+
+.upcoming-redeem-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 195px;
+  padding: 14px 16px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fbfcfe 0%, #f7f9fc 100%);
+  border-bottom: 1px solid #edf0f5;
+}
+
+.visual-label {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid #e5e9ef;
+  background: #ffffff;
+  color: #667386;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.visual-label svg {
+  color: #cc000b;
+  font-size: 11px;
+}
+
+.visual-image-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 150px;
+  padding: 12px 0 18px;
+}
+
+.visual-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.visual-circle-one {
+  width: 158px;
+  height: 158px;
+  border: 1px solid #e4e9ef;
+}
+
+.visual-circle-two {
+  width: 118px;
+  height: 118px;
+  border: 1px dashed #d9dfe8;
+}
+
+.upcoming-redeem-product-image {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 152px;
+  max-height: 148px;
+  object-fit: contain;
+  animation: upcomingProductFloat 4s ease-in-out infinite;
+}
+
+.upcoming-product-placeholder {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #fff0f1;
+  color: #cc000b;
+  font-size: 38px;
+}
+
+.visual-star {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: #e8b93c;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.visual-star-one {
+  top: 10%;
+  right: 14%;
+  font-size: 12px;
+}
+
+.visual-star-two {
+  bottom: 16%;
+  left: 12%;
+  font-size: 9px;
+}
+
+/* ------------------------------------------------------------
+   CONTENT
+------------------------------------------------------------ */
+
+.upcoming-redeem-details-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px 16px 16px;
+}
+
+.offer-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 5px 9px;
+  background: #fff0f1;
+  color: #cc000b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.offer-tag svg {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.offer-tag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offer-title {
+  margin: 0 0 12px;
+  min-height: 2.5em;
+  color: #17352b;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 800;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------
+   POINTS GRID
+------------------------------------------------------------ */
+
+.offer-points-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.points-highlight {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #eadbdd;
+  background: #fffafa;
+}
+
+.points-highlight-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #cc000b;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.points-highlight-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.points-highlight-content span {
+  margin-bottom: 3px;
+  color: #7e8998;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.points-highlight-content strong {
+  color: #17352b;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.points-highlight-content small {
+  margin-top: 2px;
+  color: #7e8998;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.points-needed-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #f1e5c8;
+  border-left: 3px solid #d19a00;
+  background: #fff9e9;
+}
+
+.points-needed-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #fff0c5;
+  color: #b98500;
+  font-size: 15px;
+}
+
+.points-needed-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.points-needed-content span {
+  margin-bottom: 3px;
+  color: #8c7b51;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.points-needed-content strong {
+  color: #8a6500;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.points-needed-content small {
+  margin-top: 2px;
+  color: #9b8b64;
+  font-size: 9px;
+}
+
+/* ------------------------------------------------------------
+   ACTION
+------------------------------------------------------------ */
+
+.reward-action-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.current-points-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 98px;
+  padding: 7px 10px;
+  border: 1px solid #e5e9ef;
+  background: #f8fafc;
+}
+
+.current-points-box span {
+  color: #8590a1;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.current-points-box strong {
+  color: #17352b;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.upcoming-redeem-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 0;
+  background: #cc000b;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.upcoming-redeem-cta:hover {
+  background: #a90009;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.upcoming-redeem-cta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-redeem-cta svg:last-child {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------
+   ARROWS
+------------------------------------------------------------ */
+
+.upcoming-carousel-arrow {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e3e8ef;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #526176;
+  font-size: 12px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 4px 12px rgba(23, 53, 43, 0.14);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.upcoming-carousel-arrow:hover {
+  border-color: #cc000b;
+  background: #cc000b;
+  color: #ffffff;
+}
+
+.upcoming-carousel-arrow-left {
+  left: 14px;
+}
+
+.upcoming-carousel-arrow-right {
+  right: 14px;
+}
+
+/* ------------------------------------------------------------
+   DOTS
+------------------------------------------------------------ */
+
+.upcoming-redeem-carousel-dots {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.upcoming-redeem-carousel-dots li {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcoming-redeem-carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d5dbe3;
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.upcoming-redeem-carousel-dots .react-multi-carousel-dot--active button {
+  width: 22px;
+  border-radius: 10px;
+  background: #cc000b;
+}
+
+/* ------------------------------------------------------------
+   LOADING
+------------------------------------------------------------ */
+
+.upcoming-redeem-loading {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid #e7ebf1;
+  background: #ffffff;
+  text-align: center;
+}
+
+.upcoming-loading-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  background: #fff0f1;
+  color: #cc000b;
+  font-size: 21px;
+}
+
+.upcoming-loading-icon svg {
+  animation: upcomingSpinner 0.8s linear infinite;
+}
+
+.upcoming-redeem-loading h5 {
+  margin: 0;
+  color: #17352b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.upcoming-redeem-loading p {
+  margin: 7px 0 0;
+  color: #7c8798;
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------
+   EMPTY
+------------------------------------------------------------ */
+
+.upcoming-redeem-empty {
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 30px;
+  border: 1px solid #e7ebf1;
+  background: #ffffff;
+}
+
+.upcoming-empty-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #fff0f1;
+  color: #cc000b;
+  font-size: 25px;
+}
+
+.upcoming-empty-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #cc000b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.upcoming-redeem-empty h5 {
+  margin: 0;
+  color: #17352b;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.upcoming-redeem-empty p {
+  max-width: 450px;
+  margin: 6px 0 0;
+  color: #7c8798;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.upcoming-redeem-empty p strong {
+  color: #cc000b;
+}
+
+/* ------------------------------------------------------------
+   ANIMATIONS
+------------------------------------------------------------ */
+
+@keyframes upcomingProductFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes upcomingSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------------------------------------
+   TABLET  (2 cards)
+------------------------------------------------------------ */
+
+@media (max-width: 1023px) {
+  .upcoming-redeem-visual {
+    min-height: 210px;
+    padding: 14px 16px 0;
+  }
+
+  .visual-image-area {
+    min-height: 168px;
+  }
+
+  .visual-circle-one {
+    width: 172px;
+    height: 172px;
+  }
+
+  .visual-circle-two {
+    width: 130px;
+    height: 130px;
+  }
+
+  .upcoming-redeem-product-image {
+    max-width: 168px;
+    max-height: 162px;
+  }
+
+  .offer-title {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------
+   MOBILE  (1 card)
+------------------------------------------------------------ */
+
+@media (max-width: 639px) {
+  .upcoming-redeem-visual {
+    min-height: 235px;
+    padding: 14px 14px 0;
+  }
+
+  .visual-image-area {
+    min-height: 188px;
+  }
+
+  .visual-circle-one {
+    width: 192px;
+    height: 192px;
+  }
+
+  .visual-circle-two {
+    width: 146px;
+    height: 146px;
+  }
+
+  .upcoming-redeem-product-image {
+    max-width: 190px;
+    max-height: 180px;
+  }
+
+  .upcoming-redeem-details-content {
+    padding: 16px 14px 18px;
+  }
+
+  .offer-title {
+    font-size: 17px;
+  }
+
+  .points-highlight,
+  .points-needed-banner {
+    padding: 9px;
+  }
+
+  .points-highlight-content strong,
+  .points-needed-content strong {
+    font-size: 15px;
+  }
+
+  .current-points-box {
+    min-width: 92px;
+  }
+
+  .upcoming-redeem-cta {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .upcoming-carousel-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .upcoming-carousel-arrow-left {
+    left: 10px;
+  }
+
+  .upcoming-carousel-arrow-right {
+    right: 10px;
+  }
+
+  .upcoming-redeem-empty {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .upcoming-redeem-header {
+    margin-bottom: 18px;
+  }
+
+  .upcoming-redeem-header-title {
+    font-size: 20px;
+  }
+}
+
+/* ------------------------------------------------------------
+   REDUCED MOTION
+------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .upcoming-redeem-container *,
+  .upcoming-redeem-container *::before,
+  .upcoming-redeem-container *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

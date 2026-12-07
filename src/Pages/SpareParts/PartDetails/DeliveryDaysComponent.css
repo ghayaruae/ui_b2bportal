@@ -1,0 +1,70 @@
+.delivery-gif-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  display: inline-block;
+}
+
+.delivery-gif-background {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.delivery-gif-text {
+  position: absolute;
+  left: 26%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  line-height: 1.3;
+  white-space: normal;
+  max-width: 78%;
+  animation: delivery-text-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes delivery-text-pulse {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+
+  50% {
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+/* ESTIMATED DELIVERY - BIG */
+.delivery-gif-heading {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+/* Within - SMALL */
+.delivery-gif-subtext {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+/* Delivery Days - BIG */
+.delivery-gif-subtext span {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+@media (max-width: 576px) {
+  .delivery-gif-heading {
+    font-size: 18px;
+  }
+
+  .delivery-gif-subtext {
+    font-size: 10px;
+  }
+
+  .delivery-gif-subtext span {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,70 @@
+.oil-banner-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.oil-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: white;
+}
+
+.banner-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.banner-btn {
+  background: #cc000b;
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.banner-btn:hover {
+  background: #a40008;
+}
+
+@media (max-width: 767.98px) {
+  .oil-banner-img {
+    height: 220px;
+  }
+
+  .banner-title {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .banner-subtitle {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .banner-btn {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+}

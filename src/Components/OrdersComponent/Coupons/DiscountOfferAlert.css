@@ -1,0 +1,150 @@
+.discount-offer-alert {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: linear-gradient(110deg, #fff7f5, #ffffff);
+  border: 1px solid #f1d5d1;
+  border-left: 4px solid #cc000b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.discount-alert-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0ed;
+  color: #cc000b;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+.discount-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.discount-alert-heading {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #cc000b;
+  margin-bottom: 7px;
+}
+
+.discount-alert-animation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  animation: discountFadeUp 0.6s ease both;
+}
+
+.discount-alert-animation span {
+  color: #343434;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.discount-alert-animation strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #cc000b;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 5px 11px;
+  border-radius: 6px;
+  box-shadow: 0 3px 8px rgba(204, 0, 11, 0.18);
+}
+
+.discount-alert-validity {
+  color: #777;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.discount-alert-fire {
+  color: #cc000b;
+  font-size: 22px;
+  animation: discountFire 1.5s ease-in-out infinite;
+}
+
+@keyframes discountFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes discountFire {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 576px) {
+  .discount-offer-alert {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .discount-alert-icon {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    font-size: 16px;
+  }
+
+  .discount-alert-heading {
+    font-size: 9px;
+  }
+
+  .discount-alert-animation {
+    gap: 5px;
+  }
+
+  .discount-alert-animation span {
+    font-size: 11px;
+  }
+
+  .discount-alert-animation strong {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+
+  .discount-alert-validity {
+    font-size: 9px;
+  }
+
+  .discount-alert-fire {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discount-alert-animation,
+  .discount-alert-fire {
+    animation: none;
+  }
+}

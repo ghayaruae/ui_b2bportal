@@ -1,0 +1,30 @@
+.credit-statement-container {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.summary-box {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.table > :not(caption) > * > * {
+    padding: 1rem;
+}
+
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 500;
+}
+
+@media print {
+    .credit-statement-container {
+        background-color: white;
+        padding: 0;
+    }
+    
+    .card {
+        box-shadow: none !important;
+    }
+}

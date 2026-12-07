@@ -1,0 +1,301 @@
+/* =========================================
+   HERO MAIN CONTAINER
+   Size container: all desktop text/spacing scales with cqw,
+   so the strip looks identical at 1200px, 1920px and 2560px.
+========================================= */
+
+.hero-main-container {
+  --hero-red: #dc1019;
+  --hero-red-line: #d6000f;
+
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 14px 12px 0;
+
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+/* =========================================
+   HERO BANNER (strip)
+   Height comes from aspect-ratio on desktop, so the strip
+   image is never stretched. BannerSlider.css must not set
+   a height on it.
+========================================= */
+
+.hero-banner {
+  position: relative;
+
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 10.83 / 1;
+
+  background-image: url("https://business.ghayar.com/assets/images/HeroSection/strip_with_icon_v001.png");
+  background-position: center center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: stretch;
+
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.hero-welcome {
+  position: relative;
+  z-index: 2;
+
+  flex: 0 0 39%;
+  width: 39%;
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 0 1.54cqw 1.7cqw 2.15cqw;
+  box-sizing: border-box;
+}
+
+.welcome-content {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-business-name {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  gap: 0.75cqw;
+
+  font-size: max(11px, 1.15cqw);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.welcome-line {
+  display: inline-block;
+
+  width: max(3px, 0.3cqw);
+  height: max(15px, 1.7cqw);
+
+  flex-shrink: 0;
+  background: var(--hero-red-line);
+  border-radius: 5px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.hero-stats {
+  position: relative;
+  z-index: 2;
+
+  flex: 1 1 61%;
+  min-width: 0;
+  height: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  box-sizing: border-box;
+}
+
+.hero-stat-item {
+  position: relative;
+
+  min-width: 0;
+  height: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 0 0.4cqw 1.3cqw;
+  box-sizing: border-box;
+}
+
+.hero-stat-text {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.hero-stat-item h2 {
+  margin: 0;
+
+  font-size: max(15px, 1.7cqw);
+  font-weight: 800;
+  line-height: 1.1;
+
+  color: var(--hero-red);
+  text-align: center;
+}
+
+.hero-stat-item p {
+  margin: 0.23cqw 0 0;
+
+  font-size: max(9px, 1cqw);
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* =========================================
+   LAPTOP  (max 1100px) – fixed-size strip
+========================================= */
+
+@media (max-width: 1100px) {
+  .hero-main-container {
+    padding: 12px 10px 0;
+    container-type: normal;
+  }
+
+  .hero-banner {
+    height: 110px;
+    min-height: 110px;
+    aspect-ratio: auto;
+
+    background-size: 100% 100%;
+    background-position: center center;
+  }
+
+  .hero-welcome {
+    flex: 0 0 37%;
+    width: 37%;
+    padding: 0 10px 14px 22px;
+  }
+
+  .hero-business-name {
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  .welcome-line {
+    width: 3px;
+    height: 17px;
+  }
+
+  .hero-stat-item {
+    padding: 0 4px 14px;
+  }
+
+  .hero-stat-item h2 {
+    font-size: 18px;
+  }
+
+  .hero-stat-item p {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+}
+
+/* =========================================
+   TABLET  (max 768px)
+========================================= */
+
+@media (max-width: 768px) {
+  .hero-main-container {
+    padding: 8px 8px 0;
+  }
+
+  .hero-banner {
+    height: 105px;
+    min-height: 105px;
+    border-radius: 10px;
+  }
+
+  .hero-welcome {
+    flex: 0 0 35%;
+    width: 35%;
+    padding: 0 6px 10px 12px;
+  }
+
+  .hero-business-name {
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .hero-stat-item {
+    padding: 0 2px 12px;
+  }
+
+  .hero-stat-item h2 {
+    font-size: 15px;
+  }
+
+  .hero-stat-item p {
+    font-size: 9px;
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   MOBILE  (max 480px)
+========================================= */
+
+@media (max-width: 480px) {
+  .hero-main-container {
+    padding: 6px 6px 0;
+  }
+
+  .hero-banner {
+    height: 84px;
+    min-height: 84px;
+    border-radius: 8px;
+  }
+
+  .hero-welcome {
+    flex: 0 0 34%;
+    width: 34%;
+    padding: 0 4px 8px 8px;
+  }
+
+  .hero-business-name {
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .welcome-line {
+    width: 2px;
+    height: 13px;
+  }
+
+  .hero-stat-item {
+    padding: 0 2px 6px;
+  }
+
+  .hero-stat-item h2 {
+    font-size: 12px;
+  }
+
+  .hero-stat-item p {
+    font-size: 8px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}

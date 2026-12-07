@@ -1,0 +1,151 @@
+.new-arrivals-banner-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 0 10px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.new-arrivals-banner-container .slick-slider,
+.new-arrivals-banner-container .slick-list,
+.new-arrivals-banner-container .slick-track {
+  width: 100%;
+}
+
+.new-arrivals-banner-container .slick-slider {
+  margin: 0;
+  padding: 0;
+}
+
+.new-arrivals-banner-container .slick-list {
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.new-arrivals-banner-container .slick-track {
+  display: flex;
+}
+
+.new-arrivals-banner-container .slick-slide {
+  height: auto;
+}
+
+.new-arrivals-banner-container .slick-slide > div {
+  width: 100%;
+  height: 100%;
+}
+
+.new-arrivals-banner-slide {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.new-arrivals-banner-slide img,
+.new-arrivals-banner-slide video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center center;
+  cursor: pointer;
+}
+
+/* Large Desktop */
+@media (min-width: 1400px) {
+  .new-arrivals-banner-slide img,
+  .new-arrivals-banner-slide video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .new-arrivals-banner-slide img,
+  .new-arrivals-banner-slide video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .new-arrivals-banner-slide img,
+  .new-arrivals-banner-slide video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .new-arrivals-banner-container {
+    padding-bottom: 8px !important;
+  }
+
+  .new-arrivals-banner-slide img,
+  .new-arrivals-banner-slide video {
+    width: 100%;
+    height: auto;
+  }
+
+  .new-arrivals-banner-container .slick-dots {
+    margin-top: 8px !important;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .new-arrivals-banner-slide img,
+  .new-arrivals-banner-slide video {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Slick Dots */
+.new-arrivals-banner-container .slick-dots {
+  position: static !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 10px 0 0 !important;
+  padding: 0;
+  list-style: none;
+  bottom: auto !important;
+  z-index: 5;
+}
+
+.new-arrivals-banner-container .slick-dots li {
+  width: 12px;
+  height: 12px;
+  margin: 0 3px;
+}
+
+.new-arrivals-banner-container .slick-dots li button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+}
+
+.new-arrivals-banner-container .slick-dots li button:before {
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  color: #cc000b;
+  opacity: 0.45;
+  font-size: 9px;
+}
+
+.new-arrivals-banner-container .slick-dots li.slick-active button:before {
+  color: #cc000b;
+  opacity: 1;
+}

@@ -1,0 +1,45 @@
+.custom-hint-wrapper {
+  position: absolute;
+  top: -65px;
+  left: 0;
+  z-index: 1000;
+}
+
+.custom-hint-box {
+  background: #17a2b8;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  position: relative;
+  max-width: 200px;
+}
+
+.custom-hint-text {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.custom-hint-close {
+  cursor: pointer;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.custom-hint-close:hover {
+  opacity: 1;
+}
+
+/* Arrow Down */
+.custom-hint-arrow {
+  width: 0;
+  height: 0;
+  margin-left: 20px;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid #17a2b8;
+}

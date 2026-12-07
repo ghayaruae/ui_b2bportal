@@ -1,0 +1,1 @@
+export const default_image = "/assets/images/Logo/coming_soon.jpeg";

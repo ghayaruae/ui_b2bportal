@@ -1,0 +1,576 @@
+/* .rewards-page {
+  padding: 40px 20px;
+  background: #f6f8fb;
+  min-height: 100vh;
+}
+
+.rewards-hero {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #0d6efd;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.rewards-hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 12px;
+}
+
+.rewards-hero p {
+  color: #6b7280;
+  font-size: 17px;
+}
+
+.tier-grid {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tier-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid #ddd;
+}
+
+.tier-card.silver {
+  border-color: #9ca3af;
+}
+
+.tier-card.gold {
+  border-color: #f5b301;
+}
+
+.tier-card.platinum {
+  border-color: #4f46e5;
+}
+
+.tier-top {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.tier-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.tier-top h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.tier-top p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.tier-info {
+  display: grid;
+  gap: 12px;
+}
+
+.tier-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #f9fafb;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.tier-info span {
+  color: #6b7280;
+}
+
+.tier-info strong {
+  color: #111827;
+  text-align: right;
+}
+
+.policy-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.policy-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.policy-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+
+.policy-card p,
+.policy-card li {
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+.policy-card ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+  .tier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewards-hero h1 {
+    font-size: 28px;
+  }
+} */
+
+/* .rewards-page {
+  padding: 40px 20px;
+  background: #f6f8fb;
+  min-height: 100vh;
+}
+
+.rewards-hero {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(204, 0, 11, 0.1);
+  color: #cc000b;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.rewards-hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #0e1f2a;
+  margin-bottom: 12px;
+}
+
+.rewards-hero p {
+  color: #6b7280;
+  font-size: 17px;
+}
+
+.tier-grid {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tier-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid #ddd;
+  transition: 0.3s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-5px);
+}
+
+.tier-card.silver {
+  border-color: #9ca3af;
+}
+
+.tier-card.gold {
+  border-color: #cc000b;
+}
+
+.tier-card.platinum {
+  border-color: #0e1f2a;
+}
+
+.tier-top {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.tier-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+}
+
+.silver .tier-icon {
+  background: #9ca3af;
+}
+
+.gold .tier-icon {
+  background: #cc000b;
+}
+
+.platinum .tier-icon {
+  background: #0e1f2a;
+}
+
+.tier-top h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0e1f2a;
+}
+
+.tier-top p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.tier-info {
+  display: grid;
+  gap: 12px;
+}
+
+.tier-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #f9fafb;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.tier-info span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tier-info span svg {
+  color: #cc000b;
+}
+
+.tier-info strong {
+  color: #111827;
+  text-align: right;
+  font-size: 14px;
+}
+
+.policy-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.policy-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  border-top: 4px solid #cc000b;
+}
+
+.policy-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #0e1f2a;
+  font-weight: 700;
+}
+
+.policy-card p,
+.policy-card li {
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+.policy-card ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+  .tier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewards-hero h1 {
+    font-size: 28px;
+  }
+} */
+
+.rewards-page {
+  padding: 40px 20px;
+  background: #f6f8fb;
+  min-height: 100vh;
+}
+
+.rewards-hero {
+  max-width: 900px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(204, 0, 11, 0.1);
+  color: #cc000b;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.rewards-hero h1 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #0e1f2a;
+  margin-bottom: 12px;
+}
+
+.rewards-hero p {
+  color: #6b7280;
+  font-size: 17px;
+}
+
+.tier-grid {
+  max-width: 1200px;
+  margin: 0 auto 35px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tier-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid #ddd;
+  transition: 0.3s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-5px);
+}
+
+.tier-card.silver {
+  border-color: #9ca3af;
+}
+
+.tier-card.gold {
+  border-color: #cc000b;
+}
+
+.tier-card.platinum {
+  border-color: #0e1f2a;
+}
+
+.tier-top {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.tier-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff;
+}
+
+.silver .tier-icon {
+  background: #9ca3af;
+}
+
+.gold .tier-icon {
+  background: #cc000b;
+}
+
+.platinum .tier-icon {
+  background: #0e1f2a;
+}
+
+.tier-top h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0e1f2a;
+}
+
+.tier-top p {
+  margin: 8px 0 0;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.tier-info {
+  display: grid;
+  gap: 12px;
+}
+
+.tier-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  background: #f9fafb;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.tier-info span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tier-info span svg {
+  color: #cc000b;
+}
+
+.tier-info strong {
+  color: #111827;
+  text-align: right;
+  font-size: 14px;
+}
+
+.policy-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.policy-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: 0.3s ease;
+  border: 1px solid #edf0f2;
+  position: relative;
+  overflow: hidden;
+}
+
+.policy-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: #cc000b;
+}
+
+.policy-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.1);
+}
+
+.policy-icon {
+  min-width: 62px;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #cc000b, #ff3b45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 10px 20px rgba(204, 0, 11, 0.2);
+}
+
+.policy-content {
+  flex: 1;
+}
+
+.policy-card h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #0e1f2a;
+  font-weight: 700;
+}
+
+.policy-card p,
+.policy-card li {
+  color: #6b7280;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.policy-card ul {
+  padding-left: 18px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 992px) {
+  .tier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rewards-hero h1 {
+    font-size: 28px;
+  }
+
+  .policy-card {
+    flex-direction: column;
+  }
+}

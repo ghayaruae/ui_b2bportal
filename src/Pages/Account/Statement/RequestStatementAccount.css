@@ -1,0 +1,72 @@
+.profile-header-container {
+  position: relative;
+  margin-bottom: 90px;
+}
+
+/* COVER */
+.profile-cover {
+  height: 220px;
+  background: linear-gradient(135deg, #5a6dfc, #3046ff);
+  border-radius: 0 0 20px 20px;
+}
+
+/* CARD */
+.profile-card {
+  background: #ffffff;
+  width: 85%;
+  margin: auto;
+  border-radius: 12px;
+  padding: 70px 20px 25px;
+  position: relative;
+  top: -70px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* AVATAR */
+.profile-avatar-wrapper {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  background: #6c7cff;
+  color: #fff;
+  font-size: 42px;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* CAMERA */
+.profile-camera-btn {
+  position: absolute;
+  bottom: 4px;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+  .profile-card {
+    width: 95%;
+  }
+
+  .profile-cover {
+    height: 180px;
+  }
+
+}

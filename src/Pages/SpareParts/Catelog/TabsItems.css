@@ -1,0 +1,256 @@
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.tabs-items-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 20px 15px;
+  box-sizing: border-box;
+}
+
+/* ================================
+   GLOBAL CATEGORY GRID
+   7 CARDS PER ROW
+================================ */
+
+.tabs-parent-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px 8px;
+  width: 100%;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+/* ================================
+   CATEGORY ITEM
+================================ */
+
+.tabs-category-item {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* ================================
+   TITLE SPACE
+================================ */
+
+.tabs-category-title-slot {
+  width: 100%;
+  height: 25px;
+  min-height: 25px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ================================
+   SECTION TITLE
+================================ */
+
+.tabs-section-header {
+  width: 100%;
+  min-width: 0;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.tabs-section-accent {
+  flex: 0 0 3px;
+  width: 3px;
+  height: 14px;
+  background: #cc000b;
+  border-radius: 3px;
+}
+
+.tabs-section-header h4 {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 85%;
+  margin: 0;
+  padding: 0;
+  color: #000;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabs-section-line {
+  flex: 1 1 auto;
+  min-width: 5px;
+  height: 1px;
+  background: #dedede;
+}
+
+/* ================================
+   CATEGORY CARD
+================================ */
+
+.tabs-category-card {
+  width: 100%;
+  height: 112px;
+  margin-top: -2px;
+  padding: 3px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* ================================
+   HOVER
+================================ */
+
+.tabs-category-item:hover .tabs-category-card {
+  border-color: #cc000b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ================================
+   CATEGORY IMAGE
+================================ */
+
+/* .tabs-category-image {
+  width: 100%;
+  height: 82px;
+  min-height: 82px;
+  margin-top: -6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.tabs-category-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.08);
+} */
+
+.tabs-category-image {
+  width: 100%;
+  height: 88px;
+  min-height: 88px;
+  margin-top: -4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tabs-category-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.18);
+}
+
+/* ================================
+   CATEGORY NAME
+================================ */
+
+.tabs-category-card p {
+  width: 100%;
+  min-height: 23px;
+  max-height: 23px;
+
+  margin: -1px 0 0;
+  padding: 0 2px;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: #222;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 992px) {
+  .tabs-parent-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .tabs-category-card {
+    height: 112px;
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 576px) {
+  .tabs-items-container {
+    padding: 15px 10px;
+  }
+
+  .tabs-parent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .tabs-category-title-slot {
+    height: 24px;
+    min-height: 24px;
+  }
+
+  .tabs-section-header {
+    height: 22px;
+  }
+
+  .tabs-section-header h4 {
+    font-size: 10px;
+  }
+
+  .tabs-category-card {
+    height: 108px;
+    padding: 3px;
+  }
+
+  .tabs-category-image {
+    height: 78px;
+    min-height: 78px;
+  }
+
+  .tabs-category-card p {
+    font-size: 10px;
+  }
+}
