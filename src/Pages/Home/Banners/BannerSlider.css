@@ -17,10 +17,15 @@
   max-width: 2560px;
   margin: 0 auto;
 
-  /* Automatic height based on image ratio */
-  aspect-ratio: var(--banner-ratio);
-  height: auto;
-  min-height: 0;
+  /* ---------------------------------------------------
+     DESKTOP HEIGHT
+     • Baseline 600px on a normal desktop
+     • Grows / shrinks automatically as viewport width
+       changes  →  40vw of screen width
+     • Hard cap at 950px so it never gets absurdly tall
+  --------------------------------------------------- */
+  height: clamp(600px, 40vw, 950px);
+  min-height: 600px;
 
   overflow: hidden;
 
@@ -164,7 +169,6 @@
 
 /* =========================================
    MAKE MODEL SERIES SELECTS
-   Preserve original select heights
 ========================================= */
 
 .uni-car-banner-selects {
@@ -278,16 +282,13 @@
 
 /* =========================================
    LARGE DESKTOP (1600px+)
+   Height inherits the clamp() from base
+   → grows automatically with viewport
 ========================================= */
 
 @media (min-width: 1600px) {
   .uni-car-banner {
     --hero-bottom: calc(var(--bw) / 10.83 + 13px);
-
-    height: auto;
-    aspect-ratio: var(--banner-ratio);
-
-    background-size: 100% 100%;
   }
 
   .uni-car-banner > .hero-main-container {
@@ -307,15 +308,14 @@
 
 /* =========================================
    ULTRA WIDE DESKTOP (2200px+)
+   Height inherits the clamp() from base
+   → still grows with viewport
 ========================================= */
 
 @media (min-width: 2200px) {
   .uni-car-banner {
     --hero-bottom: calc(var(--bw) / 10.83 + 14px);
     --box-gap: 2vw;
-
-    height: auto;
-    aspect-ratio: var(--banner-ratio);
   }
 
   .uni-car-banner > .hero-main-container {
@@ -336,6 +336,7 @@
 
 /* =========================================
    LAPTOP (769px - 1100px)
+   Responsive height between 520px and 600px
 ========================================= */
 
 @media (min-width: 769px) and (max-width: 1100px) {
@@ -343,9 +344,8 @@
     --hero-bottom: 122px;
     --box-gap: 14px;
 
-    aspect-ratio: auto;
-    height: 480px;
-    min-height: 480px;
+    height: clamp(520px, 55vw, 600px);
+    min-height: 520px;
 
     background-size: 100% auto;
     background-position: center top;
@@ -397,7 +397,6 @@
 
 @media (max-width: 768px) {
   .uni-car-banner {
-    aspect-ratio: auto;
     height: auto;
     min-height: 340px;
 

@@ -1,4 +1,4 @@
-// import  { useContext, useEffect, useState } from "react";
+// import { useContext, useEffect, useState } from "react";
 // import Select, { components } from "react-select";
 // import { useNavigate } from "react-router-dom";
 // import { useTranslation } from "react-i18next";
@@ -147,6 +147,7 @@
 
 //         setModels([]);
 //         setSeries([]);
+//         // eslint-disable-next-line react-hooks/exhaustive-deps
 //     }, [vehicleType]);
 
 //     // =========================
@@ -168,6 +169,7 @@
 //         };
 
 //         GetMakes();
+//         // eslint-disable-next-line react-hooks/exhaustive-deps
 //     }, [vehicleType]);
 
 //     // =========================
@@ -224,6 +226,7 @@
 //         };
 
 //         GetModels();
+//         // eslint-disable-next-line react-hooks/exhaustive-deps
 //     }, [selectedCarMake, defaultMake, vehicleType, carInfo, makes]);
 
 //     // =========================
@@ -254,6 +257,7 @@
 //         };
 
 //         GetSeries();
+//         // eslint-disable-next-line react-hooks/exhaustive-deps
 //     }, [selectedCarMake, selectedCarModel, carInfo, vehicleType]);
 
 //     // =========================
@@ -266,11 +270,7 @@
 //         let response;
 
 //         if (isTruck) {
-//             response = await axiosGet(
-//                 `/Parts/GetTruckInfo?pc_id=${encodeURIComponent(
-//                     vehicleID
-//                 )}&lang=${encodeURIComponent(locale || "")}`
-//             );
+//             response = await axiosGet(`/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || "")}`);
 //         } else {
 //             response = await axios.get(
 //                 `${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(
@@ -316,8 +316,10 @@
 //         }
 
 //         if (selectedVehicleID) {
-//             const manufacturerID = selectedCarMake || getManufacturerID(carInfo);
-//             const modelSeriesID =selectedCarModel || getModelSeriesID(carInfo);
+//             const manufacturerID =
+//                 selectedCarMake || getManufacturerID(carInfo);
+//             const modelSeriesID =
+//                 selectedCarModel || getModelSeriesID(carInfo);
 
 //             localStorage.setItem(VEHICLE_STORAGE_KEY, selectedVehicleID);
 
@@ -338,17 +340,14 @@
 //             setMyGarageCars(GetGarages());
 //             saveScrollPosition();
 
-//             if (redirectURL) {
-//                 window.location = redirectURL;
-//             } else {
-//                 window.location.reload();
-//             }
+//             window.location.href = redirectURL || "/Spare-Parts/Catelog";
 
 //             return;
 //         }
 
 //         if (GetPlaceHolder("SERIES")) {
-//             navigate("/Spare-Parts/Catelog");
+//             window.location.href = "/Spare-Parts/Catelog";
+//             return;
 //         }
 
 //         saveScrollPosition();
@@ -380,7 +379,7 @@
 
 //         if (redirectRemoveURL) {
 //             window.history.replaceState(null, "", "/");
-//             window.location = redirectRemoveURL;
+//             window.location.href = redirectRemoveURL;
 //         } else {
 //             window.location.reload();
 //         }
@@ -441,11 +440,7 @@
 
 //             saveScrollPosition();
 
-//             if (redirectURL) {
-//                 window.location = redirectURL;
-//             } else {
-//                 window.location.reload();
-//             }
+//             window.location.href = redirectURL || "/Spare-Parts/Catelog";
 //         } catch (error) {
 //             console.error("Error decoding VIN:", error);
 //             alert("Unable to decode VIN. Please select your vehicle manually.");
@@ -457,6 +452,7 @@
 //     // =========================
 //     // SELECT STYLES
 //     // =========================
+
 //     const customStyles = {
 //         menuPortal: (base) => ({
 //             ...base,
@@ -486,8 +482,8 @@
 //             textAlign: dir === "rtl" ? "right" : "left",
 //             paddingLeft: "12px",
 //             paddingRight: dir === "rtl" ? "12px" : "0px",
-//             borderRadius: "20px", // Updated for pill shape
-//             border: "1px solid #dcdcdc", // Lighter border matching reference
+//             borderRadius: "20px",
+//             border: "1px solid #dcdcdc",
 //             boxShadow: "none",
 //             backgroundColor: "#fff",
 //             minHeight: "38px",
@@ -609,19 +605,19 @@
 //                 handleCloseTip();
 
 //                 if (makeSection && e) {
-//                     window.location = `/Car-Brands/${e.label}`;
+//                     window.location.href = `/Car-Brands/${e.label}`;
 //                 }
 //             }}
 //             placeholder={GetPlaceHolder("MAKE") ?? t("Car Make")}
 //             value={
 //                 selectedCarMake
 //                     ? makes?.find(
-//                         (item) => item.MFA_ID === selectedCarMake
-//                     ) || null
+//                           (item) => item.MFA_ID === selectedCarMake
+//                       ) || null
 //                     : makes?.find(
-//                         (item) =>
-//                             item.MFA_BRAND === GetPlaceHolder("MAKE")
-//                     ) || null
+//                           (item) =>
+//                               item.MFA_BRAND === GetPlaceHolder("MAKE")
+//                       ) || null
 //             }
 //         />
 //     );
@@ -674,8 +670,8 @@
 //             value={
 //                 selectedVehicleID
 //                     ? series.find(
-//                         (item) => item.value === selectedVehicleID
-//                     )
+//                           (item) => item.value === selectedVehicleID
+//                       )
 //                     : null
 //             }
 //             isClearable
@@ -689,16 +685,13 @@
 //     return (
 //         <div dir={dir} className="container-fluid">
 //             <div
-//                 className={`uni-car-banner ${isTruck
-//                     ? "uni-car-banner-truck"
-//                     : "uni-car-banner-car"
-//                     }`}
+//                 className={`uni-car-banner ${
+//                     isTruck
+//                         ? "uni-car-banner-truck"
+//                         : "uni-car-banner-car"
+//                 }`}
 //             >
-
-//                 {
-//                     isMobile === false &&
-//                     <HeroSection />
-//                 }
+//                 {isMobile === false && <HeroSection />}
 
 //                 {/* VEHICLE SEARCH */}
 //                 <div className="uni-car-banner-search" dir={dir}>
@@ -752,8 +745,7 @@
 //                 </div>
 
 //                 {/* ACTION BUTTONS */}
-//                 {
-//                     isMobile === false &&
+//                 {isMobile === false && (
 //                     <div className="uni-car-banner-actions">
 //                         <button
 //                             type="button"
@@ -781,16 +773,13 @@
 //                             <i className="fas fa-arrow-right ml-2 action-arrow" />
 //                         </button>
 //                     </div>
-//                 }
+//                 )}
 //             </div>
 //         </div>
 //     );
 // };
 
 // export default BannerSlider;
-
-
-
 
 
 import { useContext, useEffect, useState } from "react";
