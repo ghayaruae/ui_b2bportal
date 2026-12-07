@@ -124,7 +124,7 @@ const Header = ({ openDrawer, isMobile }) => {
      LOGO HEIGHT + BAR HEIGHT (per country)
   ========================================= */
   const logoHeight = Config.country === "ksa" ? 100 : 63;
-  const logoBarMinHeight = logoHeight + 24; // 12px top + 12px bottom breathing room
+  const logoBarMinHeight = logoHeight + 10;
 
   /* =========================================
      CHANGE VEHICLE TYPE  (UNCHANGED LOGIC)
