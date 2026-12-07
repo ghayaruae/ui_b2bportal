@@ -49,7 +49,7 @@ const AllMakesList = () => {
           {/* {loading === true && <div><center className='mt-5 pt-5'><Spinner/>Please wait...</center></div>} */}
           <h3 style={{ fontWeight: 500 }}>
             {/* {t('vehicle_parts_car_brands', { makes: makes ? makes.length : 0, cars: cars })}</h3> */}
-            {Number(vehicleType) === 1 ? `Vehicle parts for ${makes.length} trucks brands and ${cars} cars` :`Vehicle parts for ${makes.length} car brands and ${cars} cars`}</h3>
+            {Number(vehicleType) === 1 ? `Vehicle parts for ${makes.length} trucks brands and ${cars} trucks` :`Vehicle parts for ${makes.length} car brands and ${cars} cars`}</h3>
 
           <div className='row'>
             {

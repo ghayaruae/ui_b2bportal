@@ -1270,8 +1270,7 @@ const PartDetails = () => {
                 }
 
                 {
-                  (currency || "").toLowerCase() !== "usd" &&
-                  partInfo &&
+                  (currency || "").toLowerCase() !== "usd" && partInfo &&
                   <RedeemOfferSlider />
                 }
 
