@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -13,7 +12,6 @@ import { CartsContext } from "../Context/CartsContext";
 import MyGarage from "./MyGarage";
 import MyCarSelection from "./MyCarSelection";
 import TrainingModal from "./TrainingModal";
-
 
 /* =========================================
    VEHICLE IMAGE BUTTONS (Car / Truck)
@@ -118,7 +116,15 @@ const Header = ({ openDrawer, isMobile }) => {
   const logo =
     Config.country === "uae"
       ? "/assets/images/Logo/Ghayar.png"
-      : Config.country === "ksa" ? "/assets/images/Logo/ghayar_alemtiyaz.png" : "/assets/images/Logo/car7_transparent_powered_by.png";
+      : Config.country === "ksa"
+        ? "/assets/images/Logo/ghayar_alemtiyaz.png"
+        : "/assets/images/Logo/car7_transparent_powered_by.png";
+
+  /* =========================================
+     LOGO HEIGHT + BAR HEIGHT (per country)
+  ========================================= */
+  const logoHeight = Config.country === "ksa" ? 100 : 63;
+  const logoBarMinHeight = logoHeight + 24; // 12px top + 12px bottom breathing room
 
   /* =========================================
      CHANGE VEHICLE TYPE  (UNCHANGED LOGIC)
@@ -260,7 +266,7 @@ const Header = ({ openDrawer, isMobile }) => {
         }}
       >
         {/* =========================================
-            MOBILE TOP BAR
+            MOBILE TOP BAR  (hamburger + cart only)
         ========================================= */}
         <div className="ghx-mobile-bar">
           <button
@@ -272,13 +278,6 @@ const Header = ({ openDrawer, isMobile }) => {
           >
             <i className="fas fa-bars"></i>
           </button>
-
-          <img
-            className="ghx-mobile-logo"
-            src={logo}
-            alt="Ghayar Logo"
-            onClick={() => navigate("/")}
-          />
 
           <div
             className="ghx-mobile-cart"
@@ -298,6 +297,9 @@ const Header = ({ openDrawer, isMobile }) => {
           </div>
         </div>
 
+        {/* =========================================
+            MARQUEE
+        ========================================= */}
         {marqueeRows?.length > 0 && hasDiscount && (
           <div className="header-top gh-marquee-header">
             <div className="container-fluid" dir="ltr">
@@ -346,80 +348,42 @@ const Header = ({ openDrawer, isMobile }) => {
           </div>
         )}
 
-
-       
-           <div className="header-middle" style={{ borderTop: "0px", padding: '0', paddingTop: '12px', display: isMobile ? 'none' : 'block' }}>
-          <div className="container-fluid">
-
-            <div className="header-left col-sm-3 w-auto pl-0 pd-1"></div>
-            {/* End .header-left */}
-
-            <div className="header-right w-lg-max">
-              <div
-                style={{
-                  direction: dir,
-                  width: '530px',
-                  cursor: "pointer"
-                }}
-                className="header-icon header-search header-search-inline header-search-category mt-0">
-                <img
-                  src={logo}
-                  style={{
-                    height: Config.country === "ksa" ? '100px' : "63px",
-                    margin: 'auto'
-                  }}
-                  onClick={() =>
-                    window.location.href = "/"
-                  }
-                  alt="Ghayar Logo"
-                />
-
-              </div>
-              {/* End .header-search */}
-
-              <div className="pl-3 pr-3 pt-1 pb-1"
-                style={{ display: "flex", alignItems: "center", right: '15px', position: 'absolute' }}>
-              </div>
-
-
-              {/* End .dropdown */}
-            </div>
-            {/* End .header-right */}
-          </div>
-          {/* End .container-fluid */}
+        {/* =========================================
+            LOGO BAR  (logo always centered at
+            50% of the browser viewport)
+        ========================================= */}
+        <div
+          className="ghx-logo-bar"
+          style={{ minHeight: `${logoBarMinHeight}px` }}
+        >
+          <img
+            className="ghx-logo-centered"
+            src={logo}
+            style={{ height: `${logoHeight}px` }}
+            onClick={() => (window.location.href = "/")}
+            alt="Ghayar Logo"
+          />
         </div>
 
-
+        {/* =========================================
+            DESKTOP SEARCH + USER OPTIONS ROW
+        ========================================= */}
         <div className="ghx-top-wrapper">
           <div className="container-fluid">
             <div className="ghx-top-content">
-              {/* LOGO */}
+              {/* VEHICLE TOGGLE */}
               <div className="ghx-brand">
-
                 <VehicleToggle
                   vehicleType={vehicleType}
                   onChange={handleChangeVehicle}
                 />
-
-                <div className="ghx-brand-divider"></div>
-
-                <span onClick={() => setShowCarModal(true)}>
-                  Auto Spare Parts
-                </span>
               </div>
 
-              {/* SEARCH & VEHICLE TOGGLE */}
+              {/* SEARCH BAR */}
               <div className="ghx-search-section">
-                {/* Search Bar */}
                 <div className="ghx-search-wrapper">
                   <SearchBar />
                 </div>
-
-                {/* Vehicle Toggle (Exactly next to search bar) */}
-                {/* <VehicleToggle
-                  vehicleType={vehicleType}
-                  onChange={handleChangeVehicle}
-                /> */}
               </div>
 
               {/* MY CARS */}

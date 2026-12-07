@@ -8,7 +8,37 @@
 }
 
 /* =========================================
-   TOP HEADER
+   LOGO BAR  (always visible – logo is
+   pinned to the exact horizontal center
+   of the browser viewport)
+========================================= */
+
+.ghx-logo-bar {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  overflow: hidden;
+}
+
+.ghx-logo-centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: auto;
+  max-width: 90vw;
+  object-fit: contain;
+
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   TOP HEADER ROW
 ========================================= */
 
 .ghx-top-wrapper {
@@ -30,7 +60,7 @@
 }
 
 /* =========================================
-   BRAND / LOGO
+   BRAND (now only holds the vehicle toggle)
 ========================================= */
 
 .ghx-brand {
@@ -39,16 +69,7 @@
   gap: 11px;
 
   flex-shrink: 0;
-  cursor: pointer;
   white-space: nowrap;
-}
-
-.ghx-brand img {
-  display: block;
-  width: auto;
-  max-width: 225px;
-  height: 48px;
-  object-fit: contain;
 }
 
 .ghx-brand-divider {
@@ -58,11 +79,9 @@
   background: #dedede;
 }
 
-.ghx-brand > span {
-  font-size: 12px;
-  font-weight: 600;
-  color: #333;
-}
+/* =========================================
+   MARQUEE
+========================================= */
 
 .gh-marquee-header {
   background: #ffffff;
@@ -222,7 +241,7 @@
 .ghx-search-wrapper {
   flex: 1;
   min-width: 0;
-  max-width: 550px; /* Search bar ki width choti karne ke liye */
+  max-width: 550px;
   margin: 0;
   padding: 0;
 }
@@ -232,7 +251,6 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  margin-right: 25px; /* Right side ke section se spacing ke liye */
   z-index: 2;
 }
 
@@ -625,17 +643,6 @@
   outline-offset: 2px;
 }
 
-.ghx-mobile-logo {
-  justify-self: center;
-
-  width: auto;
-  height: 38px;
-  max-width: 145px;
-
-  object-fit: contain;
-  cursor: pointer;
-}
-
 .ghx-mobile-cart {
   position: relative;
   justify-self: end;
@@ -962,11 +969,6 @@
     gap: 8px;
   }
 
-  .ghx-brand img {
-    height: 43px;
-    max-width: 190px;
-  }
-
   .ghx-brand > span {
     font-size: 10px;
   }
@@ -1026,6 +1028,12 @@
     background: #fff;
     border-bottom: 1px solid #e8e8e8;
   }
+
+  /* With only hamburger + cart inside the bar,
+     force the cart into the 3rd (right-most) column */
+  .ghx-mobile-cart {
+    grid-column: 3;
+  }
 }
 
 /* Sidebar is a mobile-only pattern */
@@ -1045,11 +1053,6 @@
     padding: 6px 8px;
   }
 
-  .ghx-mobile-logo {
-    height: 34px;
-    max-width: 130px;
-  }
-
   .ghx-hamburger,
   .ghx-mobile-cart {
     width: 40px;
@@ -1063,6 +1066,10 @@
   .ghx-mobile-cart > i {
     font-size: 20px;
   }
+
+  .ghx-logo-centered {
+    max-width: 85vw;
+  }
 }
 
 /* =========================================
@@ -1070,17 +1077,16 @@
 ========================================= */
 
 @media (max-width: 380px) {
-  .ghx-mobile-logo {
-    height: 30px;
-    max-width: 108px;
-  }
-
   .ghx-hamburger {
     font-size: 19px;
   }
 
   .ghx-sidebar {
     width: 90%;
+  }
+
+  .ghx-logo-centered {
+    max-width: 82vw;
   }
 }
 
