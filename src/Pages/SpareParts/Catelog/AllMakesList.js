@@ -46,14 +46,12 @@ const AllMakesList = () => {
       <CarInfoBox />
       <div className="parts p-2 p-md-4 p-xl-5">
         <div className="container-fluid" >
-          {/* {loading === true && <div><center className='mt-5 pt-5'><Spinner/>Please wait...</center></div>} */}
           <h3 style={{ fontWeight: 500 }}>
-            {/* {t('vehicle_parts_car_brands', { makes: makes ? makes.length : 0, cars: cars })}</h3> */}
             {Number(vehicleType) === 1 ? `Vehicle parts for ${makes.length} trucks brands and ${cars} trucks` :`Vehicle parts for ${makes.length} car brands and ${cars} cars`}</h3>
 
           <div className='row'>
             {
-              makes && makes.map((make, idx) => {
+              makes && makes.filter(item=> item?.TOTAL_PCS > 0).map((make, idx) => {
                 return <div key={make.MFA_ID || idx} style={{ cursor: 'pointer' }} className='col-12 col-sm-6 col-md-4 col-lg-3' onClick={() => { removeCar(make.MFA_BRAND); }}>
                   <span className='alert alert-default d-flex justify-content-between align-items-center'>
                     {make.MFA_BRAND}
