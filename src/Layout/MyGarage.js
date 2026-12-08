@@ -142,7 +142,7 @@ const MyGarage = ({ showDropdown }) => {
     try {
       const business_id = localStorage.getItem("business_id");
 
-      const response = await axiosGet(`/Users/GetMyCars`, { business_id });
+      const response = await axiosGet(`/Users/GetMyCars`, { business_id, vehicleType });
 
       setMySavedCars(response.data.data);
     } catch (error) {
