@@ -1,26 +1,40 @@
+
 import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { ConfigContext } from '../../Context/ConfigContext';
 import Swal from 'sweetalert2';
 import { FiX } from "react-icons/fi";
-import "./SearchBar.css"
+import "./SearchBar.css";
 import { axiosGet } from '../../Apis/axiosMethods';
 import Config from '../../appConfig';
 import { default_image } from '../../Images';
 
 const SearchBar = () => {
   const { t } = useTranslation();
-  const { gdcURL, handleCloseSearchInputTip, searchInputTip, modalZIndex, setModalZIndex } = useContext(ConfigContext);
+
+  const {
+    gdcURL,
+    handleCloseSearchInputTip,
+    searchInputTip,
+    modalZIndex,
+    setModalZIndex,
+    vehicleType
+  } = useContext(ConfigContext);
+
   const [keyword, setKeyword] = useState('');
   const [searchResDisplay, setSearchResDisplay] = useState(false);
   const [SearchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
+
   const navigate = useNavigate();
   const divRef = useRef(null);
+
   const lang = localStorage.getItem('lang');
   const dir = localStorage.getItem('dir');
+
+  const isTruck = Number(vehicleType) === 1;
 
   const [showOverlay, setShowOverlay] = useState(false);
   const [showStatementModal, setShowStatementModal] = useState(false);
@@ -53,12 +67,15 @@ const SearchBar = () => {
               .toUpperCase()}`;
 
             if (seen.has(key)) return false;
+
             seen.add(key);
             return true;
           }
 
           const key = `${doc.SEARCH_TYPE}_${doc.ART_ID}_${doc.SUP_ID}_${doc.ART_SEARCH_NUMBER}`;
+
           if (seen.has(key)) return false;
+
           seen.add(key);
           return true;
         });
@@ -82,9 +99,11 @@ const SearchBar = () => {
 
   const handleChange = (e) => {
     const value = e.target.value;
+
     setKeyword(value);
     setSearchResDisplay(true);
-    handleCloseSearchInputTip()
+
+    handleCloseSearchInputTip();
   };
 
   const navigateHandle = (part) => {
@@ -102,7 +121,10 @@ const SearchBar = () => {
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "");
 
-    if (part?.SEARCH_TYPE === "IAMNumber" || part?.SEARCH_TYPE === "ArticleNumber") {
+    if (
+      part?.SEARCH_TYPE === "IAMNumber" ||
+      part?.SEARCH_TYPE === "ArticleNumber"
+    ) {
       navigate(`/Spare-Parts/Details/${slug}-${part.ART_SEARCH_NUMBER}-${part.SUP_ID}`);
       return;
     }
@@ -148,9 +170,13 @@ const SearchBar = () => {
       });
     } else {
       setSearchResDisplay(false);
+
       if (SearchResults.length > 0) {
         const part = SearchResults[0];
-        document.getElementById("keyword_input").value = part.SEARCH_KEY_WORDS.join(" ");
+
+        document.getElementById("keyword_input").value =
+          part.SEARCH_KEY_WORDS.join(" ");
+
         navigateHandle(part);
       }
     }
@@ -159,17 +185,25 @@ const SearchBar = () => {
   const handleKeyDown = (event) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
+
       setHighlightedIndex((prev) =>
         prev < SearchResults.length - 1 ? prev + 1 : 0
       );
+
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+
       setHighlightedIndex((prev) =>
         prev > 0 ? prev - 1 : SearchResults.length - 1
       );
+
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      if (highlightedIndex >= 0 && highlightedIndex < SearchResults.length) {
+
+      if (
+        highlightedIndex >= 0 &&
+        highlightedIndex < SearchResults.length
+      ) {
         navigateHandle(SearchResults[highlightedIndex]);
         setSearchResDisplay(false);
       } else {
@@ -186,20 +220,20 @@ const SearchBar = () => {
 
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const GetImage = (part) => {
     if (part.SEARCH_TYPE === 'CATEGORY') {
       return `${gdcURL}/category-images/600x600/${part.STR_ID}`;
-    }
-    else if (part.SEARCH_TYPE === 'IAMNumber') {
+    } else if (part.SEARCH_TYPE === 'IAMNumber') {
       return `${Config.api}/Parts/GetAFMImages?part_number=${encodeURIComponent(part?.ART_SEARCH_NUMBER || '')}&sup_id=${part?.SUP_ID}`;
-    }
-    else if (part?.SEARCH_TYPE === 'OENumber') {
+    } else if (part?.SEARCH_TYPE === 'OENumber') {
       return `${Config.api}/Parts/GetOEImages?part_number=${encodeURIComponent(part?.ART_SEARCH_NUMBER || '')}`;
-    }
-    else if (part.SEARCH_TYPE === 'PRODUCTS') {
+    } else if (part.SEARCH_TYPE === 'PRODUCTS') {
       return `${gdcURL}/product-images/600x600/${part.ART_ID}`;
     }
 
@@ -246,6 +280,7 @@ const SearchBar = () => {
     setHighlightedIndex(-1);
 
     const input = document.getElementById('keyword_input');
+
     if (input) {
       input.value = '';
       input.focus();
@@ -268,6 +303,7 @@ const SearchBar = () => {
         }
 
         if (seen.has(oeNumber)) return;
+
         seen.add(oeNumber);
         finalResults.push(item);
       } else {
@@ -327,11 +363,13 @@ const SearchBar = () => {
               <span className="custom-hint-text">
                 Search by OE number or Aftermarket number.
               </span>
+
               <FiX
                 onClick={handleCloseSearchInputTip}
                 style={{ cursor: "pointer" }}
               />
             </div>
+
             <div className="custom-hint-arrow" />
           </div>
         )}
@@ -341,9 +379,9 @@ const SearchBar = () => {
             onKeyDown={handleKeyDown}
             onChange={handleChange}
             onFocus={() => {
-              setShowOverlay(true)
-              handleCloseSearchInputTip()
-              setModalZIndex(false)
+              setShowOverlay(true);
+              handleCloseSearchInputTip();
+              setModalZIndex(false);
             }}
             onBlur={() => setShowOverlay(false)}
             type="text"
@@ -355,6 +393,7 @@ const SearchBar = () => {
             id="keyword_input"
             autoComplete='off'
           />
+
           <div className="input-group-append">
             {keyword && (
               <span
@@ -369,6 +408,7 @@ const SearchBar = () => {
                 <FiX />
               </span>
             )}
+
             <span
               style={{
                 backgroundColor: '#f4f4f4',
@@ -383,21 +423,30 @@ const SearchBar = () => {
             >
               {t('example')}
               {" \u00A0  "}{" "}
-              <i style={{ fontSize: '12px' }}
-                className={`fas fa-info-circle`}></i>
+              <i
+                style={{ fontSize: '12px' }}
+                className="fas fa-info-circle"
+              />
             </span>
 
-            <button onClick={() => onNavigateBy()} style={{
-              paddingTop: 'unset',
-              paddingBottom: 'unset',
-              borderRadius: '0px',
-              marginRight: dir === 'rtl' ? '8px' : '',
-              minWidth: '72px',
-              width: 'auto',
-              paddingLeft: '14px',
-              paddingRight: '14px',
-              transition: 'background-color 0.3s ease',
-            }} className="btn btn-primary" type="button">{t("search")} </button>
+            <button
+              onClick={() => onNavigateBy()}
+              style={{
+                paddingTop: 'unset',
+                paddingBottom: 'unset',
+                borderRadius: '0px',
+                marginRight: dir === 'rtl' ? '8px' : '',
+                minWidth: '72px',
+                width: 'auto',
+                paddingLeft: '14px',
+                paddingRight: '14px',
+                transition: 'background-color 0.3s ease',
+              }}
+              className="btn btn-primary"
+              type="button"
+            >
+              {t("search")}
+            </button>
           </div>
         </div>
 
@@ -422,6 +471,7 @@ const SearchBar = () => {
                 zIndex: 0
               }}
             />
+
             <div style={{ position: 'relative', zIndex: 1 }}>
               {!loading && SearchResults?.length === 0 && (
                 <div className="mt-2 text-danger text-center">
@@ -431,21 +481,24 @@ const SearchBar = () => {
 
               {!loading && (
                 <table className="table mb-0">
-                  {groupedResults.map((item, index) => (
-                    <tr
-                      key={index}
-                      style={{ cursor: 'pointer', zIndex: 999999 }}
-                      onClick={() => navigateHandle(item)}
-                    >
-                      <PartImageCell item={item} />
-                      <td>
-                        {item.SEARCH_TYPE === 'OENumber'
-                          ? `OEN ${getOEMNumber(item)}`
-                          : item.SEARCH_KEY_WORDS?.join(" ")
-                        }
-                      </td>
-                    </tr>
-                  ))}
+                  <tbody>
+                    {groupedResults.map((item, index) => (
+                      <tr
+                        key={index}
+                        style={{ cursor: 'pointer', zIndex: 999999 }}
+                        onClick={() => navigateHandle(item)}
+                      >
+                        <PartImageCell item={item} />
+
+                        <td>
+                          {item.SEARCH_TYPE === 'OENumber'
+                            ? `OEN ${getOEMNumber(item)}`
+                            : item.SEARCH_KEY_WORDS?.join(" ")
+                          }
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
                 </table>
               )}
             </div>
@@ -461,7 +514,10 @@ const SearchBar = () => {
             background: "rgba(0,0,0,0.3)",
             zIndex: 9999999999,
             position: "fixed",
-            top: 0, left: 0, right: 0, bottom: 0
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0
           }}
           tabIndex={-1}
           role="dialog"
@@ -471,53 +527,154 @@ const SearchBar = () => {
             className="modal-dialog modal-lg modal-dialog-centered"
             role="document"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: "min(900px, calc(100vw - 24px))", margin: "20px auto", zIndex: 100000000 }}
+            style={{
+              maxWidth: "min(900px, calc(100vw - 24px))",
+              margin: "20px auto",
+              zIndex: 100000000
+            }}
           >
             <div className="modal-content">
               <div className="modal-header">
-                <button type="button" className="close" onClick={() => setShowStatementModal(false)}>
+                <button
+                  type="button"
+                  className="close"
+                  onClick={() => setShowStatementModal(false)}
+                >
                   <span>&times;</span>
                 </button>
               </div>
+
               <div className="modal-body">
-                {
-                  lang === 'ar' ?
-                    <>
-                      <p style={{ fontSize: 'x-large' }}>5,800,000 قطعة غيار – ابحث عن الجزء المناسب لسيارتك <br />
-                        ابحث عن قطع الغيار باستخدام التركيبات التالية:</p>
-                      <div className="table-responsive">
-                        <table className='table' style={{ fontSize: 'medium' }}>
+                {isTruck ? (
+                  <>
+                    <p style={{ fontSize: 'x-large' }}>
+                      5,800,000 auto parts – find the right spare part for your truck
+                      <br />
+                      Search for truck spare parts using the following combinations:
+                    </p>
+
+                    <div className="table-responsive">
+                      <table className='table' style={{ fontSize: 'medium' }}>
                         <tbody>
-                          <tr><th>نوع البحث</th><th>مثال</th></tr>
-                          <tr><td>قطعة غيار</td><td>شمعات الاحتراق</td></tr>
-                          <tr><td>قطعة غيار + مصنع القطعة</td><td>شمعات الاحتراق RIDEX</td></tr>
-                          <tr><td>قطعة غيار + ماركة السيارة</td><td>شمعات الاحتراق CITROËN</td></tr>
-                          <tr><td>قطعة غيار + رقم الصنف</td><td>شمعات الاحتراق 686S0071</td></tr>
-                          <tr><td>رقم الصنف</td><td>13447</td></tr>
-                          <tr><td>رقم الصنف + مصنع القطعة</td><td>SKSP-1990029 STARK</td></tr>
+                          <tr>
+                            <th>Search type</th>
+                            <th>Example</th>
+                          </tr>
+                          <tr>
+                            <td>Truck part</td>
+                            <td>Brake pads</td>
+                          </tr>
+                          <tr>
+                            <td>Truck part + truck part manufacturer</td>
+                            <td>Brake pads BOSCH</td>
+                          </tr>
+                          <tr>
+                            <td>Truck part + truck brand</td>
+                            <td>Brake pads VOLVO</td>
+                          </tr>
+                          <tr>
+                            <td>Truck part + item number</td>
+                            <td>Brake pads 686S0071</td>
+                          </tr>
+                          <tr>
+                            <td>Item number</td>
+                            <td>13447</td>
+                          </tr>
+                          <tr>
+                            <td>Item number + truck part manufacturer</td>
+                            <td>SKSP-1990029 STARK</td>
+                          </tr>
                         </tbody>
-                        </table>
-                      </div>
-                    </>
-                    :
-                    <>
-                      <p style={{ fontSize: 'x-large' }}>5,800,000 auto parts – find the right spare part for your car <br />
-                        Search for spare parts using the following combinations:</p>
-                      <div className="table-responsive">
-                        <table className='table' style={{ fontSize: 'medium' }}>
+                      </table>
+                    </div>
+                  </>
+                ) : lang === 'ar' ? (
+                  <>
+                    <p style={{ fontSize: 'x-large' }}>
+                      5,800,000 قطعة غيار – ابحث عن الجزء المناسب لسيارتك
+                      <br />
+                      ابحث عن قطع الغيار باستخدام التركيبات التالية:
+                    </p>
+
+                    <div className="table-responsive">
+                      <table className='table' style={{ fontSize: 'medium' }}>
                         <tbody>
-                          <tr><th>Search type</th><th>Example</th></tr>
-                          <tr><td>Car part</td><td>Spark plugs</td></tr>
-                          <tr><td>Car part + car part manufacturer</td><td>Spark plugs RIDEX</td></tr>
-                          <tr><td>Car part + car brand</td><td>Spark plugs CITROËN</td></tr>
-                          <tr><td>Car part + item number</td><td>Spark plugs 686S0071</td></tr>
-                          <tr><td>Item number</td><td>13447</td></tr>
-                          <tr><td>Item number + car part manufacturer</td><td>SKSP-1990029 STARK</td></tr>
+                          <tr>
+                            <th>نوع البحث</th>
+                            <th>مثال</th>
+                          </tr>
+                          <tr>
+                            <td>قطعة غيار</td>
+                            <td>شمعات الاحتراق</td>
+                          </tr>
+                          <tr>
+                            <td>قطعة غيار + مصنع القطعة</td>
+                            <td>شمعات الاحتراق RIDEX</td>
+                          </tr>
+                          <tr>
+                            <td>قطعة غيار + ماركة السيارة</td>
+                            <td>شمعات الاحتراق CITROËN</td>
+                          </tr>
+                          <tr>
+                            <td>قطعة غيار + رقم الصنف</td>
+                            <td>شمعات الاحتراق 686S0071</td>
+                          </tr>
+                          <tr>
+                            <td>رقم الصنف</td>
+                            <td>13447</td>
+                          </tr>
+                          <tr>
+                            <td>رقم الصنف + مصنع القطعة</td>
+                            <td>SKSP-1990029 STARK</td>
+                          </tr>
                         </tbody>
-                        </table>
-                      </div>
-                    </>
-                }
+                      </table>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p style={{ fontSize: 'x-large' }}>
+                      5,800,000 auto parts – find the right spare part for your car
+                      <br />
+                      Search for spare parts using the following combinations:
+                    </p>
+
+                    <div className="table-responsive">
+                      <table className='table' style={{ fontSize: 'medium' }}>
+                        <tbody>
+                          <tr>
+                            <th>Search type</th>
+                            <th>Example</th>
+                          </tr>
+                          <tr>
+                            <td>Car part</td>
+                            <td>Spark plugs</td>
+                          </tr>
+                          <tr>
+                            <td>Car part + car part manufacturer</td>
+                            <td>Spark plugs RIDEX</td>
+                          </tr>
+                          <tr>
+                            <td>Car part + car brand</td>
+                            <td>Spark plugs CITROËN</td>
+                          </tr>
+                          <tr>
+                            <td>Car part + item number</td>
+                            <td>Spark plugs 686S0071</td>
+                          </tr>
+                          <tr>
+                            <td>Item number</td>
+                            <td>13447</td>
+                          </tr>
+                          <tr>
+                            <td>Item number + car part manufacturer</td>
+                            <td>SKSP-1990029 STARK</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
