@@ -1,0 +1,449 @@
+/* =========================================================
+   PartsShared.css - Global styles for Batteries, Oil/Lubes, Wipers
+   ========================================================= */
+
+/* ---------- Page Wrappers ---------- */
+.batteries-page,
+.oil-lubes-page,
+.wiper-page {
+  overflow-x: hidden;
+}
+
+/* ---------- Page Titles ---------- */
+.batteries-page .batteries-title,
+.oil-lubes-page .oil-lubes-title,
+.wiper-page .wiper-title {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.batteries-page .batteries-title-sub,
+.oil-lubes-page .oil-lubes-title-sub,
+.wiper-page .wiper-title-sub {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #59666e;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* ---------- Empty States (Out of Stock) ---------- */
+.batteries-page .batteries-empty-card,
+.oil-lubes-page .oil-lubes-empty-card,
+.wiper-page .wiper-empty-card {
+  max-width: 650px;
+  width: 100%;
+  margin: 50px auto;
+}
+
+/* ---------- Sidebar Filter Fixes ---------- */
+.batteries-page .batteries-filter-sidebar,
+.wiper-page .wiper-filter-sidebar {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   3-COLUMN CARD LAYOUT: IMAGE | DETAILS | PRICE
+   ========================================================= */
+.batteries-page .product-default.product-list,
+.oil-lubes-page .product-default.product-list,
+.wiper-page .product-default.product-list {
+  display: grid !important;
+  grid-template-columns: 240px minmax(0, 1fr) 300px !important;
+  gap: 20px !important;
+  align-items: start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* -------- Image Column -------- */
+.batteries-page .product-default.product-list > figure,
+.oil-lubes-page .product-default.product-list > figure,
+.wiper-page .product-default.product-list > figure {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+.batteries-page .product-default.product-list > figure > a,
+.oil-lubes-page .product-default.product-list > figure > a,
+.wiper-page .product-default.product-list > figure > a {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+.batteries-page .product-default.product-list > figure img,
+.oil-lubes-page .product-default.product-list > figure img,
+.wiper-page .product-default.product-list > figure img {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* -------- Details Column -------- */
+.batteries-page .product-default.product-list .product-details,
+.oil-lubes-page .product-default.product-list .product-details,
+.wiper-page .product-default.product-list .product-details {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.batteries-page .product-default.product-list .product-details .product-title,
+.batteries-page .product-default.product-list .product-details .product-title a,
+.oil-lubes-page .product-default.product-list .product-details .product-title,
+.oil-lubes-page .product-default.product-list .product-details .product-title a,
+.wiper-page .product-default.product-list .product-details .product-title,
+.wiper-page .product-default.product-list .product-details .product-title a {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .product-description,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .product-description,
+.wiper-page
+  .product-default.product-list
+  .product-details
+  .product-description {
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  box-sizing: border-box !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table,
+.wiper-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-right: 0 !important;
+  table-layout: fixed !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  th,
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  td,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  th,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  td,
+.wiper-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  th,
+.wiper-page
+  .product-default.product-list
+  .product-details
+  .product-description
+  table
+  td {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+  padding: 5px 8px !important;
+  vertical-align: top !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .ratings-container
+  > div,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .ratings-container
+  > div,
+.wiper-page
+  .product-default.product-list
+  .product-details
+  .ratings-container
+  > div {
+  flex-wrap: wrap !important;
+  row-gap: 4px !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  .btn-outline-dark,
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  .btn-outline-dark,
+.wiper-page .product-default.product-list .product-details .btn-outline-dark {
+  white-space: normal !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-details
+  [style*="cursor"],
+.oil-lubes-page
+  .product-default.product-list
+  .product-details
+  [style*="cursor"],
+.wiper-page .product-default.product-list .product-details [style*="cursor"] {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* -------- Price Column -------- */
+.batteries-page .product-default.product-list .product-action,
+.oil-lubes-page .product-default.product-list .product-action,
+.wiper-page .product-default.product-list .product-action {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.batteries-page .product-default.product-list .product-action .price-box,
+.oil-lubes-page .product-default.product-list .product-action .price-box,
+.wiper-page .product-default.product-list .product-action .price-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-action
+  .price-box
+  > table,
+.oil-lubes-page
+  .product-default.product-list
+  .product-action
+  .price-box
+  > table,
+.wiper-page .product-default.product-list .product-action .price-box > table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-action
+  .price-box
+  table
+  td,
+.oil-lubes-page
+  .product-default.product-list
+  .product-action
+  .price-box
+  table
+  td,
+.wiper-page .product-default.product-list .product-action .price-box table td {
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+.batteries-page
+  .product-default.product-list
+  .product-action
+  .alert.alert-danger
+  .d-flex,
+.oil-lubes-page
+  .product-default.product-list
+  .product-action
+  .alert.alert-danger
+  .d-flex,
+.wiper-page
+  .product-default.product-list
+  .product-action
+  .alert.alert-danger
+  .d-flex {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+
+/* Large tablets / small laptops */
+@media (max-width: 1199.98px) {
+  .batteries-page .batteries-filter-sidebar,
+  .wiper-page .wiper-filter-sidebar {
+    padding: 1rem !important;
+  }
+  .batteries-page .product-default.product-list,
+  .oil-lubes-page .product-default.product-list,
+  .wiper-page .product-default.product-list {
+    grid-template-columns: 200px minmax(0, 1fr) 270px !important;
+    gap: 15px !important;
+  }
+}
+
+/* Tablets */
+@media (max-width: 991.98px) {
+  .batteries-page .ghx-sticky-bar,
+  .oil-lubes-page .ghx-sticky-bar,
+  .wiper-page .ghx-sticky-bar {
+    padding: 10px 20px !important;
+  }
+  .batteries-page .batteries-filter-sidebar,
+  .wiper-page .wiper-filter-sidebar {
+    padding: 1rem !important;
+  }
+  .batteries-page .product-default.product-list,
+  .oil-lubes-page .product-default.product-list,
+  .wiper-page .product-default.product-list {
+    grid-template-columns: 170px minmax(0, 1fr) 240px !important;
+    gap: 12px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  .batteries-page .ghx-sticky-bar,
+  .oil-lubes-page .ghx-sticky-bar,
+  .wiper-page .ghx-sticky-bar {
+    padding: 8px 12px !important;
+    max-height: 55vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .batteries-page .ghx-sticky-bar .sticky-spacer,
+  .oil-lubes-page .ghx-sticky-bar .sticky-spacer {
+    display: none !important;
+  }
+  .batteries-page .carousel-button-group > button,
+  .oil-lubes-page .carousel-button-group > button,
+  .wiper-page .carousel-button-group > button {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .batteries-page .batteries-empty-card,
+  .oil-lubes-page .oil-lubes-empty-card,
+  .wiper-page .wiper-empty-card {
+    margin: 24px auto !important;
+    padding: 24px 18px !important;
+  }
+  .batteries-page .batteries-filter-sidebar,
+  .wiper-page .wiper-filter-sidebar {
+    padding: 0.75rem !important;
+  }
+  .batteries-page .filter-accordion-body,
+  .wiper-page .filter-accordion-body {
+    max-height: 260px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .batteries-page .filter-option,
+  .wiper-page .filter-option {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  /* Card: Stack Vertically */
+  .batteries-page .product-default.product-list,
+  .oil-lubes-page .product-default.product-list,
+  .wiper-page .product-default.product-list {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+  .batteries-page .product-default.product-list > figure,
+  .oil-lubes-page .product-default.product-list > figure,
+  .wiper-page .product-default.product-list > figure {
+    max-width: 240px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .batteries-page .product-default.product-list .product-action,
+  .oil-lubes-page .product-default.product-list .product-action,
+  .wiper-page .product-default.product-list .product-action {
+    max-width: 320px !important;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 575.98px) {
+  .batteries-page .ghx-sticky-bar,
+  .oil-lubes-page .ghx-sticky-bar,
+  .wiper-page .ghx-sticky-bar {
+    padding: 6px 10px !important;
+  }
+  .batteries-page .carousel-button-group > button,
+  .oil-lubes-page .carousel-button-group > button,
+  .wiper-page .carousel-button-group > button {
+    top: 4px !important;
+  }
+  .batteries-page .batteries-title,
+  .oil-lubes-page .oil-lubes-title,
+  .wiper-page .wiper-title {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  .batteries-page .batteries-title-sub,
+  .oil-lubes-page .oil-lubes-title-sub,
+  .wiper-page .wiper-title-sub {
+    font-size: 12px;
+  }
+  .batteries-page .batteries-empty-card,
+  .oil-lubes-page .oil-lubes-empty-card,
+  .wiper-page .wiper-empty-card {
+    padding: 18px 14px !important;
+    margin: 16px auto !important;
+  }
+  .batteries-page .batteries-filter-sidebar,
+  .wiper-page .wiper-filter-sidebar {
+    padding: 0.5rem !important;
+  }
+  .batteries-page .batteries-filter-sidebar h5,
+  .wiper-page .wiper-filter-sidebar h5 {
+    font-size: 16px;
+  }
+  .batteries-page .product-default.product-list .product-action,
+  .oil-lubes-page .product-default.product-list .product-action,
+  .wiper-page .product-default.product-list .product-action {
+    max-width: 100% !important;
+  }
+}

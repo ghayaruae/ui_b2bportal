@@ -1,3 +1,4 @@
+
 import React, {
     useContext,
     useEffect,
@@ -15,6 +16,7 @@ import {
 } from "react-icons/fi";
 
 import "./Batteries.css";
+import "../../../styles/PartsShared.css";
 import { OverlayLoader } from "../../../Components/Shimmers";
 import { useTranslation } from "react-i18next";
 import Carousel from "react-multi-carousel";
@@ -36,7 +38,6 @@ import {
     useNavigationType
 } from "react-router-dom";
 
-// ✅ Shop By Grade carousel restored
 import ShopByBatteriesGradesOptions from "./ShopByBatteriesGradesOptions";
 
 
@@ -51,8 +52,6 @@ const emptyFilters = {
     product_names: [],
 };
 
-
-// Pure helper — safe to live outside component.
 const getApiFilterValue = (item) => {
     if (item === null || item === undefined) return "";
     if (typeof item === "object") {
@@ -61,8 +60,6 @@ const getApiFilterValue = (item) => {
     return item?.toString()?.trim();
 };
 
-
-// Parse "12V-70Ah" → { voltage: "12", capacityAh: "70" }
 const parseBatteryGrade = (gradeValue) => {
     if (!gradeValue || typeof gradeValue !== "string") {
         return { voltage: "", capacityAh: "" };
@@ -80,8 +77,6 @@ const parseBatteryGrade = (gradeValue) => {
     };
 };
 
-
-// Restore filters only when returning through browser/router Back navigation.
 const getSavedBatteryFilters = (storageKey, navigationType) => {
     try {
         const restoreKey = sessionStorage.getItem(
@@ -153,7 +148,6 @@ const Batteries = () => {
 
     const [filtersLoading, setFiltersLoading] = useState(false);
 
-    // ✅ Default open accordion is Grade
     const [openAccordion, setOpenAccordion] = useState("Grade");
 
     const [shopByGrades, setShopByGrades] = useState([]);
@@ -854,7 +848,6 @@ const Batteries = () => {
     ];
 
 
-    // Returns `[{ value, total_stock }]` deduped by value.
     const getFilterOptions = (key) => {
         const values = apiFilters?.[key] || [];
         const seen = new Set();
@@ -902,10 +895,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // GROUP 1: SIDEBAR APPLY — resets AFM, OE, Grade
-    // --------------------------------------------------
-
     const applyFilters = () => {
 
         const selectedFilters = { ...tempFilters };
@@ -942,10 +931,6 @@ const Batteries = () => {
         fetchBatteries(emptyFilters, 1, [], []);
     };
 
-
-    // --------------------------------------------------
-    // GROUP 4: SHOP BY GRADE — resets AFM, OE, Sidebar
-    // --------------------------------------------------
 
     const GradeSelect = (gradeValue) => {
 
@@ -994,10 +979,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // GROUP 2: AFM CAROUSEL — resets OE, Grade, Sidebar
-    // --------------------------------------------------
-
     const toggleAfmBrand = (brand) => {
 
         const supId = Number(brand?.sup_id || brand?.SUP_ID || 0);
@@ -1036,10 +1017,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // GROUP 3: OE CAROUSEL — resets AFM, Grade, Sidebar
-    // --------------------------------------------------
-
     const handleOEBrandsChange = (value) => {
 
         const newBrands = getSelectedOEBrands(value);
@@ -1066,10 +1043,6 @@ const Batteries = () => {
         window.scrollTo(0, 0);
     };
 
-
-    // --------------------------------------------------
-    // REMOVE BRAND TAG — behaves based on active group
-    // --------------------------------------------------
 
     const removeBrandTag = (brand) => {
 
@@ -1129,10 +1102,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // SELECTED BRAND TAGS
-    // --------------------------------------------------
-
     const BrandsTags = () => {
         if (!selectedBrandTags?.length) return null;
 
@@ -1185,10 +1154,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // CAROUSEL BUTTONS
-    // --------------------------------------------------
-
     const ButtonGroup = ({ next, previous, ...rest }) => {
 
         const {
@@ -1233,10 +1198,6 @@ const Batteries = () => {
         );
     };
 
-
-    // --------------------------------------------------
-    // AFM BRANDS CAROUSEL
-    // --------------------------------------------------
 
     const BrandsOptions = () => {
 
@@ -1328,10 +1289,6 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // PAGINATION
-    // --------------------------------------------------
-
     const handlePageChange = (newPage) => {
 
         if (
@@ -1369,18 +1326,14 @@ const Batteries = () => {
     };
 
 
-    // --------------------------------------------------
-    // FILTER SIDEBAR
-    // --------------------------------------------------
     const renderFiltersSidebar = () => (
-        <div className="mt-2 border p-4">
+        <div className="mt-2 border p-4 batteries-filter-sidebar">
 
             <h5 className="d-flex align-items-center mb-1">
                 <FiFilter className="mr-2" />
                 Filters
             </h5>
 
-            {/* ✅ GRADE — top, open by default, same FilterOption format */}
             {shopByGrades?.length > 0 && (
                 <FilterAccordion
                     title="Grade"
@@ -1559,10 +1512,6 @@ const Batteries = () => {
     );
 
 
-    // --------------------------------------------------
-    // JSX
-    // --------------------------------------------------
-
     return (
         <>
             {loading ? (
@@ -1571,7 +1520,7 @@ const Batteries = () => {
                 </div>
             ) : (
                 <div
-                    className="header-bottom"
+                    className="header-bottom batteries-page"
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",
                         marginBottom: "10px",
@@ -1597,13 +1546,12 @@ const Batteries = () => {
                                 <div className="col-12 col-lg-9">
 
                                     <h2
-                                        className="mt-2"
+                                        className="mt-2 batteries-title"
                                         style={{
                                             color: "#132530",
                                             fontFamily: "Montserrat, Arial, sans-serif",
                                             fontSize: "22px",
                                             fontWeight: "500",
-                                            lineHeight: "24px",
                                         }}
                                     >
                                         {title}
@@ -1654,9 +1602,10 @@ const Batteries = () => {
                                             <div className={isSticky ? "row align-items-center" : ""}>
 
                                                 <div
-                                                    className={
-                                                        isSticky ? "col-12 col-md-4 mb-2 mb-md-0" : ""
-                                                    }
+                                                    className={`sticky-spacer ${isSticky
+                                                        ? "col-12 col-md-4 mb-2 mb-md-0"
+                                                        : ""
+                                                        }`}
                                                     style={
                                                         isSticky
                                                             ? {
@@ -1711,7 +1660,6 @@ const Batteries = () => {
                                             </div>
                                         </div>
 
-                                        {/* ✅ RESTORED: Shop By Grade carousel below Genuine (OE) Brands */}
                                         <div
                                             style={{
                                                 display: isSticky
@@ -1798,6 +1746,7 @@ const Batteries = () => {
                                                     return (
                                                         <div
                                                             key={`r-part-id-${part.ART_ID}-${index}`}
+                                                            className="col-12"
                                                         >
                                                             <PartsHorizontalCard
                                                                 partImg={partImg}
@@ -1842,7 +1791,7 @@ const Batteries = () => {
                                                 <div
                                                     className="col-12 d-flex justify-content-center align-items-center"
                                                 >
-                                                    <div className="card out-of-stock-card">
+                                                    <div className="card out-of-stock-card batteries-empty-card">
                                                         <div className="out-of-stock-icon">
                                                             <i className="fas fa-exclamation-circle"></i>
                                                         </div>
@@ -1873,6 +1822,7 @@ const Batteries = () => {
                                                                 max-width: 650px;
                                                                 margin: 50px auto;
                                                                 font-family: 'Montserrat', Arial, sans-serif;
+                                                                width: 100%;
                                                             }
 
                                                             .out-of-stock-icon {
@@ -1886,6 +1836,7 @@ const Batteries = () => {
                                                                 font-weight: 600;
                                                                 color: #0d1f2a;
                                                                 margin-bottom: 12px;
+                                                                word-break: break-word;
                                                             }
 
                                                             .out-of-stock-text {
@@ -1894,6 +1845,7 @@ const Batteries = () => {
                                                                 line-height: 1.7;
                                                                 max-width: 500px;
                                                                 margin: 0 auto;
+                                                                word-break: break-word;
                                                             }
                                                         `}
                                                     </style>
@@ -1923,10 +1875,6 @@ const Batteries = () => {
 };
 
 
-// --------------------------------------------------
-// FILTER ACCORDION
-// --------------------------------------------------
-
 const FilterAccordion = ({
     title,
     openAccordion,
@@ -1952,11 +1900,6 @@ const FilterAccordion = ({
     );
 };
 
-
-// --------------------------------------------------
-// FILTER OPTION
-// Renders `(total_stock)` after the label only when truthy.
-// --------------------------------------------------
 
 const FilterOption = ({ label, checked, onChange, totalStock }) => (
     <label className="filter-option">
