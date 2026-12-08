@@ -29,7 +29,7 @@ const DiscountBanner = () => {
     };
 
     const handleImageClick = (e) => {
-        window.location.href = "/Spare-Parts/PartsByBrand/475-BORG%20%26%20BECK"
+        window.location.href = "/Spare-Parts/PartsByBrand/10069-ABSEL"
         hideBanner();
     }
 
@@ -79,7 +79,7 @@ const DiscountBanner = () => {
                 <div className="side-panel">
 
                     <img
-                        src="/assets/images/banners/borge.png"
+                        src="/assets/images/banners/absel.png"
                         alt="discount"
                         onClick={handleImageClick}
                         className="social-banner-img"
