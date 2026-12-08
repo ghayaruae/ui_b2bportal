@@ -543,7 +543,7 @@ const ShopByOEBrands = () => {
     }
 
     return (
-        <section className="blog-section pb-0">
+        <div className="pb-0">
             <div className="container-fluid">
 
                 <div className="oe-header">
@@ -647,7 +647,7 @@ const ShopByOEBrands = () => {
                 )}
 
             </div>
-        </section>
+        </div>
     );
 };
 
