@@ -1,7 +1,10 @@
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import "./DiscountBanner.css";
+import { ConfigContext } from '../../../Context/ConfigContext';
 
 const DiscountBanner = () => {
+
+    const { vehicleType } = useContext(ConfigContext);
 
     const [open, setOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
@@ -29,7 +32,7 @@ const DiscountBanner = () => {
     };
 
     const handleImageClick = (e) => {
-        window.location.href = "/Spare-Parts/PartsByBrand/10069-ABSEL"
+        window.location.href = `/Spare-Parts/PartsByBrand/${Number(vehicleType) === 1 ? "4595-STELLOX" : "10069-ABSEL"}`
         hideBanner();
     }
 
@@ -79,7 +82,7 @@ const DiscountBanner = () => {
                 <div className="side-panel">
 
                     <img
-                        src="/assets/images/banners/absel.png"
+                        src={`/assets/images/banners/${Number(vehicleType) === 1 ? "truck_banner.png" : "absel.png"}`}
                         alt="discount"
                         onClick={handleImageClick}
                         className="social-banner-img"
