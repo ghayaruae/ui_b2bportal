@@ -412,14 +412,17 @@ const Header = ({ openDrawer, isMobile }) => {
             <div className="ghx-user-options">
 
 
-              {/* MY CARS / MY TRUCKS */}
+
               <div className="ghx-user-option" ref={garageRef}>
                 <i className={vehicleIcon}></i>
 
                 <div
                   className="ghx-user-details"
                   id="dropdownMenuButton"
-                  onClick={() => setShowGarageDropdown(prev => !prev)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowGarageDropdown(prev => !prev);
+                  }}
                   aria-expanded={showGarageDropdown}
                 >
                   <strong>{vehicleLabel}</strong>
@@ -429,9 +432,13 @@ const Header = ({ openDrawer, isMobile }) => {
                     <i className="fas fa-chevron-down"></i>
                   </small>
 
-                  <MyGarage showDropdown={showGarageDropdown} />
+                  <MyGarage
+                    showDropdown={showGarageDropdown}
+                    setShowGarageDropdown={setShowGarageDropdown}
+                  />
                 </div>
               </div>
+
 
 
               {/* MY ACCOUNT */}
