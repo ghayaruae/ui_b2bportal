@@ -4247,7 +4247,7 @@ const Batteries = () => {
             ) : (
 
                 <div
-                    className="header-bottom batteries-page"
+                    className="header-bottom batteries-page main-container"
 
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",

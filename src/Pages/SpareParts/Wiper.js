@@ -2333,7 +2333,7 @@ const Wiper = () => {
                 </div>
             ) : (
                 <div
-                    className="header-bottom wiper-page"
+                    className="header-bottom wiper-page main-container"
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",
                         marginBottom: "10px",
