@@ -1,9 +1,12 @@
 
-import React, { useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import UniCarSearch from "../Pages/Cars/UniCarSearch";
+import { ConfigContext } from "../Context/ConfigContext";
 
 const MyCarSelection = ({ show, onClose }) => {
 
+    const { vehicleType } = useContext(ConfigContext);
+ 
     useEffect(() => {
         if (show) {
             document.body.style.overflow = "hidden";
@@ -50,7 +53,7 @@ const MyCarSelection = ({ show, onClose }) => {
                             className="modal-title"
                             id="myCarSelectionTitle"
                         >
-                            Select Your Car
+                            Select Your {Number(vehicleType)=== 1 ? "Truck" : "Car"}
                         </h5>
 
                         <button

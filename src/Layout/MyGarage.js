@@ -25,10 +25,19 @@ const MyGarage = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
 
-  const { TillYear, apiURL, gdcURL, MyGarageCars, setMyGarageCars, setContextPCID, setContextMSID, setLoginStatus, setToken, apiB2BURL } =
+  const { 
+    TillYear,
+    apiURL,
+    MyGarageCars,
+    setMyGarageCars, 
+    setContextPCID, 
+    setContextMSID, 
+    setLoginStatus, 
+    setToken,
+    vehicleType
+   } =
     useContext(ConfigContext);
   const dir = localStorage.getItem("dir");
-  const navigate = useNavigate();
   const handleSelectCarGarage = async (CAR) => {
     var cars = await SelectCarGarageByPCID(CAR.PC_ID);
     setMyGarageCars(cars);
@@ -187,7 +196,7 @@ const MyGarage = () => {
 
             dir={dir}
             style={{ textAlign: dir === "rtl" ? "right" : "left" }}>
-            <h3>{t("my_cars")}</h3>
+            <h3>{Number(vehicleType) === 1 ? "My Trucks" : t("my_cars")}</h3>
             {MySavedCars && MySavedCars.map((car, index) => {
               return (
                 <div
@@ -199,8 +208,6 @@ const MyGarage = () => {
                     marginBottom: 0,
                   }}>
                   <div className="col-sm-1">
-
-
                     <input type="radio" value={1} onChange={() => { handleSelectCarGarage(car); }} checked={String(car.PC_ID) === String(localStorage.getItem('pc_id'))} />
                   </div>
                   <div style={{ cursor: 'pointer' }} className="col-8 col-sm-8 nav-link-custom" >
@@ -232,7 +239,7 @@ const MyGarage = () => {
                 </div>
               );
             })}
-            <button data-toggle="modal" data-target="#exampleModal" onClick={() => setShowModal(true)} type="button" className="btn btn-primary" style={{ width: '100%' }}>{t('add_new_car')}</button>
+            <button data-toggle="modal" data-target="#exampleModal" onClick={() => setShowModal(true)} type="button" className="btn btn-primary" style={{ width: '100%' }}>{Number(vehicleType) === 1 ? "Add New Trucks" : t('add_new_car')}</button>
             <ul>
               <li style={{ marginTop: "12px", color: "#132530", fontSize: "13px" }}>
                 <svg
@@ -242,7 +249,7 @@ const MyGarage = () => {
                   {" "}
                   <use href="/assets/images/icon-sprite-bw.svg#sprite-garage-car-icon-bw"></use>{" "}
                 </svg>
-                {t("save_to_garage")}
+                {Number(vehicleType) === 1 ? "Save truck to your garage" : t("save_to_garage")}
               </li>
 
               <li style={{ marginTop: "12px", color: "#132530", fontSize: "13px" }}>
