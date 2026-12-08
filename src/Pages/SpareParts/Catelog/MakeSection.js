@@ -535,9 +535,7 @@ const MakeSection = () => {
     const dir = localStorage.getItem("dir");
 
     // Vehicle-specific placeholder
-    const vehiclePlaceholder = isTruck
-        ? "/assets/images/placeholder_truck.png"
-        : "/assets/images/placeholder_car.png";
+    const vehiclePlaceholder = "https://business.ghayar.com/assets/images/placeholder_car.png"
 
     // =========================================
     // STATES
@@ -1169,7 +1167,7 @@ const MakeSection = () => {
                                                             >
                                                                 <img
                                                                     width={100}
-                                                                    src={`${gdcURL}/car-ms-images/${modelID}`}
+                                                                    src={isTruck ? vehiclePlaceholder : `${gdcURL}/car-ms-images/${modelID}`}
                                                                     style={{
                                                                         float: "left"
                                                                     }}
