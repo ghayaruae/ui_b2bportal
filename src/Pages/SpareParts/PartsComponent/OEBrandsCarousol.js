@@ -67,7 +67,7 @@ const OEBrandsCarousol = ({
                         position: "absolute",
                         left: 0,
                         top: "8px",
-                        marginLeft: isTrue ? "-20px" : "-40px",
+                        marginLeft: isTrue ? "-20px" : "-25px",
                     }}
                     className={
                         currentSlide === 0
