@@ -2566,7 +2566,7 @@ const OilLubes = () => {
         try {
             const pcId = localStorage.getItem("pc_id");
             const url = `/Parts/GetDepartmentsOEBrandsCar`;
-            const params = { pt_id };
+            const params = { pt_id, vehicleType };
             if (pcId) params.pc_id = pcId;
 
             const response = await axiosGet(url, params);
@@ -3586,139 +3586,139 @@ const OilLubes = () => {
                                         </div>
 
                                         <div className="col-12">
-                                        <div className="row pb-4">
-                                            {battery.length > 0 ? (
-                                                battery.map((part, index) => {
-                                                    const productSlug = slugify(
-                                                        (
-                                                            part?.PRODUCT_GROUP ||
-                                                            part?.ART_PRODUCT_NAME ||
-                                                            "-"
-                                                        )
-                                                            .replace(/,/g, "")
-                                                            .toLowerCase()
-                                                    );
+                                            <div className="row pb-4">
+                                                {battery.length > 0 ? (
+                                                    battery.map((part, index) => {
+                                                        const productSlug = slugify(
+                                                            (
+                                                                part?.PRODUCT_GROUP ||
+                                                                part?.ART_PRODUCT_NAME ||
+                                                                "-"
+                                                            )
+                                                                .replace(/,/g, "")
+                                                                .toLowerCase()
+                                                        );
 
-                                                    const OE_part_slug =
-                                                        slugify(
-                                                            `${productSlug}`.toLowerCase()
-                                                        ) +
-                                                        "-" +
-                                                        slugify(
-                                                            `${part.ART_SEARCH_NUMBER}`.toLowerCase()
-                                                        ) +
-                                                        `/${part?.ART_SUP_BRAND}`;
+                                                        const OE_part_slug =
+                                                            slugify(
+                                                                `${productSlug}`.toLowerCase()
+                                                            ) +
+                                                            "-" +
+                                                            slugify(
+                                                                `${part.ART_SEARCH_NUMBER}`.toLowerCase()
+                                                            ) +
+                                                            `/${part?.ART_SUP_BRAND}`;
 
-                                                    const part_slug = `${productSlug}-${part.ART_SEARCH_NUMBER}-${part?.ART_SUP_ID}`;
+                                                        const part_slug = `${productSlug}-${part.ART_SEARCH_NUMBER}-${part?.ART_SUP_ID}`;
 
-                                                    const partImg =
-                                                        part.MEDIA_SOURCE
-                                                            ? `${part.MEDIA_SOURCE}`
-                                                            : default_image;
+                                                        const partImg =
+                                                            part.MEDIA_SOURCE
+                                                                ? `${part.MEDIA_SOURCE}`
+                                                                : default_image;
 
-                                                    return (
-                                                        <div
-                                                            key={`r-part-id-${part.ART_ID}-${index}`}
-                                                            className="col-12"
-                                                        >
-                                                            <PartsHorizontalCard
-                                                                partImg={partImg}
-                                                                criteria={part.ARTICLE_CRITERIA_JSON}
-                                                                url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
-                                                                id={part.ART_ID}
-                                                                title={part.PRODUCT_GROUP ?? part?.ART_PRODUCT_NAME}
-                                                                number={part.ART_ARTICLE_NR}
-                                                                price={business_type === 1
-                                                                    ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2) : Number(
-                                                                        part?.VD_BB_PRICE ??
+                                                        return (
+                                                            <div
+                                                                key={`r-part-id-${part.ART_ID}-${index}`}
+                                                                className="col-12"
+                                                            >
+                                                                <PartsHorizontalCard
+                                                                    partImg={partImg}
+                                                                    criteria={part.ARTICLE_CRITERIA_JSON}
+                                                                    url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
+                                                                    id={part.ART_ID}
+                                                                    title={part.PRODUCT_GROUP ?? part?.ART_PRODUCT_NAME}
+                                                                    number={part.ART_ARTICLE_NR}
+                                                                    price={business_type === 1
+                                                                        ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2) : Number(
+                                                                            part?.VD_BB_PRICE ??
+                                                                            0
+                                                                        ).toFixed(
+                                                                            2
+                                                                        )
+                                                                    }
+                                                                    display_price={
+                                                                        part.display_price ??
                                                                         0
-                                                                    ).toFixed(
-                                                                        2
-                                                                    )
-                                                                }
-                                                                display_price={
-                                                                    part.display_price ??
-                                                                    0
-                                                                }
-                                                                mrp={
-                                                                    `${part.VD_PRICE_MRP}` ??
-                                                                    `${part?.stock_price_mrp}` ??
-                                                                    0
-                                                                }
-                                                                display_price_mrp={
-                                                                    part.display_price_mrp ??
-                                                                    0
-                                                                }
-                                                                qty={
-                                                                    part.VD_QTY
-                                                                }
-                                                                imgUrl={partImg}
-                                                                action={true}
-                                                                brand={
-                                                                    part.stock_brand_name
-                                                                }
-                                                                suplogo={
-                                                                    part.SUP_LOGO_NAME
-                                                                }
-                                                                supid={
-                                                                    part.SUP_ID
-                                                                }
-                                                                redLabel={`Aftermarket`}
-                                                                partInfo={
-                                                                    part.ART_INFO
-                                                                }
-                                                                pt_intl={
-                                                                    part.PT_INTL
-                                                                }
-                                                                art_type={
-                                                                    part.ART_TYPE
-                                                                }
-                                                                mfa_id={
-                                                                    part.E_MFA_ID
-                                                                }
-                                                                part={part}
-                                                                SUP_WARRANTY={part?.SUP_WARRANTY}
-                                                                stock_delivery_days={
-                                                                    part?.stock_delivery_days
-                                                                }
-                                                                saveScrollPosition={
-                                                                    saveScrollPosition
-                                                                }
-                                                            />
+                                                                    }
+                                                                    mrp={
+                                                                        `${part.VD_PRICE_MRP}` ??
+                                                                        `${part?.stock_price_mrp}` ??
+                                                                        0
+                                                                    }
+                                                                    display_price_mrp={
+                                                                        part.display_price_mrp ??
+                                                                        0
+                                                                    }
+                                                                    qty={
+                                                                        part.VD_QTY
+                                                                    }
+                                                                    imgUrl={partImg}
+                                                                    action={true}
+                                                                    brand={
+                                                                        part.stock_brand_name
+                                                                    }
+                                                                    suplogo={
+                                                                        part.SUP_LOGO_NAME
+                                                                    }
+                                                                    supid={
+                                                                        part.SUP_ID
+                                                                    }
+                                                                    redLabel={`Aftermarket`}
+                                                                    partInfo={
+                                                                        part.ART_INFO
+                                                                    }
+                                                                    pt_intl={
+                                                                        part.PT_INTL
+                                                                    }
+                                                                    art_type={
+                                                                        part.ART_TYPE
+                                                                    }
+                                                                    mfa_id={
+                                                                        part.E_MFA_ID
+                                                                    }
+                                                                    part={part}
+                                                                    SUP_WARRANTY={part?.SUP_WARRANTY}
+                                                                    stock_delivery_days={
+                                                                        part?.stock_delivery_days
+                                                                    }
+                                                                    saveScrollPosition={
+                                                                        saveScrollPosition
+                                                                    }
+                                                                />
+                                                            </div>
+                                                        );
+                                                    })
+                                                ) : (
+                                                    <div
+                                                        className="col-12 d-flex justify-content-center align-items-center"
+                                                    >
+                                                        <div className="card out-of-stock-card oil-lubes-empty-card">
+                                                            <div className="out-of-stock-icon">
+                                                                <i className="fas fa-exclamation-circle"></i>
+                                                            </div>
+                                                            <div className="out-of-stock-title">
+                                                                Temporarily Out of
+                                                                Stock
+                                                            </div>
+                                                            <div className="out-of-stock-text">
+                                                                This part is
+                                                                currently
+                                                                unavailable and will
+                                                                be restocked soon.
+                                                                Our team is updating
+                                                                inventory to make it
+                                                                available shortly.
+                                                                <br />
+                                                                <br />
+                                                                Thank you for your
+                                                                patience. Please
+                                                                check back again
+                                                                soon for updates.
+                                                            </div>
                                                         </div>
-                                                    );
-                                                })
-                                            ) : (
-                                                <div
-                                                    className="col-12 d-flex justify-content-center align-items-center"
-                                                >
-                                                    <div className="card out-of-stock-card oil-lubes-empty-card">
-                                                        <div className="out-of-stock-icon">
-                                                            <i className="fas fa-exclamation-circle"></i>
-                                                        </div>
-                                                        <div className="out-of-stock-title">
-                                                            Temporarily Out of
-                                                            Stock
-                                                        </div>
-                                                        <div className="out-of-stock-text">
-                                                            This part is
-                                                            currently
-                                                            unavailable and will
-                                                            be restocked soon.
-                                                            Our team is updating
-                                                            inventory to make it
-                                                            available shortly.
-                                                            <br />
-                                                            <br />
-                                                            Thank you for your
-                                                            patience. Please
-                                                            check back again
-                                                            soon for updates.
-                                                        </div>
-                                                    </div>
 
-                                                    <style>
-                                                        {`
+                                                        <style>
+                                                            {`
                               .out-of-stock-card {
                                 border: 1px solid #e0e0e0;
                                 border-left: 6px solid #ff4b4b;
@@ -3750,10 +3750,10 @@ const OilLubes = () => {
                                 margin: 0 auto;
                               }
                             `}
-                                                    </style>
-                                                </div>
-                                            )}
-                                        </div>
+                                                        </style>
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
 
