@@ -1497,7 +1497,7 @@ const Wiper = () => {
 
     const fetchProducts = async () => {
         try {
-            const response = await axiosGet("/Parts/GetDepartmentProductsName", { product_id: 2 });
+            const response = await axiosGet("/Parts/GetDepartmentProductsName", { product_id: 2, vehicleType });
 
             if (response?.data?.success) {
                 setProducts(Array.isArray(response?.data?.data) ? response.data.data : []);
@@ -1510,7 +1510,7 @@ const Wiper = () => {
     useEffect(() => {
         const fetchPositions = async () => {
             try {
-                const response = await axiosGet(`/Parts/GetWipersPositionByDepartmentNoCar`);
+                const response = await axiosGet(`/Parts/GetWipersPositionByDepartmentNoCar`, { vehicleType });
 
                 setPositions(response?.data?.data || []);
             } catch (error) {
@@ -1630,7 +1630,7 @@ const Wiper = () => {
         try {
             setFiltersLoading(true);
 
-            const response = await axiosGet("/Parts/GetDepartmentsByWiperFilters", { pc_id: PCID });
+            const response = await axiosGet("/Parts/GetDepartmentsByWiperFilters", { pc_id: PCID, vehicleType });
 
             if (response?.data?.success) {
                 const data = response?.data?.data || {};
