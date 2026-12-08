@@ -17,13 +17,6 @@
   max-width: 2560px;
   margin: 0 auto;
 
-  /* ---------------------------------------------------
-     DESKTOP HEIGHT
-     • Baseline 600px on a normal desktop
-     • Grows / shrinks automatically as viewport width
-       changes  →  40vw of screen width
-     • Hard cap at 950px so it never gets absurdly tall
-  --------------------------------------------------- */
   height: clamp(600px, 40vw, 950px);
   min-height: 600px;
 
@@ -86,7 +79,7 @@
   top: calc(var(--hero-bottom) + var(--title-h) + var(--box-gap));
   left: 4%;
 
-  width: clamp(600px, 48vw, 1200px);
+  width: clamp(540px, 42vw, 820px);
   max-width: 90%;
 
   margin: 0;
@@ -172,17 +165,78 @@
 ========================================= */
 
 .uni-car-banner-selects {
-  display: grid;
-  grid-template-columns: 50fr 65fr 65fr;
-
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 8px;
   width: 100%;
-  align-items: center;
 }
 
-.uni-car-banner-selects > div {
+.uni-car-banner-selects > .uni-select-cell {
+  --fg: 1;
+
+  flex: var(--fg) 1 0;
   min-width: 0;
-  width: 100%;
+
+  transition: flex-grow 0.3s ease;
+}
+
+/* Default widths */
+
+.uni-select-make {
+  --fg: 0.8;
+}
+
+.uni-select-model {
+  --fg: 1;
+}
+
+.uni-select-series {
+  --fg: 1.3;
+}
+
+/* Minimum widths */
+
+.uni-car-banner-selects > .uni-select-make {
+  min-width: 96px;
+}
+
+.uni-car-banner-selects > .uni-select-model {
+  min-width: 120px;
+}
+
+.uni-car-banner-selects > .uni-select-series {
+  min-width: 120px;
+}
+
+/* Selected dropdown */
+
+.uni-car-banner-selects > .uni-select-cell.has-value {
+  --fg: 1.6;
+}
+
+/* Selected MAKE */
+
+.uni-car-banner-selects > .uni-select-make.has-value {
+  --fg: 1.3;
+}
+
+/* Selected MODEL gets maximum priority */
+
+.uni-car-banner-selects > .uni-select-model.has-value {
+  --fg: 2.6;
+}
+
+/* Selected SERIES */
+
+.uni-car-banner-selects > .uni-select-series.has-value {
+  --fg: 1.8;
+}
+
+/* Focused / opened dropdown */
+
+.uni-car-banner-selects > .uni-select-cell:focus-within {
+  --fg: 2.8;
 }
 
 .uni-car-banner-selects .w-100 {
@@ -195,9 +249,9 @@
 
 .uni-car-banner-search-button {
   width: 100%;
-  height: 50px;
+  height: 40px;
 
-  margin-top: 16px;
+  margin-top: 10px;
   padding: 0 12px;
 
   border: 0;
@@ -282,8 +336,6 @@
 
 /* =========================================
    LARGE DESKTOP (1600px+)
-   Height inherits the clamp() from base
-   → grows automatically with viewport
 ========================================= */
 
 @media (min-width: 1600px) {
@@ -297,8 +349,8 @@
 
   .uni-car-banner-search {
     left: 4%;
-    width: clamp(650px, 42vw, 1000px);
-    max-width: 65%;
+    width: clamp(540px, 38vw, 820px);
+    max-width: 68%;
   }
 
   .uni-car-banner-actions {
@@ -308,8 +360,6 @@
 
 /* =========================================
    ULTRA WIDE DESKTOP (2200px+)
-   Height inherits the clamp() from base
-   → still grows with viewport
 ========================================= */
 
 @media (min-width: 2200px) {
@@ -325,8 +375,8 @@
 
   .uni-car-banner-search {
     left: 4%;
-    width: 950px;
-    max-width: 65%;
+    width: 740px;
+    max-width: 68%;
   }
 
   .uni-car-banner-actions {
@@ -336,7 +386,6 @@
 
 /* =========================================
    LAPTOP (769px - 1100px)
-   Responsive height between 520px and 600px
 ========================================= */
 
 @media (min-width: 769px) and (max-width: 1100px) {
@@ -357,8 +406,8 @@
 
   .uni-car-banner-search {
     left: 3%;
-    width: 440px;
-    max-width: 55%;
+    width: 470px;
+    max-width: 62%;
 
     padding: 20px 18px 18px;
   }
@@ -439,7 +488,6 @@
   }
 
   .uni-car-banner-selects {
-    grid-template-columns: 1fr 1fr 1fr;
     gap: 6px;
   }
 
@@ -511,9 +559,20 @@
     font-size: 15px;
   }
 
+  /* Mobile selects stack vertically */
+
   .uni-car-banner-selects {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
     gap: 6px;
+  }
+
+  .uni-car-banner-selects > .uni-select-cell,
+  .uni-car-banner-selects > .uni-select-cell.has-value,
+  .uni-car-banner-selects > .uni-select-cell:focus-within {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
   }
 
   .uni-car-banner-search-button {

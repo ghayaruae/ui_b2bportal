@@ -61,9 +61,9 @@
 
 //     const getStoredCarInfo = () => {
 //         try {
-//             const storedInfo = JSON.parse(
-//                 localStorage.getItem("car_info") || "null"
-//             );
+//             const storedInfo = JSON.parse(localStorage.getItem("car_info") || "null");
+
+//             console.log("storedInfo", storedInfo)
 
 //             const vehicleInfo = Array.isArray(storedInfo)
 //                 ? storedInfo[0] || null
@@ -85,10 +85,8 @@
 //         }
 //     };
 
-//     const getVehicleID = (vehicle) =>
-//         isTruck
-//             ? vehicle?.CV_ID || vehicle?.PC_ID
-//             : vehicle?.PC_ID;
+//     const getVehicleID = (vehicle) => isTruck ? vehicle?.CV_ID || vehicle?.PC_ID
+//         : vehicle?.PC_ID;
 
 //     const getManufacturerID = (vehicle) =>
 //         isTruck ? vehicle?.CV_MFA_ID : vehicle?.PC_MFA_ID;
@@ -283,7 +281,7 @@
 
 //         if (!data?.success || !data.data) return null;
 
-//         const vehicleInfo = Array.isArray(data.data)
+//         const vehicleInfo = Array.isArray(data.data) 
 //             ? data.data[0]
 //             : data.data;
 
@@ -458,6 +456,11 @@
 //             ...base,
 //             zIndex: 999999,
 //             textAlign: dir === "rtl" ? "right" : "left",
+//             // menu opens at least as wide as the control, grows to fit
+//             // its options, and never runs past the right edge of the viewport
+//             width: "max-content",
+//             minWidth: base.width,
+//             maxWidth: `min(420px, calc(100vw - ${base.left ?? 0}px - 8px))`,
 //         }),
 
 //         menu: (base) => ({
@@ -487,12 +490,29 @@
 //             boxShadow: "none",
 //             backgroundColor: "#fff",
 //             minHeight: "38px",
-//             height: "38px",
+//             height: "auto",
+//             alignItems: "center",
 //             cursor: "pointer",
+//         }),
+
+//         valueContainer: (base) => ({
+//             ...base,
+//             padding: "2px 4px",
+//             flexWrap: "nowrap",
 //         }),
 
 //         placeholder: (base) => ({
 //             ...base,
+//             position: "static",
+//             transform: "none",
+//             top: "auto",
+//             margin: 0,
+//             maxWidth: "100%",
+//             overflow: "visible",
+//             textOverflow: "clip",
+//             whiteSpace: "normal",
+//             overflowWrap: "break-word",
+//             lineHeight: 1.25,
 //             textAlign: dir === "rtl" ? "right" : "left",
 //             color: "#6c757d",
 //             fontSize: "12px",
@@ -501,6 +521,16 @@
 
 //         singleValue: (base) => ({
 //             ...base,
+//             position: "static",
+//             transform: "none",
+//             top: "auto",
+//             margin: 0,
+//             maxWidth: "100%",
+//             overflow: "visible",
+//             textOverflow: "clip",
+//             whiteSpace: "normal",
+//             overflowWrap: "break-word",
+//             lineHeight: 1.25,
 //             fontSize: "12px",
 //             color: "#000",
 //         }),
@@ -511,8 +541,13 @@
 
 //         dropdownIndicator: (base) => ({
 //             ...base,
-//             padding: "2px 8px",
+//             padding: "2px 6px",
 //             color: "#999",
+//         }),
+
+//         clearIndicator: (base) => ({
+//             ...base,
+//             padding: "2px 4px",
 //         }),
 //     };
 
@@ -608,16 +643,16 @@
 //                     window.location.href = `/Car-Brands/${e.label}`;
 //                 }
 //             }}
-//             placeholder={GetPlaceHolder("MAKE") ?? t("Car Make")}
+//             placeholder={GetPlaceHolder("MAKE") ?? isTruck ? t("Truck Make") : t("Car Make")}
 //             value={
 //                 selectedCarMake
 //                     ? makes?.find(
-//                           (item) => item.MFA_ID === selectedCarMake
-//                       ) || null
+//                         (item) => item.MFA_ID === selectedCarMake
+//                     ) || null
 //                     : makes?.find(
-//                           (item) =>
-//                               item.MFA_BRAND === GetPlaceHolder("MAKE")
-//                       ) || null
+//                         (item) =>
+//                             item.MFA_BRAND === GetPlaceHolder("MAKE")
+//                     ) || null
 //             }
 //         />
 //     );
@@ -639,7 +674,7 @@
 //                 setSelectedVehicleID(null);
 //                 setSeries([]);
 //             }}
-//             placeholder={GetPlaceHolder("MODEL") ?? t("Car Model")}
+//             placeholder={GetPlaceHolder("MODEL") ?? isTruck ? t("Truck Model") : t("Car Model")}
 //             value={
 //                 models?.find(
 //                     (item) =>
@@ -666,12 +701,12 @@
 //             onChange={(e) => {
 //                 setSelectedVehicleID(e ? e.value : null);
 //             }}
-//             placeholder={GetPlaceHolder("SERIES") ?? t("Car Series")}
+//             placeholder={GetPlaceHolder("SERIES") ?? isTruck ? t("Truck Series") : t("Car Series")}
 //             value={
 //                 selectedVehicleID
 //                     ? series.find(
-//                           (item) => item.value === selectedVehicleID
-//                       )
+//                         (item) => item.value === selectedVehicleID
+//                     )
 //                     : null
 //             }
 //             isClearable
@@ -685,11 +720,10 @@
 //     return (
 //         <div dir={dir} className="container-fluid">
 //             <div
-//                 className={`uni-car-banner ${
-//                     isTruck
-//                         ? "uni-car-banner-truck"
-//                         : "uni-car-banner-car"
-//                 }`}
+//                 className={`uni-car-banner ${isTruck
+//                     ? "uni-car-banner-truck"
+//                     : "uni-car-banner-car"
+//                     }`}
 //             >
 //                 {isMobile === false && <HeroSection />}
 
@@ -714,15 +748,32 @@
 //                     </div>
 
 //                     <div className="uni-car-banner-selects">
-//                         <div>
+//                         <div
+//                             className={`uni-select-cell uni-select-make ${selectedCarMake || GetPlaceHolder("MAKE")
+//                                 ? "has-value"
+//                                 : ""
+//                                 }`}
+//                         >
 //                             <SelectMake />
 //                         </div>
 
-//                         <div>
+//                         <div
+//                             className={`uni-select-cell uni-select-model ${selectedCarModel ||
+//                                 defaultMSID ||
+//                                 GetPlaceHolder("MODEL")
+//                                 ? "has-value"
+//                                 : ""
+//                                 }`}
+//                         >
 //                             <SelectModel />
 //                         </div>
 
-//                         <div>
+//                         <div
+//                             className={`uni-select-cell uni-select-series ${selectedVehicleID || GetPlaceHolder("SERIES")
+//                                 ? "has-value"
+//                                 : ""
+//                                 }`}
+//                         >
 //                             <SelectSeries />
 //                         </div>
 //                     </div>
@@ -782,6 +833,7 @@
 // export default BannerSlider;
 
 
+
 import { useContext, useEffect, useState } from "react";
 import Select, { components } from "react-select";
 import { useNavigate } from "react-router-dom";
@@ -806,7 +858,6 @@ const BannerSlider = ({
 }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
-
     const isMobile = useIsMobile();
 
     const {
@@ -823,9 +874,7 @@ const BannerSlider = ({
     } = useContext(ConfigContext);
 
     const isTruck = Number(vehicleType) === 1;
-
-    const VEHICLE_STORAGE_KEY = isTruck ? "cv_id" : "pc_id";
-
+    const currentVehicleType = Number(vehicleType);
     const dir = localStorage.getItem("dir");
     const locale = localStorage.getItem("lang");
 
@@ -839,49 +888,142 @@ const BannerSlider = ({
     const [vin, setVIN] = useState("");
     const [carInfo, setCarInfo] = useState(null);
 
-    // =========================
-    // STORED VEHICLE INFORMATION
-    // =========================
+    // =========================================
+    // VEHICLE INFORMATION STORAGE
+    // =========================================
 
-    const getStoredCarInfo = () => {
-        try {
-            const storedInfo = JSON.parse(
-                localStorage.getItem("car_info") || "null"
-            );
-
-            const vehicleInfo = Array.isArray(storedInfo)
-                ? storedInfo[0] || null
-                : storedInfo;
-
-            if (!vehicleInfo) return null;
-
-            if (isTruck && !vehicleInfo.CV_ID && !vehicleInfo.PC_ID) {
-                return null;
-            }
-
-            if (!isTruck && !vehicleInfo.PC_ID) {
-                return null;
-            }
-
-            return vehicleInfo;
-        } catch (error) {
-            return null;
-        }
-    };
-
-    const getVehicleID = (vehicle) => isTruck
+    const getVehicleID = (vehicle) =>
+        isTruck
             ? vehicle?.CV_ID || vehicle?.PC_ID
             : vehicle?.PC_ID;
 
     const getManufacturerID = (vehicle) =>
-        isTruck ? vehicle?.CV_MFA_ID : vehicle?.PC_MFA_ID;
+        isTruck
+            ? vehicle?.CV_MFA_ID
+            : vehicle?.PC_MFA_ID;
 
     const getModelSeriesID = (vehicle) =>
-        isTruck ? vehicle?.CV_MS_ID : vehicle?.PC_MS_ID;
+        isTruck
+            ? vehicle?.CV_MS_ID
+            : vehicle?.PC_MS_ID;
 
-    // =========================
+    const getStoredCarInfo = () => {
+        try {
+            const storedInfo = JSON.parse(
+                localStorage.getItem("car_info") || "[]"
+            );
+
+            // New format: [{ truck: {} }, { car: {} }]
+            if (Array.isArray(storedInfo)) {
+                const key = isTruck ? "truck" : "car";
+
+                const vehicleObject = storedInfo.find(
+                    (item) =>
+                        item &&
+                        Object.prototype.hasOwnProperty.call(item, key)
+                );
+
+                if (vehicleObject?.[key]) {
+                    return vehicleObject[key];
+                }
+
+                // Support old format: [vehicleInfo]
+                const oldVehicle = storedInfo.find(
+                    (item) =>
+                        item &&
+                        (item.CV_ID || item.PC_ID)
+                );
+
+                if (oldVehicle) {
+                    const oldIsTruck = Boolean(oldVehicle.CV_ID);
+
+                    if (oldIsTruck === isTruck) {
+                        return oldVehicle;
+                    }
+                }
+
+                return null;
+            }
+
+            // Support old format: { vehicleInfo }
+            if (storedInfo && typeof storedInfo === "object") {
+                if (storedInfo.truck || storedInfo.car) {
+                    return isTruck
+                        ? storedInfo.truck || null
+                        : storedInfo.car || null;
+                }
+
+                const oldIsTruck = Boolean(storedInfo.CV_ID);
+
+                return oldIsTruck === isTruck
+                    ? storedInfo
+                    : null;
+            }
+
+            return null;
+        } catch (error) {
+            console.error("Error reading car_info:", error);
+            return null;
+        }
+    };
+
+    const saveStoredCarInfo = (vehicleInfo) => {
+        let storedInfo = [];
+
+        try {
+            const parsed = JSON.parse(
+                localStorage.getItem("car_info") || "[]"
+            );
+
+            if (Array.isArray(parsed)) {
+                storedInfo = parsed;
+            } else if (parsed && typeof parsed === "object") {
+                // Migrate old object format
+                if (parsed.truck || parsed.car) {
+                    if (parsed.truck) {
+                        storedInfo.push({ truck: parsed.truck });
+                    }
+
+                    if (parsed.car) {
+                        storedInfo.push({ car: parsed.car });
+                    }
+                } else if (parsed.CV_ID) {
+                    storedInfo.push({ truck: parsed });
+                } else if (parsed.PC_ID) {
+                    storedInfo.push({ car: parsed });
+                }
+            }
+        } catch (error) {
+            storedInfo = [];
+        }
+
+        const key = isTruck ? "truck" : "car";
+
+        const existingIndex = storedInfo.findIndex(
+            (item) =>
+                item &&
+                Object.prototype.hasOwnProperty.call(item, key)
+        );
+
+        const updatedObject = {
+            [key]: vehicleInfo,
+        };
+
+        if (existingIndex !== -1) {
+            storedInfo[existingIndex] = updatedObject;
+        } else {
+            storedInfo.push(updatedObject);
+        }
+
+        localStorage.setItem(
+            "car_info",
+            JSON.stringify(storedInfo)
+        );
+    };
+
+    // =========================================
     // PLACEHOLDERS
-    // =========================
+    // =========================================
 
     const GetPlaceHolder = (type) => {
         if (carInfo) {
@@ -917,25 +1059,66 @@ const BannerSlider = ({
         setSeries([]);
     };
 
-    // =========================
-    // VEHICLE TYPE CHANGE
-    // =========================
+    // =========================================
+    // RESTORE VEHICLE WHEN TYPE CHANGES
+    // =========================================
 
     useEffect(() => {
-        setCarInfo(getStoredCarInfo());
+        const vehicleInfo = getStoredCarInfo();
 
-        setSelectedCarMake(null);
-        setSelectedCarModel(null);
+        setCarInfo(vehicleInfo);
+
+        setSelectedCarMake(
+            vehicleInfo
+                ? Number(getManufacturerID(vehicleInfo))
+                : null
+        );
+
+        setSelectedCarModel(
+            vehicleInfo
+                ? Number(getModelSeriesID(vehicleInfo))
+                : null
+        );
+
         setSelectedVehicleID(null);
 
         setModels([]);
         setSeries([]);
+
+        if (vehicleInfo) {
+            const vehicleID = getVehicleID(vehicleInfo);
+            const manufacturerID = getManufacturerID(vehicleInfo);
+            const modelSeriesID = getModelSeriesID(vehicleInfo);
+
+            if (vehicleID) {
+                localStorage.setItem("pc_id", vehicleID);
+            }
+
+            if (manufacturerID) {
+                localStorage.setItem("mfa_id", manufacturerID);
+            }
+
+            if (modelSeriesID) {
+                localStorage.setItem("ms_id", modelSeriesID);
+            }
+
+            setContextPCID(vehicleID || null);
+            setContextMSID(modelSeriesID || null);
+        } else {
+            localStorage.removeItem("pc_id");
+            localStorage.removeItem("mfa_id");
+            localStorage.removeItem("ms_id");
+
+            setContextPCID(null);
+            setContextMSID(null);
+        }
+
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [vehicleType]);
 
-    // =========================
+    // =========================================
     // FETCH MAKES
-    // =========================
+    // =========================================
 
     useEffect(() => {
         const GetMakes = async () => {
@@ -945,22 +1128,23 @@ const BannerSlider = ({
                 );
 
                 setMakes(data?.data || []);
-                handleResetModel();
             } catch (error) {
                 console.error("Error fetching makes:", error);
+                setMakes([]);
             }
         };
 
         GetMakes();
+
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [vehicleType]);
 
-    // =========================
+    // =========================================
     // DEFAULT SELECTION
-    // =========================
+    // =========================================
 
     useEffect(() => {
-        if (!makes?.length) return;
+        if (!makes?.length || carInfo) return;
 
         if (defaultMake) {
             const selectedMake = makes.find(
@@ -968,18 +1152,18 @@ const BannerSlider = ({
             );
 
             if (selectedMake) {
-                setSelectedCarMake(selectedMake.MFA_ID);
+                setSelectedCarMake(Number(selectedMake.MFA_ID));
             }
         }
 
         if (defaultMSID) {
             setSelectedCarModel(Number(defaultMSID));
         }
-    }, [makes, defaultMake, defaultMSID]);
+    }, [makes, defaultMake, defaultMSID, carInfo]);
 
-    // =========================
+    // =========================================
     // FETCH MODELS
-    // =========================
+    // =========================================
 
     useEffect(() => {
         const GetModels = async () => {
@@ -992,29 +1176,35 @@ const BannerSlider = ({
                 getManufacturerID(carInfo) ||
                 defaultMakeID;
 
-            if (!mfa_id) return;
+            if (!mfa_id) {
+                setModels([]);
+                return;
+            }
 
             try {
                 const { data } = await axiosGet(
                     `/Parts/${isTruck ? "GetTrucksUniModels" : "GetUniModels"}`,
-                    { MFAID: mfa_id, mfa_id }
+                    {
+                        MFAID: mfa_id,
+                        mfa_id,
+                    }
                 );
 
                 setModels(data?.data || []);
-                setSelectedVehicleID(null);
-                setSeries([]);
             } catch (error) {
                 console.error("Error fetching models:", error);
+                setModels([]);
             }
         };
 
         GetModels();
+
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedCarMake, defaultMake, vehicleType, carInfo, makes]);
 
-    // =========================
+    // =========================================
     // FETCH SERIES
-    // =========================
+    // =========================================
 
     useEffect(() => {
         const GetSeries = async () => {
@@ -1023,67 +1213,124 @@ const BannerSlider = ({
 
             const ms_id =
                 selectedCarModel ||
-                (!selectedCarMake ? getModelSeriesID(carInfo) : null);
+                (!selectedCarMake
+                    ? getModelSeriesID(carInfo)
+                    : null);
 
-            if (!mfa_id || !ms_id) return;
+            if (!mfa_id || !ms_id) {
+                setSeries([]);
+                setSelectedVehicleID(null);
+                return;
+            }
 
             try {
                 const { data } = await axiosGet(
                     `/Parts/${isTruck ? "GetTrucksUniSeries" : "GetUniSeries"}`,
-                    { MFAID: mfa_id, MSID: ms_id, ms_id }
+                    {
+                        MFAID: mfa_id,
+                        MSID: ms_id,
+                        ms_id,
+                    }
                 );
 
-                setSeries(data?.data || []);
+                const seriesData = data?.data || [];
+
+                setSeries(seriesData);
+
+                const savedVehicleID = getVehicleID(carInfo);
+
+                const shouldRestoreSeries =
+                    carInfo &&
+                    Number(ms_id) === Number(getModelSeriesID(carInfo)) &&
+                    Number(mfa_id) === Number(getManufacturerID(carInfo));
+
+                if (shouldRestoreSeries && savedVehicleID) {
+                    const selectedSeries = seriesData.find(
+                        (item) =>
+                            String(item.value) === String(savedVehicleID)
+                    );
+
+                    setSelectedVehicleID(
+                        selectedSeries ? selectedSeries.value : null
+                    );
+                } else {
+                    setSelectedVehicleID(null);
+                }
             } catch (error) {
                 console.error("Error fetching series:", error);
+                setSeries([]);
             }
         };
 
         GetSeries();
+
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedCarMake, selectedCarModel, carInfo, vehicleType]);
 
-    // =========================
+    // =========================================
     // GET VEHICLE INFORMATION
-    // =========================
+    // =========================================
 
     const GetCarInfo = async (vehicleID) => {
         if (!vehicleID) return null;
 
-        let response;
+        try {
+            let response;
 
-        if (isTruck) {
-            response = await axiosGet(`/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || "")}`);
-        } else {
-            response = await axios.get(
-                `${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(
-                    vehicleID
-                )}&lang=${encodeURIComponent(locale || "")}`
-            );
+            if (isTruck) {
+                response = await axiosGet(
+                    `/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || "")}`
+                );
+            } else {
+                response = await axios.get(
+                    `${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || "")}`
+                );
+            }
+
+            const data = response.data;
+
+            if (!data?.success || !data.data) {
+                return null;
+            }
+
+            const vehicleInfo = Array.isArray(data.data)
+                ? data.data[0]
+                : data.data;
+
+            if (!vehicleInfo) return null;
+
+            // Save current vehicle without overwriting the other type
+            saveStoredCarInfo(vehicleInfo);
+
+            const savedVehicleID = getVehicleID(vehicleInfo);
+            const savedManufacturerID = getManufacturerID(vehicleInfo);
+            const savedModelSeriesID = getModelSeriesID(vehicleInfo);
+
+            localStorage.setItem("pc_id", savedVehicleID);
+
+            if (savedManufacturerID) {
+                localStorage.setItem("mfa_id", savedManufacturerID);
+            }
+
+            if (savedModelSeriesID) {
+                localStorage.setItem("ms_id", savedModelSeriesID);
+            }
+
+            setCarInfo(vehicleInfo);
+
+            setContextPCID(savedVehicleID);
+            setContextMSID(savedModelSeriesID);
+
+            return vehicleInfo;
+        } catch (error) {
+            console.error("Error fetching vehicle information:", error);
+            return null;
         }
-
-        const data = response.data;
-
-        if (!data?.success || !data.data) return null;
-
-        const vehicleInfo = Array.isArray(data.data)
-            ? data.data[0]
-            : data.data;
-
-        if (!vehicleInfo) return null;
-
-        localStorage.setItem("car_info", JSON.stringify([vehicleInfo]));
-
-        setCarInfo(vehicleInfo);
-        setContextPCID(getVehicleID(vehicleInfo));
-        setContextMSID(getModelSeriesID(vehicleInfo));
-
-        return vehicleInfo;
     };
 
-    // =========================
+    // =========================================
     // SAVE VEHICLE
-    // =========================
+    // =========================================
 
     const SaveCar = async () => {
         if (vin.trim()) {
@@ -1101,10 +1348,11 @@ const BannerSlider = ({
         if (selectedVehicleID) {
             const manufacturerID =
                 selectedCarMake || getManufacturerID(carInfo);
+
             const modelSeriesID =
                 selectedCarModel || getModelSeriesID(carInfo);
 
-            localStorage.setItem(VEHICLE_STORAGE_KEY, selectedVehicleID);
+            localStorage.setItem("pc_id", selectedVehicleID);
 
             if (manufacturerID) {
                 localStorage.setItem("mfa_id", manufacturerID);
@@ -1116,14 +1364,21 @@ const BannerSlider = ({
 
             const vehicle = await GetCarInfo(selectedVehicleID);
 
-            if (!vehicle) return;
+            if (!vehicle) {
+                alert("Vehicle information not found");
+                return;
+            }
 
-            await AddToGarage(vehicle);
+            await AddToGarage(vehicle, currentVehicleType);
 
-            setMyGarageCars(GetGarages());
+            setMyGarageCars(
+                GetGarages(currentVehicleType)
+            );
+
             saveScrollPosition();
 
-            window.location.href = redirectURL || "/Spare-Parts/Catelog";
+            window.location.href =
+                redirectURL || "/Spare-Parts/Catelog";
 
             return;
         }
@@ -1136,19 +1391,60 @@ const BannerSlider = ({
         saveScrollPosition();
     };
 
-    // =========================
-    // REMOVE VEHICLE
-    // =========================
+    // =========================================
+    // REMOVE CURRENT VEHICLE
+    // =========================================
+
+
 
     const removeCar = () => {
+        const vehicleKey = isTruck ? "truck" : "car";
+        const vehicleIdKey = isTruck ? "cv_id" : "pc_id";
+
         saveCarInformation("", "", "", "", "");
 
-        localStorage.removeItem("pc_id");
-        localStorage.removeItem("cv_id");
-        localStorage.removeItem("mfa_id");
-        localStorage.removeItem("ms_id");
-        localStorage.removeItem("car_info");
+        // Remove only current vehicle ID
+        localStorage.removeItem(vehicleIdKey);
 
+        // Remove only current vehicle information
+        try {
+            const storedInfo = JSON.parse(
+                localStorage.getItem("car_info") || "[]"
+            );
+
+            let updatedInfo = [];
+
+            if (Array.isArray(storedInfo)) {
+                updatedInfo = storedInfo.filter(
+                    (item) => !item?.[vehicleKey]
+                );
+            } else if (storedInfo && typeof storedInfo === "object") {
+                if (storedInfo.car || storedInfo.truck) {
+                    updatedInfo = Object.entries(storedInfo)
+                        .filter(([key]) => key !== vehicleKey)
+                        .map(([key, value]) => ({ [key]: value }));
+                } else {
+                    const isStoredTruck = Boolean(storedInfo.CV_ID);
+
+                    if (isStoredTruck !== isTruck) {
+                        updatedInfo = [
+                            {
+                                [isStoredTruck ? "truck" : "car"]: storedInfo,
+                            },
+                        ];
+                    }
+                }
+            }
+
+            localStorage.setItem(
+                "car_info",
+                JSON.stringify(updatedInfo)
+            );
+        } catch (error) {
+            console.error("Error removing vehicle:", error);
+        }
+
+        // Clear current vehicle selection
         setCarInfo(null);
         setSelectedCarMake(null);
         setSelectedCarModel(null);
@@ -1157,8 +1453,13 @@ const BannerSlider = ({
         setModels([]);
         setSeries([]);
 
+        // Clear current vehicle context
         setContextPCID(null);
         setContextMSID(null);
+
+        // Clear shared IDs only if removing the active vehicle's values
+        localStorage.removeItem("mfa_id");
+        localStorage.removeItem("ms_id");
 
         if (redirectRemoveURL) {
             window.history.replaceState(null, "", "/");
@@ -1168,9 +1469,10 @@ const BannerSlider = ({
         }
     };
 
-    // =========================
+
+    // =========================================
     // VIN DECODING
-    // =========================
+    // =========================================
 
     const GetVIN = async () => {
         if (vin.trim().length < 17) {
@@ -1182,9 +1484,7 @@ const BannerSlider = ({
 
         try {
             const response = await fetch(
-                `${gdcURL}/Cars/GetVINDecode?vin=${encodeURIComponent(
-                    vin.trim()
-                )}`
+                `${gdcURL}/Cars/GetVINDecode?vin=${encodeURIComponent(vin.trim())}`
             );
 
             const responseText = await response.text();
@@ -1214,8 +1514,9 @@ const BannerSlider = ({
                 return false;
             }
 
-            await AddToGarage(vehicle);
-            setMyGarageCars(GetGarages());
+            await AddToGarage(vehicle, 0);
+
+            setMyGarageCars(GetGarages(0));
 
             if (setShowModalGarage) {
                 setShowModalGarage(false);
@@ -1223,24 +1524,31 @@ const BannerSlider = ({
 
             saveScrollPosition();
 
-            window.location.href = redirectURL || "/Spare-Parts/Catelog";
+            window.location.href =
+                redirectURL || "/Spare-Parts/Catelog";
         } catch (error) {
             console.error("Error decoding VIN:", error);
-            alert("Unable to decode VIN. Please select your vehicle manually.");
+
+            alert(
+                "Unable to decode VIN. Please select your vehicle manually."
+            );
         } finally {
             setVINLoading(false);
         }
     };
 
-    // =========================
+    // =========================================
     // SELECT STYLES
-    // =========================
+    // =========================================
 
     const customStyles = {
         menuPortal: (base) => ({
             ...base,
             zIndex: 999999,
             textAlign: dir === "rtl" ? "right" : "left",
+            width: "max-content",
+            minWidth: base.width,
+            maxWidth: `min(420px, calc(100vw - ${base.left ?? 0}px - 8px))`,
         }),
 
         menu: (base) => ({
@@ -1270,12 +1578,29 @@ const BannerSlider = ({
             boxShadow: "none",
             backgroundColor: "#fff",
             minHeight: "38px",
-            height: "38px",
+            height: "auto",
+            alignItems: "center",
             cursor: "pointer",
+        }),
+
+        valueContainer: (base) => ({
+            ...base,
+            padding: "2px 4px",
+            flexWrap: "nowrap",
         }),
 
         placeholder: (base) => ({
             ...base,
+            position: "static",
+            transform: "none",
+            top: "auto",
+            margin: 0,
+            maxWidth: "100%",
+            overflow: "visible",
+            textOverflow: "clip",
+            whiteSpace: "normal",
+            overflowWrap: "break-word",
+            lineHeight: 1.25,
             textAlign: dir === "rtl" ? "right" : "left",
             color: "#6c757d",
             fontSize: "12px",
@@ -1284,6 +1609,16 @@ const BannerSlider = ({
 
         singleValue: (base) => ({
             ...base,
+            position: "static",
+            transform: "none",
+            top: "auto",
+            margin: 0,
+            maxWidth: "100%",
+            overflow: "visible",
+            textOverflow: "clip",
+            whiteSpace: "normal",
+            overflowWrap: "break-word",
+            lineHeight: 1.25,
             fontSize: "12px",
             color: "#000",
         }),
@@ -1294,14 +1629,19 @@ const BannerSlider = ({
 
         dropdownIndicator: (base) => ({
             ...base,
-            padding: "2px 8px",
+            padding: "2px 6px",
             color: "#999",
+        }),
+
+        clearIndicator: (base) => ({
+            ...base,
+            padding: "2px 4px",
         }),
     };
 
-    // =========================
+    // =========================================
     // CUSTOM SELECT CONTROL
-    // =========================
+    // =========================================
 
     const CustomControl = ({ children, ...props }) => {
         const controlIcons = {
@@ -1314,7 +1654,8 @@ const BannerSlider = ({
             <components.Control {...props}>
                 <i
                     className={
-                        controlIcons[props.selectProps.srNo] || "fas fa-car"
+                        controlIcons[props.selectProps.srNo] ||
+                        "fas fa-car"
                     }
                     style={{
                         color: "#555",
@@ -1328,9 +1669,9 @@ const BannerSlider = ({
         );
     };
 
-    // =========================
+    // =========================================
     // GROUP OPTIONS
-    // =========================
+    // =========================================
 
     const groupModels = (modelList) => {
         const grouped = modelList.reduce((acc, model) => {
@@ -1370,9 +1711,9 @@ const BannerSlider = ({
         return Object.values(grouped);
     };
 
-    // =========================
+    // =========================================
     // MAKE SELECT
-    // =========================
+    // =========================================
 
     const SelectMake = () => (
         <Select
@@ -1383,31 +1724,41 @@ const BannerSlider = ({
             className="w-100"
             options={makes ?? []}
             onChange={(e) => {
-                setSelectedCarMake(e?.value || null);
-                handleResetModel();
+                const makeID = e
+                    ? Number(e.MFA_ID ?? e.value)
+                    : null;
+
+                setSelectedCarMake(makeID);
+                setSelectedCarModel(null);
+                setSelectedVehicleID(null);
+
+                setModels([]);
+                setSeries([]);
+
                 handleCloseTip();
 
                 if (makeSection && e) {
                     window.location.href = `/Car-Brands/${e.label}`;
                 }
             }}
-            placeholder={GetPlaceHolder("MAKE") ?? isTruck ?  t("Truck Make") :t("Car Make")}
-            value={
-                selectedCarMake
-                    ? makes?.find(
-                          (item) => item.MFA_ID === selectedCarMake
-                      ) || null
-                    : makes?.find(
-                          (item) =>
-                              item.MFA_BRAND === GetPlaceHolder("MAKE")
-                      ) || null
+            placeholder={
+                GetPlaceHolder("MAKE") ||
+                (isTruck ? t("Truck Make") : t("Car Make"))
             }
+            value={
+                makes?.find(
+                    (item) =>
+                        Number(item.MFA_ID ?? item.value) ===
+                        Number(selectedCarMake)
+                ) || null
+            }
+            isClearable
         />
     );
 
-    // =========================
+    // =========================================
     // MODEL SELECT
-    // =========================
+    // =========================================
 
     const SelectModel = () => (
         <Select
@@ -1418,25 +1769,31 @@ const BannerSlider = ({
             className="w-100"
             options={groupModels(models)}
             onChange={(e) => {
-                setSelectedCarModel(e ? Number(e.value) : null);
+                setSelectedCarModel(
+                    e ? Number(e.value) : null
+                );
+
                 setSelectedVehicleID(null);
                 setSeries([]);
             }}
-            placeholder={GetPlaceHolder("MODEL") ?? isTruck  ?  t("Truck Model") : t("Car Model")}
+            placeholder={
+                GetPlaceHolder("MODEL") ||
+                (isTruck ? t("Truck Model") : t("Car Model"))
+            }
             value={
-                models?.find(
+                models.find(
                     (item) =>
                         Number(item.value) ===
-                        Number(selectedCarModel || defaultMSID)
+                        Number(selectedCarModel)
                 ) || null
             }
             isClearable
         />
     );
 
-    // =========================
+    // =========================================
     // SERIES SELECT
-    // =========================
+    // =========================================
 
     const SelectSeries = () => (
         <Select
@@ -1447,37 +1804,46 @@ const BannerSlider = ({
             className="w-100"
             options={groupSeriesByFuelType(series)}
             onChange={(e) => {
-                setSelectedVehicleID(e ? e.value : null);
+                setSelectedVehicleID(
+                    e ? e.value : null
+                );
             }}
-            placeholder={GetPlaceHolder("SERIES") ?? isTruck ? t("Truck Series") : t("Car Series")}
+            placeholder={
+                GetPlaceHolder("SERIES") ||
+                (isTruck ? t("Truck Series") : t("Car Series"))
+            }
             value={
                 selectedVehicleID
                     ? series.find(
-                          (item) => item.value === selectedVehicleID
-                      )
+                        (item) =>
+                            String(item.value) ===
+                            String(selectedVehicleID)
+                    ) || null
                     : null
             }
             isClearable
         />
     );
 
-    // =========================
+    // =========================================
     // RENDER
-    // =========================
+    // =========================================
 
     return (
         <div dir={dir} className="container-fluid">
             <div
-                className={`uni-car-banner ${
-                    isTruck
-                        ? "uni-car-banner-truck"
-                        : "uni-car-banner-car"
-                }`}
+                className={`uni-car-banner ${isTruck
+                    ? "uni-car-banner-truck"
+                    : "uni-car-banner-car"
+                    }`}
             >
                 {isMobile === false && <HeroSection />}
 
                 {/* VEHICLE SEARCH */}
-                <div className="uni-car-banner-search" dir={dir}>
+                <div
+                    className="uni-car-banner-search"
+                    dir={dir}
+                >
                     <div className="uni-car-banner-title">
                         <div className="uni-car-banner-title-left">
                             <i className="fas fa-car" />
@@ -1497,15 +1863,30 @@ const BannerSlider = ({
                     </div>
 
                     <div className="uni-car-banner-selects">
-                        <div>
+                        <div
+                            className={`uni-select-cell uni-select-make ${selectedCarMake || GetPlaceHolder("MAKE")
+                                ? "has-value"
+                                : ""
+                                }`}
+                        >
                             <SelectMake />
                         </div>
 
-                        <div>
+                        <div
+                            className={`uni-select-cell uni-select-model ${selectedCarModel || GetPlaceHolder("MODEL")
+                                ? "has-value"
+                                : ""
+                                }`}
+                        >
                             <SelectModel />
                         </div>
 
-                        <div>
+                        <div
+                            className={`uni-select-cell uni-select-series ${selectedVehicleID || GetPlaceHolder("SERIES")
+                                ? "has-value"
+                                : ""
+                                }`}
+                        >
                             <SelectSeries />
                         </div>
                     </div>
