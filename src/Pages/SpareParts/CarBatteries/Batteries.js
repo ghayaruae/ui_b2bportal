@@ -365,7 +365,7 @@ const Batteries = () => {
         try {
             const response = await axiosGet(
                 "/Parts/GetDepartmentProductsName",
-                { product_id: 1 }
+                { product_id: 1, vehicleType }
             );
 
             if (response?.data?.success) {
@@ -551,7 +551,7 @@ const Batteries = () => {
 
             const response = await axiosGet(
                 "/Parts/GetDepartmentsByBatteriesFilters",
-                { pc_id: PCID, pt_id: 1 }
+                { pc_id: PCID, pt_id: 1, vehicleType }
             );
 
             if (response?.data?.success) {
@@ -619,6 +619,7 @@ const Batteries = () => {
                     page: 1,
                     brands: selectedBrands,
                     pt_id,
+                    vehicleType
                 }
             );
 
@@ -641,7 +642,7 @@ const Batteries = () => {
     const fetchOeBrands = async () => {
         try {
             const pcId = localStorage.getItem("pc_id");
-            const params = { pt_id };
+            const params = { pt_id, vehicleType };
             if (pcId) params.pc_id = pcId;
 
             const response = await axiosGet(
