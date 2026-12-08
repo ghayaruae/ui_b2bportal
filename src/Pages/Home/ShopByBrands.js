@@ -360,6 +360,7 @@ const ShopByBrands = () => {
   const [showAll, setShowAll] = useState(false);
 
   const { setMarqueeData, vehicleType } = useContext(ConfigContext);
+
   const navigate = useNavigate();
   const dir = localStorage.getItem("dir");
 
@@ -434,8 +435,19 @@ const ShopByBrands = () => {
           ? response.data.data
           : [];
 
+
+        console.log(response?.data, "===>")
+
         setSuppliers(data);
-        setMarqueeData(data);
+
+        const filteredMarqueeData = data.filter((sup) => {
+          return (
+            Number(sup.total_parts) > 0 &&
+            Number(sup.business_brand_discount) > 0
+          );
+        });
+
+        setMarqueeData(filteredMarqueeData);
         setOilCount(Number(response?.data?.vortoil_count) || 0);
       } catch (error) {
         if (
