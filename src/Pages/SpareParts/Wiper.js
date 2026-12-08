@@ -1674,6 +1674,7 @@ const Wiper = () => {
                 brands: selectedBrands,
                 type: "wiper",
                 pt_id,
+                vehicleType
             });
 
             setAfmBrands(response?.data?.success ? response?.data?.data || [] : []);
@@ -1687,7 +1688,7 @@ const Wiper = () => {
         try {
             const pcId = localStorage.getItem("pc_id");
             const url = `/Parts/GetDepartmentsOEBrandsCar`;
-            const params = { pt_id };
+            const params = { pt_id, vehicleType };
             if (pcId) params.pc_id = pcId;
 
             const response = await axiosGet(url, params);
