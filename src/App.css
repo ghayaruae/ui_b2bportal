@@ -510,32 +510,45 @@
   filter: none !important;
 }
 
-.product-details {
-  width: 450px;
-  min-width: 450px;
-  max-width: 450px;
+.cards-product-details {
+  flex: 0 0 470px !important;
+  width: 470px !important;
+  min-width: 470px !important;
+  max-width: 470px !important;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
-.product-title {
-  width: 100%;
-  max-width: 100%;
-  margin-right: 5px;
-  line-height: 1.4;
-  box-sizing: border-box;
-  overflow: hidden;
+.cards-responsive-width-part-desc {
+  flex: 0 0 470px !important;
+  width: 470px !important;
+  min-width: 470px !important;
+  max-width: 470px !important;
 }
 
-.product-title a {
+.cards-product-details .product-title {
   display: block;
   width: 100%;
   max-width: 100%;
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  overflow: visible;
+}
 
-  text-decoration: none;
-  color: inherit;
-
+.cards-product-details .product-title a {
+  display: block;
+  width: 100%;
   white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.cards-product-details .product-description {
+  width: 100%;
+  padding-right: 0 !important;
+}
+
+.cards-product-details .product-description table {
+  width: 100% !important;
+  table-layout: fixed;
 }
