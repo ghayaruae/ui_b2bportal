@@ -1258,16 +1258,944 @@
 
 
 
-import React, { useContext, useEffect, useState } from 'react';
-import Select from 'react-select';
-import { components } from 'react-select';
-import { ConfigContext } from '../../Context/ConfigContext';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import axios from 'axios';
-import { AddToGarage, GetGarages } from '../../Helper/MyCars';
-import { axiosGet } from '../../Apis/axiosMethods';
-import useIsMobile from '../../Helper/useIsMobile';
+// import React, { useContext, useEffect, useState } from 'react';
+// import Select from 'react-select';
+// import { components } from 'react-select';
+// import { ConfigContext } from '../../Context/ConfigContext';
+// import { useNavigate } from 'react-router-dom';
+// import { useTranslation } from 'react-i18next';
+// import axios from 'axios';
+// import { AddToGarage, GetGarages } from '../../Helper/MyCars';
+// import { axiosGet } from '../../Apis/axiosMethods';
+// import useIsMobile from '../../Helper/useIsMobile';
+
+// const UniCarSearch = ({
+//   setShowModalGarage,
+//   defaultMake,
+//   defaultMSID,
+//   isHorizontal,
+//   makeSection,
+//   redirectURL,
+//   redirectRemoveURL,
+//   addCar
+// }) => {
+//   const { t } = useTranslation();
+//   const navigate = useNavigate();
+//   const isMobile = useIsMobile(768);
+
+//   const {
+//     setMyGarageCars,
+//     gdcURL,
+//     setContextMSID,
+//     setContextPCID,
+//     saveCarInformation,
+//     makes,
+//     setMakes,
+//     handleCloseTip,
+//     saveScrollPosition,
+//     vehicleType
+//   } = useContext(ConfigContext);
+
+//   const isTruck = Number(vehicleType) === 1;
+
+//   const VEHICLE_STORAGE_KEY = 'pc_id';
+
+//   const dir = localStorage.getItem('dir');
+//   const locale = localStorage.getItem('lang');
+
+//   const [selectedCarMake, setSelectedCarMake] = useState(null);
+//   const [models, setModels] = useState([]);
+//   const [selectedCarModel, setSelectedCarModel] = useState(null);
+//   const [series, setSeries] = useState([]);
+//   const [selectedVehicleID, setSelectedVehicleID] = useState(null);
+
+//   const [vinLoading, setVINLoading] = useState(false);
+//   const [vin, setVIN] = useState('');
+//   const [carInfo, setCarInfo] = useState(null);
+
+//   // Get vehicle information from localStorage.
+//   const getStoredCarInfo = () => {
+//     try {
+//       const storedInfo = JSON.parse(
+//         localStorage.getItem('car_info') || 'null'
+//       );
+
+//       const vehicleInfo = Array.isArray(storedInfo)
+//         ? storedInfo[0] || null
+//         : storedInfo;
+
+//       if (!vehicleInfo) return null;
+
+//       // Truck API can return CV_ID, but storage key remains pc_id.
+//       if (isTruck && !vehicleInfo.CV_ID && !vehicleInfo.PC_ID) {
+//         return null;
+//       }
+
+//       if (!isTruck && !vehicleInfo.PC_ID) {
+//         return null;
+//       }
+
+//       return vehicleInfo;
+//     } catch (error) {
+//       return null;
+//     }
+//   };
+
+//   // Vehicle IDs from API responses.
+//   const getVehicleID = (vehicle) =>
+//     isTruck
+//       ? vehicle?.CV_ID || vehicle?.PC_ID
+//       : vehicle?.PC_ID;
+
+//   const getManufacturerID = (vehicle) =>
+//     isTruck ? vehicle?.CV_MFA_ID : vehicle?.PC_MFA_ID;
+
+//   const getModelSeriesID = (vehicle) =>
+//     isTruck ? vehicle?.CV_MS_ID : vehicle?.PC_MS_ID;
+
+//   const GetPlaceHolder = (type) => {
+//     if (carInfo) {
+//       if (type === 'MAKE') {
+//         return carInfo.MFA_BRAND || null;
+//       }
+
+//       if (type === 'MODEL') {
+//         return carInfo.model_label || carInfo.ms_label || null;
+//       }
+
+//       if (type === 'SERIES') {
+//         return (
+//           carInfo.sr_label ||
+//           carInfo.TYPEL ||
+//           carInfo.CV_MODEL_DES ||
+//           null
+//         );
+//       }
+//     }
+
+//     if (type === 'MAKE' && defaultMake) {
+//       return defaultMake;
+//     }
+
+//     return null;
+//   };
+
+//   const handleResetModel = () => {
+//     setSelectedCarModel(null);
+//     setModels([]);
+//     setSelectedVehicleID(null);
+//     setSeries([]);
+//   };
+
+//   // Load stored vehicle when vehicle type changes.
+//   useEffect(() => {
+//     setCarInfo(getStoredCarInfo());
+//     setSelectedCarMake(null);
+//     setSelectedCarModel(null);
+//     setSelectedVehicleID(null);
+//     setModels([]);
+//     setSeries([]);
+//   }, [vehicleType]);
+
+//   // Fetch makes.
+//   useEffect(() => {
+//     const GetMakes = async () => {
+//       try {
+//         const { data } = await axiosGet(
+//           `/Parts/${isTruck ? 'GetTrucksMakes' : 'GetMakes'}`
+//         );
+
+//         setMakes(data.data || []);
+//         handleResetModel();
+//       } catch (error) {
+//         console.error('Error fetching makes:', error);
+//       }
+//     };
+
+//     GetMakes();
+//   }, [vehicleType]);
+
+//   // Set default make and model.
+//   useEffect(() => {
+//     if (!makes?.length) return;
+
+//     if (defaultMake) {
+//       const selectedMake = makes.find(
+//         (item) => item.MFA_BRAND === defaultMake
+//       );
+
+//       if (selectedMake) {
+//         setSelectedCarMake(selectedMake.MFA_ID);
+//       }
+//     }
+
+//     if (defaultMSID) {
+//       setSelectedCarModel(Number(defaultMSID));
+//     }
+//   }, [makes, defaultMake, defaultMSID]);
+
+//   // Fetch models.
+//   useEffect(() => {
+//     const GetModels = async () => {
+//       const defaultMakeID = makes?.find(
+//         (item) => item.MFA_BRAND === defaultMake
+//       )?.MFA_ID;
+
+//       const mfa_id =
+//         selectedCarMake ||
+//         getManufacturerID(carInfo) ||
+//         defaultMakeID;
+
+//       if (!mfa_id) return;
+
+//       try {
+//         const { data } = await axiosGet(
+//           `/Parts/${isTruck ? 'GetTrucksUniModels' : 'GetUniModels'}`,
+//           {
+//             MFAID: mfa_id,
+//             mfa_id
+//           }
+//         );
+
+//         setModels(data.data || []);
+//         setSelectedVehicleID(null);
+//         setSeries([]);
+//       } catch (error) {
+//         console.error('Error fetching models:', error);
+//       }
+//     };
+
+//     GetModels();
+//   }, [selectedCarMake, defaultMake, vehicleType, carInfo, makes]);
+
+//   // Fetch series.
+//   useEffect(() => {
+//     const GetSeries = async () => {
+//       const mfa_id =
+//         selectedCarMake || getManufacturerID(carInfo);
+
+//       const ms_id =
+//         selectedCarModel ||
+//         (!selectedCarMake ? getModelSeriesID(carInfo) : null);
+
+//       if (!mfa_id || !ms_id) return;
+
+//       try {
+//         const { data } = await axiosGet(
+//           `/Parts/${isTruck ? 'GetTrucksUniSeries' : 'GetUniSeries'}`,
+//           {
+//             MFAID: mfa_id,
+//             MSID: ms_id,
+//             ms_id
+//           }
+//         );
+
+//         setSeries(data.data || []);
+//       } catch (error) {
+//         console.error('Error fetching series:', error);
+//       }
+//     };
+
+//     GetSeries();
+//   }, [selectedCarMake, selectedCarModel, carInfo, vehicleType]);
+
+//   // Fetch selected vehicle information.
+//   const GetCarInfo = async () => {
+//     const vehicleID = localStorage.getItem(VEHICLE_STORAGE_KEY);
+
+//     if (!vehicleID) return null;
+
+//     let response;
+
+//     if (isTruck) {
+//       response = await axiosGet(`/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || '')}`);
+//     } else {
+//       response = await axios.get(`${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || '')}`);
+//     }
+
+//     const data = response.data;
+
+//     if (!data?.success || !data.data) {
+//       return null;
+//     }
+
+//     const vehicleInfo = Array.isArray(data.data) ? data.data[0] : data.data;
+
+//     if (!vehicleInfo) return null;
+
+//     localStorage.setItem('car_info', JSON.stringify([vehicleInfo]));
+
+//     setCarInfo(vehicleInfo);
+
+//     setContextPCID(getVehicleID(vehicleInfo));
+//     setContextMSID(getModelSeriesID(vehicleInfo));
+
+//     return vehicleInfo;
+//   };
+
+//   // Save selected vehicle.
+//   const SaveCar = async () => {
+//     if (vin.trim()) {
+//       await GetVIN();
+//       return;
+//     }
+
+//     if (selectedVehicleID) {
+//       const manufacturerID = selectedCarMake || getManufacturerID(carInfo);
+//       const modelSeriesID = selectedCarModel || getModelSeriesID(carInfo);
+//       localStorage.setItem(VEHICLE_STORAGE_KEY, selectedVehicleID);
+
+//       if (manufacturerID) {
+//         localStorage.setItem('mfa_id', manufacturerID);
+//       }
+
+//       if (modelSeriesID) {
+//         localStorage.setItem('ms_id', modelSeriesID);
+//       }
+
+//       const vehicle = await GetCarInfo();
+
+//       if (!vehicle) return;
+
+//       await AddToGarage(vehicle);
+//       setMyGarageCars(GetGarages());
+
+//       saveScrollPosition();
+
+//       if (redirectURL) {
+//         window.location = redirectURL;
+//       } else {
+//         window.location.reload();
+//       }
+
+//       return;
+//     }
+
+//     if (GetPlaceHolder('SERIES')) {
+//       navigate('/Spare-Parts/Catelog');
+//     }
+
+//     saveScrollPosition();
+//   };
+
+//   // Remove selected vehicle.
+//   const removeCar = () => {
+//     saveCarInformation('', '', '', '', '');
+
+//     localStorage.removeItem('pc_id');
+//     localStorage.removeItem('cv_id');
+//     localStorage.removeItem('mfa_id');
+//     localStorage.removeItem('ms_id');
+//     localStorage.removeItem('car_info');
+
+//     setCarInfo(null);
+//     setSelectedCarMake(null);
+//     setSelectedCarModel(null);
+//     setSelectedVehicleID(null);
+//     setModels([]);
+//     setSeries([]);
+
+//     setContextPCID(null);
+//     setContextMSID(null);
+
+//     if (redirectRemoveURL) {
+//       window.history.replaceState(null, '', '/');
+//       window.location = redirectRemoveURL;
+//     } else {
+//       window.location.reload();
+//     }
+//   };
+
+//   // VIN decoding is currently supported for CAR only.
+//   const GetVIN = async () => {
+//     if (isTruck) {
+//       alert('Truck VIN decoding is not configured in this component. Please select the truck manually.');
+//       return false;
+//     }
+
+//     if (vin.trim().length < 17) {
+//       alert('Invalid VIN');
+//       return false;
+//     }
+
+//     setVINLoading(true);
+
+//     try {
+//       const response = await fetch(
+//         `${gdcURL}/Cars/GetVINDecode?vin=${encodeURIComponent(vin.trim())}`
+//       );
+
+//       const responseText = await response.text();
+
+//       let vinData = JSON.parse(responseText);
+
+//       if (typeof vinData === 'string') {
+//         vinData = JSON.parse(vinData);
+//       }
+
+//       const decodedVehicleID = vinData?.result?.[0]?.carId;
+
+//       if (
+//         vinData?.statusMsg !== 'Success' ||
+//         !decodedVehicleID
+//       ) {
+//         alert('Not Found, Please select from above menu');
+//         return false;
+//       }
+
+//       localStorage.setItem('pc_id', decodedVehicleID);
+//       localStorage.removeItem('cv_id');
+
+//       const vehicle = await GetCarInfo();
+
+//       if (!vehicle) {
+//         alert('Vehicle information not found');
+//         return false;
+//       }
+
+//       await AddToGarage(vehicle);
+//       setMyGarageCars(GetGarages());
+
+//       if (setShowModalGarage) {
+//         setShowModalGarage(false);
+//       }
+
+//       saveScrollPosition();
+
+//       if (redirectURL) {
+//         window.location = redirectURL;
+//       } else {
+//         window.location.reload();
+//       }
+//     } catch (error) {
+//       console.error('Error decoding VIN:', error);
+//       alert(
+//         'Unable to decode VIN. Please select your vehicle manually.'
+//       );
+//     } finally {
+//       setVINLoading(false);
+//     }
+//   };
+
+//   const customStyles = {
+//     menuPortal: (base) => ({
+//       ...base,
+//       zIndex: 999999999999,
+//       textAlign: dir === 'rtl' ? 'right' : 'left'
+//     }),
+
+//     control: (base, state) => ({
+//       ...base,
+//       zIndex: setShowModalGarage ? 999999999999 : 1,
+//       textAlign: dir === 'rtl' ? 'right' : 'left',
+//       paddingLeft: '10px',
+//       paddingRight: dir === 'rtl' ? '10px' : ''
+//     }),
+
+//     placeholder: (base) => ({
+//       ...base,
+//       zIndex: setShowModalGarage ? 999999999999 : 1,
+//       textAlign: dir === 'rtl' ? 'right' : 'left'
+//     })
+//   };
+
+//   const CustomControl = ({ children, ...props }) => {
+//           const controlIcons = {
+//               "1": "fas fa-car",
+//               "2": "fas fa-car-side",
+//               "3": "far fa-calendar-alt",
+//           };
+
+//           return (
+//               <components.Control {...props}>
+//                   <i
+//                       className={
+//                           controlIcons[props.selectProps.srNo] || "fas fa-car"
+//                       }
+//                       style={{
+//                           color: "#555",
+//                           fontSize: "12px",
+//                           marginLeft: "2px",
+//                           flexShrink: 0,
+//                       }}
+//                   />
+//                   {children}
+//               </components.Control>
+//           );
+//       };
+
+//   const groupModels = (modelList) => {
+//     const grouped = modelList.reduce((acc, model) => {
+//       const groupName = model.label.split(' ')[0];
+
+//       if (!acc[groupName]) {
+//         acc[groupName] = {
+//           label: groupName,
+//           options: []
+//         };
+//       }
+
+//       acc[groupName].options.push(model);
+
+//       return acc;
+//     }, {});
+
+//     return Object.values(grouped);
+//   };
+
+//   const groupSeriesByFuelType = (seriesList) => {
+//     const grouped = seriesList.reduce((acc, item) => {
+//       const fuelType = item.FUEL_TYPE || 'Other Fuel Type';
+
+//       if (!acc[fuelType]) {
+//         acc[fuelType] = {
+//           label: fuelType,
+//           options: []
+//         };
+//       }
+
+//       acc[fuelType].options.push(item);
+
+//       return acc;
+//     }, {});
+
+//     return Object.values(grouped);
+//   };
+
+//   // Make dropdown.
+//   const SelectMake = () => (
+//     <Select
+//       srNo="1"
+//       components={{
+//         Control: CustomControl,
+//         DropdownIndicator: null
+//       }}
+//       menuPortalTarget={document.body}
+//       styles={customStyles}
+//       className="w-100"
+//       options={makes ?? []}
+//       onChange={(e) => {
+//         setSelectedCarMake(e?.value || null);
+//         handleResetModel();
+//         handleCloseTip();
+
+//         if (makeSection && e) {
+//           window.location = `/Car-Brands/${e.label}`;
+//         }
+//       }}
+//       placeholder={
+//         GetPlaceHolder('MAKE') ?? t('Car Make')
+//       }
+//       value={
+//         selectedCarMake
+//           ? makes?.find(
+//             (item) => item.MFA_ID === selectedCarMake
+//           ) || null
+//           : makes?.find(
+//             (item) =>
+//               item.MFA_BRAND === GetPlaceHolder('MAKE')
+//           ) || null
+//       }
+//     />
+//   );
+
+//   // Model dropdown.
+//   const SelectModel = () => (
+//     <Select
+//       srNo="2"
+//       components={{
+//         Control: CustomControl,
+//         DropdownIndicator: null
+//       }}
+//       menuPortalTarget={document.body}
+//       styles={customStyles}
+//       className="w-100"
+//       options={groupModels(models) ?? []}
+//       onChange={(e) => {
+//         setSelectedCarModel(
+//           e ? Number(e.value) : null
+//         );
+
+//         setSelectedVehicleID(null);
+//         setSeries([]);
+//       }}
+//       placeholder={
+//         GetPlaceHolder('MODEL') ?? t('Car Modal')
+//       }
+//       value={
+//         models?.find(
+//           (item) =>
+//             Number(item.value) ===
+//             Number(selectedCarModel || defaultMSID)
+//         ) || null
+//       }
+//       isClearable
+//     />
+//   );
+
+//   // Series dropdown.
+//   const SelectSeries = () => (
+//     <Select
+//       srNo="3"
+//       components={{
+//         Control: CustomControl,
+//         DropdownIndicator: null
+//       }}
+//       menuPortalTarget={document.body}
+//       styles={customStyles}
+//       className="w-100"
+//       options={groupSeriesByFuelType(series) ?? []}
+//       onChange={(e) => {
+//         setSelectedVehicleID(e ? e.value : null);
+//       }}
+//       placeholder={
+//         GetPlaceHolder('SERIES') ?? t('Car Series')
+//       }
+//       value={
+//         selectedVehicleID
+//           ? series.find(
+//             (item) => item.value === selectedVehicleID
+//           )
+//           : null
+//       }
+//       isClearable
+//     />
+//   );
+
+//   // Shared VIN input.
+//   const VINInput = () => (
+//     <div style={{ position: 'relative', width: '100%' }}>
+//       <input
+//         style={{
+//           borderRadius: '0px',
+//           height: '43px',
+//           paddingRight: '30px',
+//           paddingLeft: dir === 'rtl' ? '40px' : ''
+//         }}
+//         className="form-control"
+//         placeholder={t('enter_vin')}
+//         value={vin}
+//         onKeyUp={(event) => {
+//           if (event.key === 'Enter') {
+//             SaveCar();
+//           }
+//         }}
+//         onChange={(e) =>
+//           setVIN(e.target.value.replaceAll(' ', ''))
+//         }
+//       />
+
+//       <img
+//         src="/assets/icons/credit-card.png"
+//         alt="Credit Card"
+//         style={{
+//           position: 'absolute',
+//           right: '10px',
+//           top: '40%',
+//           transform: 'translateY(-50%)',
+//           width: '20px',
+//           height: '20px'
+//         }}
+//       />
+//     </div>
+//   );
+
+//   const SearchButton = () => (
+//     <button
+//        type="button"
+//        className="uni-car-banner-search-button"
+//       onClick={SaveCar}
+//       style={{marginTop:"-20px"}}
+//     >
+//                                 <i className="fas fa-search" />
+//       {!addCar ? t('search') : 'Add Car'}
+//     </button>
+//   );
+
+
+
+//   // Default responsive layout.
+//   return (
+//     <div
+//       dir={dir}
+//       className="uni-car-search-web-view"
+//       style={{
+//         // backgroundColor: '#eeeeee',
+//         backgroundColor: '#FFF',
+//         border: "1px solid #eeeeee", 
+//         height: '300px',
+//       }}
+//     >
+//       <div
+//         className="row justify-content-center"
+//         style={{
+//           minHeight: isMobile ? 'auto' : '351px',
+//           height: 'auto',
+//           margin: 0
+//         }}
+//       >
+//         {/* <div className="row" style={{ width: '100%', zIndex: 10 }}>
+//           <div className="col-12 col-sm-12 d-flex">
+//             <label style={{ color: '#132531' }}>
+//               {isTruck
+//                 ? 'Search truck parts by VIN'
+//                 : t('search_car_parts_by_vin')}
+//             </label>
+//           </div>
+
+//           <div
+//             className="col-10"
+//             style={{
+//               paddingRight: '0px',
+//               paddingLeft: dir === 'rtl' ? '0px' : ''
+//             }}
+//           >
+//             <VINInput />
+//           </div>
+
+//           <div className="col-2">
+//             <button
+//               className="btn btn-outline-light pl-3 pr-3"
+//               style={{
+//                 fontSize: '15px',
+//                 borderRadius: '0px',
+//                 fontWeight: 'bold',
+//                 padding: '0px',
+//                 height: '43px',
+//                 background: '#132531',
+//                 color: '#eee'
+//               }}
+//               type="button"
+//               disabled={vinLoading}
+//               onClick={SaveCar}
+//             >
+//               {vinLoading ? (
+//                 <i className="fas fa-spinner fa-spin" />
+//               ) : (
+//                 t('go')
+//               )}
+//             </button>
+//           </div>
+//         </div> */}
+
+//         {/* <h5
+//           style={{
+//             width: '100%',
+//             textAlign: 'center',
+//             borderBottom: '1px solid rgb(204 199 199)',
+//             lineHeight: '0.1em',
+//             margin: '10px 0 20px'
+//           }}
+//         >
+//           <span
+//             style={{
+//               padding: '10 0px',
+//               color: '#132531',
+//               backgroundColor: '#eeeeee'
+//             }}
+//           >
+//             {t('or')}
+//           </span>
+//         </h5> */}
+
+//         <div className="col-12 d-flex justify-content-between align-items-center">
+//     <div className="uni-car-banner-title d-flex justify-content-between align-items-center w-100">
+
+//         <div className="uni-car-banner-title-left">
+//             <i className="fas fa-car me-2" />
+//             Find Parts
+//         </div>
+
+//         <i
+//             className="sicon-reload"
+//             style={{
+//                 color: "#132531",
+//                 cursor: "pointer",
+//                 fontSize: "14px",
+//                 transform: "rotate(90deg)",
+//             }}
+//             onClick={removeCar}
+//         />
+
+//     </div>
+// </div>
+
+//         <div className="col-12"
+
+//       style={{marginTop:"-20px"}}
+
+
+//         >
+//           <SelectMake />
+//         </div>
+
+//         <div className="col-12"
+//       style={{marginTop:"-20px"}}
+
+//         >
+//           <SelectModel />
+//         </div>
+
+//         <div className="col-12"
+//       style={{marginTop:"-20px"}}
+//         >
+//           <SelectSeries />
+//         </div>
+
+//         <div
+//           className="col-12"
+//           style={{ paddingBottom: '25px' }}
+//         >
+//           <SearchButton />
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default UniCarSearch;
+
+
+
+
+
+
+
+
+
+
+
+
+import React, {
+  useContext,
+  useEffect,
+  useState
+} from "react";
+
+import Select, { components } from "react-select";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import axios from "axios";
+
+import { ConfigContext } from "../../Context/ConfigContext";
+import { AddToGarage, GetGarages } from "../../Helper/MyCars";
+import { axiosGet } from "../../Apis/axiosMethods";
+import useIsMobile from "../../Helper/useIsMobile";
+
+// =========================================
+// API CACHE
+// =========================================
+
+const apiCache = new Map();
+
+const cachedRequest = async (key, requestFunction) => {
+  if (apiCache.has(key)) {
+    return apiCache.get(key);
+  }
+
+  const request = requestFunction().catch((error) => {
+    apiCache.delete(key);
+    throw error;
+  });
+
+  apiCache.set(key, request);
+
+  return request;
+};
+
+// =========================================
+// HELPERS
+// =========================================
+
+const getResponseData = (response) => {
+  if (response?.data?.data !== undefined) {
+    return response.data.data;
+  }
+
+  if (response?.data !== undefined) {
+    return response.data;
+  }
+
+  return response;
+};
+
+const getStoredVehicleInfo = (isTruck) => {
+  try {
+    const storedInfo = JSON.parse(
+      localStorage.getItem("car_info") || "[]"
+    );
+
+    if (!Array.isArray(storedInfo)) {
+      return storedInfo?.[isTruck ? "truck" : "car"] || storedInfo;
+    }
+
+    const vehicleKey = isTruck ? "truck" : "car";
+
+    const matchedVehicle = storedInfo.find(
+      (item) => item?.[vehicleKey]
+    );
+
+    if (matchedVehicle?.[vehicleKey]) {
+      return matchedVehicle[vehicleKey];
+    }
+
+    // Backward compatibility with old storage format.
+    const oldVehicle = storedInfo.find(
+      (item) =>
+        item?.PC_ID ||
+        item?.CV_ID
+    );
+
+    if (oldVehicle) {
+      if (isTruck && oldVehicle.CV_ID) {
+        return oldVehicle;
+      }
+
+      if (!isTruck && oldVehicle.PC_ID) {
+        return oldVehicle;
+      }
+    }
+
+    return null;
+  } catch (error) {
+    return null;
+  }
+};
+
+const saveStoredVehicleInfo = (vehicle, isTruck) => {
+  let storedInfo = [];
+
+  try {
+    const existingInfo = JSON.parse(
+      localStorage.getItem("car_info") || "[]"
+    );
+
+    storedInfo = Array.isArray(existingInfo)
+      ? existingInfo
+      : [];
+  } catch (error) {
+    storedInfo = [];
+  }
+
+  const vehicleKey = isTruck ? "truck" : "car";
+
+  const updatedInfo = storedInfo.filter(
+    (item) => !item?.[vehicleKey]
+  );
+
+  updatedInfo.push({
+    [vehicleKey]: vehicle
+  });
+
+  localStorage.setItem(
+    "car_info",
+    JSON.stringify(updatedInfo)
+  );
+};
+
+// =========================================
+// COMPONENT
+// =========================================
 
 const UniCarSearch = ({
   setShowModalGarage,
@@ -1289,7 +2217,6 @@ const UniCarSearch = ({
     setContextMSID,
     setContextPCID,
     saveCarInformation,
-    makes,
     setMakes,
     handleCloseTip,
     saveScrollPosition,
@@ -1297,88 +2224,121 @@ const UniCarSearch = ({
   } = useContext(ConfigContext);
 
   const isTruck = Number(vehicleType) === 1;
+  const currentVehicleType = isTruck ? 1 : 0;
 
-  const VEHICLE_STORAGE_KEY = 'pc_id';
+  const VEHICLE_STORAGE_KEY = "pc_id";
 
-  const dir = localStorage.getItem('dir');
-  const locale = localStorage.getItem('lang');
+  const dir = localStorage.getItem("dir");
+  const locale = localStorage.getItem("lang") || "en";
 
+  // =========================================
+  // VEHICLE PLACEHOLDERS
+  // =========================================
+
+  const makePlaceholder = isTruck
+    ? t("Truck Make")
+    : t("Car Make");
+
+  const modelPlaceholder = isTruck
+    ? t("Truck Model")
+    : t("Car Model");
+
+  const seriesPlaceholder = isTruck
+    ? t("Truck Series")
+    : t("Car Series");
+
+  // =========================================
+  // STATES
+  // =========================================
+
+  const [vehicleMakes, setVehicleMakes] = useState([]);
   const [selectedCarMake, setSelectedCarMake] = useState(null);
+
   const [models, setModels] = useState([]);
   const [selectedCarModel, setSelectedCarModel] = useState(null);
+
   const [series, setSeries] = useState([]);
   const [selectedVehicleID, setSelectedVehicleID] = useState(null);
 
   const [vinLoading, setVINLoading] = useState(false);
-  const [vin, setVIN] = useState('');
+  const [vin, setVIN] = useState("");
+
   const [carInfo, setCarInfo] = useState(null);
+  const [savingVehicle, setSavingVehicle] = useState(false);
 
-  // Get vehicle information from localStorage.
-  const getStoredCarInfo = () => {
-    try {
-      const storedInfo = JSON.parse(
-        localStorage.getItem('car_info') || 'null'
-      );
+  // =========================================
+  // VEHICLE INFORMATION HELPERS
+  // =========================================
 
-      const vehicleInfo = Array.isArray(storedInfo)
-        ? storedInfo[0] || null
-        : storedInfo;
-
-      if (!vehicleInfo) return null;
-
-      // Truck API can return CV_ID, but storage key remains pc_id.
-      if (isTruck && !vehicleInfo.CV_ID && !vehicleInfo.PC_ID) {
-        return null;
-      }
-
-      if (!isTruck && !vehicleInfo.PC_ID) {
-        return null;
-      }
-
-      return vehicleInfo;
-    } catch (error) {
-      return null;
-    }
-  };
-
-  // Vehicle IDs from API responses.
-  const getVehicleID = (vehicle) =>
-    isTruck
+  const getVehicleID = (vehicle) => {
+    return isTruck
       ? vehicle?.CV_ID || vehicle?.PC_ID
       : vehicle?.PC_ID;
+  };
 
-  const getManufacturerID = (vehicle) =>
-    isTruck ? vehicle?.CV_MFA_ID : vehicle?.PC_MFA_ID;
+  const getManufacturerID = (vehicle) => {
+    return isTruck
+      ? vehicle?.CV_MFA_ID || vehicle?.MFA_ID
+      : vehicle?.PC_MFA_ID || vehicle?.MFA_ID;
+  };
 
-  const getModelSeriesID = (vehicle) =>
-    isTruck ? vehicle?.CV_MS_ID : vehicle?.PC_MS_ID;
+  const getModelSeriesID = (vehicle) => {
+    return isTruck
+      ? vehicle?.CV_MS_ID || vehicle?.MS_ID
+      : vehicle?.PC_MS_ID || vehicle?.MS_ID;
+  };
+
+  const getMakeName = (vehicle) => {
+    return (
+      vehicle?.MFA_BRAND ||
+      vehicle?.MFA_NAME ||
+      vehicle?.CV_MFA_NAME ||
+      ""
+    );
+  };
+
+  // =========================================
+  // PLACEHOLDERS
+  // =========================================
 
   const GetPlaceHolder = (type) => {
     if (carInfo) {
-      if (type === 'MAKE') {
-        return carInfo.MFA_BRAND || null;
+      if (type === "MAKE") {
+        return getMakeName(carInfo) || null;
       }
 
-      if (type === 'MODEL') {
-        return carInfo.model_label || carInfo.ms_label || null;
+      if (type === "MODEL") {
+        return (
+          carInfo.model_label ||
+          carInfo.ms_label ||
+          carInfo.MS_NAME ||
+          carInfo.CV_MS_NAME ||
+          null
+        );
       }
 
-      if (type === 'SERIES') {
+      if (type === "SERIES") {
         return (
           carInfo.sr_label ||
           carInfo.TYPEL ||
           carInfo.CV_MODEL_DES ||
+          carInfo.PC_NAME ||
+          carInfo.CV_NAME ||
           null
         );
       }
     }
 
-    if (type === 'MAKE' && defaultMake) {
+    if (type === "MAKE" && defaultMake) {
       return defaultMake;
     }
 
     return null;
   };
+
+  // =========================================
+  // RESET MODEL / SERIES
+  // =========================================
 
   const handleResetModel = () => {
     setSelectedCarModel(null);
@@ -1387,143 +2347,287 @@ const UniCarSearch = ({
     setSeries([]);
   };
 
-  // Load stored vehicle when vehicle type changes.
+  // =========================================
+  // LOAD STORED VEHICLE
+  // =========================================
+
   useEffect(() => {
-    setCarInfo(getStoredCarInfo());
+    const storedVehicle = getStoredVehicleInfo(isTruck);
+
+    setCarInfo(storedVehicle);
+
     setSelectedCarMake(null);
-    setSelectedCarModel(null);
+    setSelectedCarModel(
+      defaultMSID ? Number(defaultMSID) : null
+    );
+
     setSelectedVehicleID(null);
     setModels([]);
     setSeries([]);
+
+    if (storedVehicle) {
+      setContextPCID(getVehicleID(storedVehicle));
+      setContextMSID(getModelSeriesID(storedVehicle));
+    }
   }, [vehicleType]);
 
-  // Fetch makes.
+  // =========================================
+  // GET MAKES
+  // =========================================
+
   useEffect(() => {
-    const GetMakes = async () => {
+    let isMounted = true;
+
+    const fetchMakes = async () => {
       try {
-        const { data } = await axiosGet(
-          `/Parts/${isTruck ? 'GetTrucksMakes' : 'GetMakes'}`
+        const endpoint = isTruck
+          ? "/Parts/GetTrucksMakes"
+          : "/Parts/GetMakes";
+
+        const makeList = await cachedRequest(
+          `makes_${currentVehicleType}`,
+          async () => {
+            const response = await axiosGet(endpoint);
+            return getResponseData(response);
+          }
         );
 
-        setMakes(data.data || []);
-        handleResetModel();
+        const formattedMakes = Array.isArray(makeList)
+          ? makeList
+          : [];
+
+        if (isMounted) {
+          setVehicleMakes(formattedMakes);
+
+          // Keep shared context makes updated for existing components.
+          if (!isTruck && setMakes) {
+            setMakes(formattedMakes);
+          }
+        }
       } catch (error) {
-        console.error('Error fetching makes:', error);
+        console.error("Get Makes API Error:", error);
+
+        if (isMounted) {
+          setVehicleMakes([]);
+        }
       }
     };
 
-    GetMakes();
-  }, [vehicleType]);
+    fetchMakes();
 
-  // Set default make and model.
+    return () => {
+      isMounted = false;
+    };
+  }, [vehicleType, currentVehicleType, isTruck, setMakes]);
+
+  // =========================================
+  // SET DEFAULT MAKE
+  // =========================================
+
   useEffect(() => {
-    if (!makes?.length) return;
+    if (!vehicleMakes.length) {
+      return;
+    }
 
     if (defaultMake) {
-      const selectedMake = makes.find(
-        (item) => item.MFA_BRAND === defaultMake
+      const selectedMake = vehicleMakes.find(
+        (item) =>
+          String(
+            item.MFA_BRAND ||
+            item.MFA_NAME ||
+            item.CV_MFA_NAME ||
+            item.label ||
+            ""
+          ).toLowerCase() ===
+          String(defaultMake).toLowerCase()
       );
 
       if (selectedMake) {
-        setSelectedCarMake(selectedMake.MFA_ID);
+        setSelectedCarMake(
+          selectedMake.MFA_ID ||
+          selectedMake.CV_MFA_ID ||
+          selectedMake.value ||
+          null
+        );
       }
     }
+  }, [vehicleMakes, defaultMake]);
 
-    if (defaultMSID) {
-      setSelectedCarModel(Number(defaultMSID));
-    }
-  }, [makes, defaultMake, defaultMSID]);
+  // =========================================
+  // RESOLVE MANUFACTURER ID
+  // =========================================
 
-  // Fetch models.
+  const defaultMakeID = vehicleMakes.find(
+    (item) =>
+      String(
+        item.MFA_BRAND ||
+        item.MFA_NAME ||
+        item.CV_MFA_NAME ||
+        item.label ||
+        ""
+      ).toLowerCase() ===
+      String(defaultMake || "").toLowerCase()
+  );
+
+  const manufacturerID =
+    selectedCarMake ||
+    getManufacturerID(carInfo) ||
+    defaultMakeID?.MFA_ID ||
+    defaultMakeID?.CV_MFA_ID ||
+    defaultMakeID?.value ||
+    null;
+
+  // =========================================
+  // GET MODELS
+  // =========================================
+
   useEffect(() => {
-    const GetModels = async () => {
-      const defaultMakeID = makes?.find(
-        (item) => item.MFA_BRAND === defaultMake
-      )?.MFA_ID;
+    let isMounted = true;
 
-      const mfa_id =
-        selectedCarMake ||
-        getManufacturerID(carInfo) ||
-        defaultMakeID;
-
-      if (!mfa_id) return;
+    const fetchModels = async () => {
+      if (!manufacturerID) {
+        setModels([]);
+        return;
+      }
 
       try {
-        const { data } = await axiosGet(
-          `/Parts/${isTruck ? 'GetTrucksUniModels' : 'GetUniModels'}`,
-          {
-            MFAID: mfa_id,
-            mfa_id
+        const endpoint = isTruck
+          ? "/Parts/GetTrucksUniModels"
+          : "/Parts/GetUniModels";
+
+        const modelData = await cachedRequest(
+          `models_${currentVehicleType}_${manufacturerID}`,
+          async () => {
+            const response = await axiosGet(endpoint, {
+              MFAID: manufacturerID,
+              mfa_id: manufacturerID
+            });
+
+            return getResponseData(response);
           }
         );
 
-        setModels(data.data || []);
-        setSelectedVehicleID(null);
+        if (isMounted) {
+          setModels(
+            Array.isArray(modelData) ? modelData : []
+          );
+        }
+      } catch (error) {
+        console.error("Get Models API Error:", error);
+
+        if (isMounted) {
+          setModels([]);
+        }
+      }
+    };
+
+    fetchModels();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [manufacturerID, isTruck, currentVehicleType]);
+
+  // =========================================
+  // RESOLVE MODEL ID
+  // =========================================
+
+  const modelSeriesID =
+    selectedCarModel ||
+    getModelSeriesID(carInfo) ||
+    null;
+
+  // =========================================
+  // GET SERIES
+  // =========================================
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchSeries = async () => {
+      if (!manufacturerID || !modelSeriesID) {
         setSeries([]);
-      } catch (error) {
-        console.error('Error fetching models:', error);
+        return;
       }
-    };
-
-    GetModels();
-  }, [selectedCarMake, defaultMake, vehicleType, carInfo, makes]);
-
-  // Fetch series.
-  useEffect(() => {
-    const GetSeries = async () => {
-      const mfa_id =
-        selectedCarMake || getManufacturerID(carInfo);
-
-      const ms_id =
-        selectedCarModel ||
-        (!selectedCarMake ? getModelSeriesID(carInfo) : null);
-
-      if (!mfa_id || !ms_id) return;
 
       try {
-        const { data } = await axiosGet(
-          `/Parts/${isTruck ? 'GetTrucksUniSeries' : 'GetUniSeries'}`,
-          {
-            MFAID: mfa_id,
-            MSID: ms_id,
-            ms_id
+        const endpoint = isTruck
+          ? "/Parts/GetTrucksUniSeries"
+          : "/Parts/GetUniSeries";
+
+        const seriesData = await cachedRequest(
+          `series_${currentVehicleType}_${manufacturerID}_${modelSeriesID}`,
+          async () => {
+            const response = await axiosGet(endpoint, {
+              MFAID: manufacturerID,
+              MSID: modelSeriesID,
+              ms_id: modelSeriesID
+            });
+
+            return getResponseData(response);
           }
         );
 
-        setSeries(data.data || []);
+        if (isMounted) {
+          setSeries(
+            Array.isArray(seriesData) ? seriesData : []
+          );
+        }
       } catch (error) {
-        console.error('Error fetching series:', error);
+        console.error("Get Series API Error:", error);
+
+        if (isMounted) {
+          setSeries([]);
+        }
       }
     };
 
-    GetSeries();
-  }, [selectedCarMake, selectedCarModel, carInfo, vehicleType]);
+    fetchSeries();
 
-  // Fetch selected vehicle information.
-  const GetCarInfo = async () => {
-    const vehicleID = localStorage.getItem(VEHICLE_STORAGE_KEY);
+    return () => {
+      isMounted = false;
+    };
+  }, [
+    manufacturerID,
+    modelSeriesID,
+    isTruck,
+    currentVehicleType
+  ]);
 
-    if (!vehicleID) return null;
+  // =========================================
+  // GET VEHICLE INFORMATION
+  // =========================================
+
+  const GetCarInfo = async (vehicleID) => {
+    if (!vehicleID) {
+      return null;
+    }
 
     let response;
 
     if (isTruck) {
-      response = await axiosGet(`/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || '')}`);
+      response = await axiosGet(
+        `/Parts/GetTruckInfo?pc_id=${encodeURIComponent(vehicleID)}&cv_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale)}`
+      );
     } else {
-      response = await axios.get(`${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale || '')}`);
+      response = await axios.get(
+        `${gdcURL}/Cars/GetCarInfo?pc_id=${encodeURIComponent(vehicleID)}&lang=${encodeURIComponent(locale)}`
+      );
     }
 
-    const data = response.data;
+    const data = getResponseData(response);
 
-    if (!data?.success || !data.data) {
+    if (response?.data?.success === false) {
       return null;
     }
 
-    const vehicleInfo = Array.isArray(data.data) ? data.data[0] : data.data;
+    const vehicleInfo = Array.isArray(data)
+      ? data[0]
+      : data;
 
-    if (!vehicleInfo) return null;
-
-    localStorage.setItem('car_info', JSON.stringify([vehicleInfo]));
+    if (!vehicleInfo) {
+      return null;
+    }
 
     setCarInfo(vehicleInfo);
 
@@ -1533,88 +2637,161 @@ const UniCarSearch = ({
     return vehicleInfo;
   };
 
-  // Save selected vehicle.
+  // =========================================
+  // SAVE VEHICLE
+  // =========================================
+
   const SaveCar = async () => {
+    if (savingVehicle) {
+      return;
+    }
+
     if (vin.trim()) {
       await GetVIN();
       return;
     }
 
     if (selectedVehicleID) {
-      const manufacturerID = selectedCarMake || getManufacturerID(carInfo);
-      const modelSeriesID = selectedCarModel || getModelSeriesID(carInfo);
-      localStorage.setItem(VEHICLE_STORAGE_KEY, selectedVehicleID);
+      try {
+        setSavingVehicle(true);
 
-      if (manufacturerID) {
-        localStorage.setItem('mfa_id', manufacturerID);
-      }
+        const vehicleID = selectedVehicleID;
 
-      if (modelSeriesID) {
-        localStorage.setItem('ms_id', modelSeriesID);
-      }
+        localStorage.setItem(
+          VEHICLE_STORAGE_KEY,
+          String(vehicleID)
+        );
 
-      const vehicle = await GetCarInfo();
+        if (manufacturerID) {
+          localStorage.setItem(
+            "mfa_id",
+            String(manufacturerID)
+          );
+        }
 
-      if (!vehicle) return;
+        if (modelSeriesID) {
+          localStorage.setItem(
+            "ms_id",
+            String(modelSeriesID)
+          );
+        }
 
-      await AddToGarage(vehicle);
-      setMyGarageCars(GetGarages());
+        const vehicle = await GetCarInfo(vehicleID);
 
-      saveScrollPosition();
+        if (!vehicle) {
+          return;
+        }
 
-      if (redirectURL) {
-        window.location = redirectURL;
-      } else {
-        window.location.reload();
+        saveStoredVehicleInfo(vehicle, isTruck);
+
+        await AddToGarage(vehicle, currentVehicleType);
+
+        if (setMyGarageCars) {
+          setMyGarageCars(
+            GetGarages(currentVehicleType)
+          );
+        }
+
+        if (saveScrollPosition) {
+          saveScrollPosition();
+        }
+
+        if (redirectURL) {
+          window.location = redirectURL;
+        } else {
+          window.location.reload();
+        }
+      } catch (error) {
+        console.error("Save Vehicle Error:", error);
+      } finally {
+        setSavingVehicle(false);
       }
 
       return;
     }
 
-    if (GetPlaceHolder('SERIES')) {
-      navigate('/Spare-Parts/Catelog');
+    if (GetPlaceHolder("SERIES")) {
+      navigate("/Spare-Parts/Catelog");
     }
 
-    saveScrollPosition();
+    if (saveScrollPosition) {
+      saveScrollPosition();
+    }
   };
 
-  // Remove selected vehicle.
-  const removeCar = () => {
-    saveCarInformation('', '', '', '', '');
+  // =========================================
+  // REMOVE CURRENT VEHICLE
+  // =========================================
 
-    localStorage.removeItem('pc_id');
-    localStorage.removeItem('cv_id');
-    localStorage.removeItem('mfa_id');
-    localStorage.removeItem('ms_id');
-    localStorage.removeItem('car_info');
+  const removeCar = () => {
+    const vehicleKey = isTruck ? "truck" : "car";
+
+    let storedInfo = [];
+
+    try {
+      const existingInfo = JSON.parse(
+        localStorage.getItem("car_info") || "[]"
+      );
+
+      storedInfo = Array.isArray(existingInfo)
+        ? existingInfo
+        : [];
+    } catch (error) {
+      storedInfo = [];
+    }
+
+    // Remove only the current vehicle type.
+    const updatedInfo = storedInfo.filter(
+      (item) => !item?.[vehicleKey]
+    );
+
+    localStorage.setItem(
+      "car_info",
+      JSON.stringify(updatedInfo)
+    );
+
+    localStorage.removeItem("pc_id");
+    localStorage.removeItem("cv_id");
+    localStorage.removeItem("mfa_id");
+    localStorage.removeItem("ms_id");
 
     setCarInfo(null);
     setSelectedCarMake(null);
     setSelectedCarModel(null);
     setSelectedVehicleID(null);
+
     setModels([]);
     setSeries([]);
 
     setContextPCID(null);
     setContextMSID(null);
 
+    if (saveCarInformation) {
+      saveCarInformation("", "", "", "", "");
+    }
+
     if (redirectRemoveURL) {
-      window.history.replaceState(null, '', '/');
+      window.history.replaceState(null, "", "/");
       window.location = redirectRemoveURL;
     } else {
       window.location.reload();
     }
   };
 
-  // VIN decoding is currently supported for CAR only.
+  // =========================================
+  // VIN DECODING - CAR ONLY
+  // =========================================
+
   const GetVIN = async () => {
     if (isTruck) {
-      alert('Truck VIN decoding is not configured in this component. Please select the truck manually.');
+      alert(
+        "Truck VIN decoding is not configured. Please select your truck manually."
+      );
       return false;
     }
 
     if (vin.trim().length < 17) {
-      alert('Invalid VIN');
+      alert("Invalid VIN");
       return false;
     }
 
@@ -1629,104 +2806,139 @@ const UniCarSearch = ({
 
       let vinData = JSON.parse(responseText);
 
-      if (typeof vinData === 'string') {
+      if (typeof vinData === "string") {
         vinData = JSON.parse(vinData);
       }
 
-      const decodedVehicleID = vinData?.result?.[0]?.carId;
+      const decodedVehicleID =
+        vinData?.result?.[0]?.carId;
 
       if (
-        vinData?.statusMsg !== 'Success' ||
+        vinData?.statusMsg !== "Success" ||
         !decodedVehicleID
       ) {
-        alert('Not Found, Please select from above menu');
+        alert("Not Found, Please select from above menu");
         return false;
       }
 
-      localStorage.setItem('pc_id', decodedVehicleID);
-      localStorage.removeItem('cv_id');
+      localStorage.setItem(
+        VEHICLE_STORAGE_KEY,
+        String(decodedVehicleID)
+      );
 
-      const vehicle = await GetCarInfo();
+      const vehicle = await GetCarInfo(decodedVehicleID);
 
       if (!vehicle) {
-        alert('Vehicle information not found');
+        alert("Vehicle information not found");
         return false;
       }
 
-      await AddToGarage(vehicle);
-      setMyGarageCars(GetGarages());
+      saveStoredVehicleInfo(vehicle, false);
+
+      await AddToGarage(vehicle, 0);
+
+      if (setMyGarageCars) {
+        setMyGarageCars(GetGarages(0));
+      }
 
       if (setShowModalGarage) {
         setShowModalGarage(false);
       }
 
-      saveScrollPosition();
+      if (saveScrollPosition) {
+        saveScrollPosition();
+      }
 
       if (redirectURL) {
         window.location = redirectURL;
       } else {
         window.location.reload();
       }
+
+      return true;
     } catch (error) {
-      console.error('Error decoding VIN:', error);
+      console.error("VIN Decode Error:", error);
+
       alert(
-        'Unable to decode VIN. Please select your vehicle manually.'
+        "Unable to decode VIN. Please select your vehicle manually."
       );
+
+      return false;
     } finally {
       setVINLoading(false);
     }
   };
 
+  // =========================================
+  // SELECT STYLES
+  // =========================================
+
   const customStyles = {
     menuPortal: (base) => ({
       ...base,
       zIndex: 999999999999,
-      textAlign: dir === 'rtl' ? 'right' : 'left'
+      textAlign: dir === "rtl" ? "right" : "left"
     }),
 
-    control: (base, state) => ({
+    control: (base) => ({
       ...base,
       zIndex: setShowModalGarage ? 999999999999 : 1,
-      textAlign: dir === 'rtl' ? 'right' : 'left',
-      paddingLeft: '10px',
-      paddingRight: dir === 'rtl' ? '10px' : ''
+      textAlign: dir === "rtl" ? "right" : "left",
+      paddingLeft: "10px",
+      paddingRight: dir === "rtl" ? "10px" : ""
     }),
 
     placeholder: (base) => ({
       ...base,
       zIndex: setShowModalGarage ? 999999999999 : 1,
-      textAlign: dir === 'rtl' ? 'right' : 'left'
+      textAlign: dir === "rtl" ? "right" : "left"
     })
   };
 
+  // =========================================
+  // CUSTOM SELECT CONTROL
+  // =========================================
+
   const CustomControl = ({ children, ...props }) => {
-          const controlIcons = {
-              "1": "fas fa-car",
-              "2": "fas fa-car-side",
-              "3": "far fa-calendar-alt",
-          };
-  
-          return (
-              <components.Control {...props}>
-                  <i
-                      className={
-                          controlIcons[props.selectProps.srNo] || "fas fa-car"
-                      }
-                      style={{
-                          color: "#555",
-                          fontSize: "12px",
-                          marginLeft: "2px",
-                          flexShrink: 0,
-                      }}
-                  />
-                  {children}
-              </components.Control>
-          );
-      };
+    const controlIcons = {
+      "1": isTruck ? "fas fa-truck" : "fas fa-car",
+      "2": isTruck ? "fas fa-truck-moving" : "fas fa-car-side",
+      "3": "far fa-calendar-alt"
+    };
+
+    return (
+      <components.Control {...props}>
+        <i
+          className={
+            controlIcons[props.selectProps.srNo] ||
+            (isTruck ? "fas fa-truck" : "fas fa-car")
+          }
+          style={{
+            color: "#555",
+            fontSize: "12px",
+            marginLeft: "2px",
+            flexShrink: 0
+          }}
+        />
+
+        {children}
+      </components.Control>
+    );
+  };
+
+  // =========================================
+  // GROUP MODELS
+  // =========================================
 
   const groupModels = (modelList) => {
-    const grouped = modelList.reduce((acc, model) => {
-      const groupName = model.label.split(' ')[0];
+    const grouped = modelList.reduce((acc, item) => {
+      const modelLabel =
+        item.label ||
+        item.MS_NAME ||
+        item.CV_MS_NAME ||
+        "";
+
+      const groupName = modelLabel.split(" ")[0] || "Other";
 
       if (!acc[groupName]) {
         acc[groupName] = {
@@ -1735,7 +2947,7 @@ const UniCarSearch = ({
         };
       }
 
-      acc[groupName].options.push(model);
+      acc[groupName].options.push(item);
 
       return acc;
     }, {});
@@ -1743,9 +2955,16 @@ const UniCarSearch = ({
     return Object.values(grouped);
   };
 
+  // =========================================
+  // GROUP SERIES BY FUEL TYPE
+  // =========================================
+
   const groupSeriesByFuelType = (seriesList) => {
     const grouped = seriesList.reduce((acc, item) => {
-      const fuelType = item.FUEL_TYPE || 'Other Fuel Type';
+      const fuelType =
+        item.FUEL_TYPE ||
+        item.fuel_type ||
+        "Other Fuel Type";
 
       if (!acc[fuelType]) {
         acc[fuelType] = {
@@ -1762,7 +2981,10 @@ const UniCarSearch = ({
     return Object.values(grouped);
   };
 
-  // Make dropdown.
+  // =========================================
+  // MAKE DROPDOWN
+  // =========================================
+
   const SelectMake = () => (
     <Select
       srNo="1"
@@ -1773,33 +2995,66 @@ const UniCarSearch = ({
       menuPortalTarget={document.body}
       styles={customStyles}
       className="w-100"
-      options={makes ?? []}
-      onChange={(e) => {
-        setSelectedCarMake(e?.value || null);
-        handleResetModel();
-        handleCloseTip();
+      options={vehicleMakes}
+      onChange={(item) => {
+        const makeID =
+          item?.MFA_ID ||
+          item?.CV_MFA_ID ||
+          item?.value ||
+          null;
 
-        if (makeSection && e) {
-          window.location = `/Car-Brands/${e.label}`;
+        setSelectedCarMake(makeID);
+
+        setCarInfo(null);
+        handleResetModel();
+
+        if (handleCloseTip) {
+          handleCloseTip();
+        }
+
+        if (makeSection && item) {
+          const makeName =
+            item.MFA_BRAND ||
+            item.MFA_NAME ||
+            item.CV_MFA_NAME ||
+            item.label;
+
+          window.location = `/Car-Brands/${makeName}`;
         }
       }}
       placeholder={
-        GetPlaceHolder('MAKE') ?? t('Car Make')
+        GetPlaceHolder("MAKE") || makePlaceholder
       }
       value={
-        selectedCarMake
-          ? makes?.find(
-            (item) => item.MFA_ID === selectedCarMake
-          ) || null
-          : makes?.find(
-            (item) =>
-              item.MFA_BRAND === GetPlaceHolder('MAKE')
-          ) || null
+        vehicleMakes.find(
+          (item) =>
+            Number(
+              item.MFA_ID ||
+              item.CV_MFA_ID ||
+              item.value
+            ) === Number(selectedCarMake)
+        ) ||
+        vehicleMakes.find(
+          (item) =>
+            String(
+              item.MFA_BRAND ||
+              item.MFA_NAME ||
+              item.CV_MFA_NAME ||
+              item.label ||
+              ""
+            ).toLowerCase() ===
+            String(GetPlaceHolder("MAKE") || "").toLowerCase()
+        ) ||
+        null
       }
+      isClearable
     />
   );
 
-  // Model dropdown.
+  // =========================================
+  // MODEL DROPDOWN
+  // =========================================
+
   const SelectModel = () => (
     <Select
       srNo="2"
@@ -1810,30 +3065,36 @@ const UniCarSearch = ({
       menuPortalTarget={document.body}
       styles={customStyles}
       className="w-100"
-      options={groupModels(models) ?? []}
-      onChange={(e) => {
+      options={groupModels(models)}
+      onChange={(item) => {
         setSelectedCarModel(
-          e ? Number(e.value) : null
+          item ? Number(item.value || item.MS_ID || item.CV_MS_ID) : null
         );
 
         setSelectedVehicleID(null);
         setSeries([]);
       }}
       placeholder={
-        GetPlaceHolder('MODEL') ?? t('Car Modal')
+        GetPlaceHolder("MODEL") || modelPlaceholder
       }
       value={
-        models?.find(
+        models.find(
           (item) =>
-            Number(item.value) ===
-            Number(selectedCarModel || defaultMSID)
+            Number(
+              item.value ||
+              item.MS_ID ||
+              item.CV_MS_ID
+            ) === Number(selectedCarModel)
         ) || null
       }
       isClearable
     />
   );
 
-  // Series dropdown.
+  // =========================================
+  // SERIES DROPDOWN
+  // =========================================
+
   const SelectSeries = () => (
     <Select
       srNo="3"
@@ -1844,207 +3105,186 @@ const UniCarSearch = ({
       menuPortalTarget={document.body}
       styles={customStyles}
       className="w-100"
-      options={groupSeriesByFuelType(series) ?? []}
-      onChange={(e) => {
-        setSelectedVehicleID(e ? e.value : null);
+      options={groupSeriesByFuelType(series)}
+      onChange={(item) => {
+        setSelectedVehicleID(
+          item
+            ? item.value ||
+            item.PC_ID ||
+            item.CV_ID
+            : null
+        );
       }}
       placeholder={
-        GetPlaceHolder('SERIES') ?? t('Car Series')
+        GetPlaceHolder("SERIES") || seriesPlaceholder
       }
       value={
-        selectedVehicleID
-          ? series.find(
-            (item) => item.value === selectedVehicleID
-          )
-          : null
+        series.find(
+          (item) =>
+            String(
+              item.value ||
+              item.PC_ID ||
+              item.CV_ID
+            ) === String(selectedVehicleID)
+        ) || null
       }
       isClearable
     />
   );
 
-  // Shared VIN input.
+  // =========================================
+  // VIN INPUT
+  // =========================================
+
   const VINInput = () => (
-    <div style={{ position: 'relative', width: '100%' }}>
+    <div
+      style={{
+        position: "relative",
+        width: "100%"
+      }}
+    >
       <input
         style={{
-          borderRadius: '0px',
-          height: '43px',
-          paddingRight: '30px',
-          paddingLeft: dir === 'rtl' ? '40px' : ''
+          borderRadius: "0px",
+          height: "43px",
+          paddingRight: "30px",
+          paddingLeft: dir === "rtl" ? "40px" : ""
         }}
         className="form-control"
-        placeholder={t('enter_vin')}
+        placeholder={t("enter_vin")}
         value={vin}
         onKeyUp={(event) => {
-          if (event.key === 'Enter') {
+          if (event.key === "Enter") {
             SaveCar();
           }
         }}
-        onChange={(e) =>
-          setVIN(e.target.value.replaceAll(' ', ''))
-        }
+        onChange={(event) => {
+          setVIN(
+            event.target.value.replaceAll(" ", "")
+          );
+        }}
       />
 
       <img
         src="/assets/icons/credit-card.png"
         alt="Credit Card"
         style={{
-          position: 'absolute',
-          right: '10px',
-          top: '40%',
-          transform: 'translateY(-50%)',
-          width: '20px',
-          height: '20px'
+          position: "absolute",
+          right: "10px",
+          top: "40%",
+          transform: "translateY(-50%)",
+          width: "20px",
+          height: "20px"
         }}
       />
     </div>
   );
 
+  // =========================================
+  // SEARCH BUTTON
+  // =========================================
+
   const SearchButton = () => (
     <button
-       type="button"
-       className="uni-car-banner-search-button"
+      type="button"
+      className="uni-car-banner-search-button"
       onClick={SaveCar}
-      style={{marginTop:"-20px"}}
+      disabled={savingVehicle || vinLoading}
+      style={{
+        marginTop: "-20px"
+      }}
     >
-                                <i className="fas fa-search" />
-      {!addCar ? t('search') : 'Add Car'}
+      {savingVehicle || vinLoading ? (
+        <i className="fas fa-spinner fa-spin" />
+      ) : (
+        <>
+          <i className="fas fa-search" />
+          {!addCar ? t("search") : "Add Car"}
+        </>
+      )}
     </button>
   );
 
+  // =========================================
+  // RENDER
+  // =========================================
 
-
-  // Default responsive layout.
   return (
     <div
       dir={dir}
       className="uni-car-search-web-view"
       style={{
-        // backgroundColor: '#eeeeee',
-        backgroundColor: '#FFF',
-        border: "1px solid #eeeeee", 
-        height: '300px',
+        backgroundColor: "#FFF",
+        border: "1px solid #eeeeee",
+        height: "300px"
       }}
     >
       <div
         className="row justify-content-center"
         style={{
-          minHeight: isMobile ? 'auto' : '351px',
-          height: 'auto',
+          minHeight: isMobile ? "auto" : "351px",
+          height: "auto",
           margin: 0
         }}
       >
-        {/* <div className="row" style={{ width: '100%', zIndex: 10 }}>
-          <div className="col-12 col-sm-12 d-flex">
-            <label style={{ color: '#132531' }}>
-              {isTruck
-                ? 'Search truck parts by VIN'
-                : t('search_car_parts_by_vin')}
-            </label>
-          </div>
-
-          <div
-            className="col-10"
-            style={{
-              paddingRight: '0px',
-              paddingLeft: dir === 'rtl' ? '0px' : ''
-            }}
-          >
-            <VINInput />
-          </div>
-
-          <div className="col-2">
-            <button
-              className="btn btn-outline-light pl-3 pr-3"
-              style={{
-                fontSize: '15px',
-                borderRadius: '0px',
-                fontWeight: 'bold',
-                padding: '0px',
-                height: '43px',
-                background: '#132531',
-                color: '#eee'
-              }}
-              type="button"
-              disabled={vinLoading}
-              onClick={SaveCar}
-            >
-              {vinLoading ? (
-                <i className="fas fa-spinner fa-spin" />
-              ) : (
-                t('go')
-              )}
-            </button>
-          </div>
-        </div> */}
-
-        {/* <h5
-          style={{
-            width: '100%',
-            textAlign: 'center',
-            borderBottom: '1px solid rgb(204 199 199)',
-            lineHeight: '0.1em',
-            margin: '10px 0 20px'
-          }}
-        >
-          <span
-            style={{
-              padding: '10 0px',
-              color: '#132531',
-              backgroundColor: '#eeeeee'
-            }}
-          >
-            {t('or')}
-          </span>
-        </h5> */}
-
         <div className="col-12 d-flex justify-content-between align-items-center">
-    <div className="uni-car-banner-title d-flex justify-content-between align-items-center w-100">
+          <div className="uni-car-banner-title d-flex justify-content-between align-items-center w-100">
+            <div className="uni-car-banner-title-left">
+              <i
+                className={
+                  isTruck
+                    ? "fas fa-truck me-2"
+                    : "fas fa-car me-2"
+                }
+              />
+              Find Parts
+            </div>
 
-        <div className="uni-car-banner-title-left">
-            <i className="fas fa-car me-2" />
-            Find Parts
-        </div>
-
-        <i
-            className="sicon-reload"
-            style={{
+            <i
+              className="sicon-reload"
+              style={{
                 color: "#132531",
                 cursor: "pointer",
                 fontSize: "14px",
-                transform: "rotate(90deg)",
-            }}
-            onClick={removeCar}
-        />
+                transform: "rotate(90deg)"
+              }}
+              onClick={removeCar}
+            />
+          </div>
+        </div>
 
-    </div>
-</div>
-
-        <div className="col-12"
-        
-      style={{marginTop:"-20px"}}
-
-
+        <div
+          className="col-12"
+          style={{
+            marginTop: "-20px"
+          }}
         >
           <SelectMake />
         </div>
 
-        <div className="col-12"
-      style={{marginTop:"-20px"}}
-
+        <div
+          className="col-12"
+          style={{
+            marginTop: "-20px"
+          }}
         >
           <SelectModel />
         </div>
 
-        <div className="col-12"
-      style={{marginTop:"-20px"}}
+        <div
+          className="col-12"
+          style={{
+            marginTop: "-20px"
+          }}
         >
           <SelectSeries />
         </div>
 
         <div
           className="col-12"
-          style={{ paddingBottom: '25px' }}
+          style={{
+            paddingBottom: "25px"
+          }}
         >
           <SearchButton />
         </div>
