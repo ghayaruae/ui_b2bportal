@@ -22,7 +22,6 @@ const MyCarSelection = ({ show, onClose }) => {
     return (
         <div
             className="modal fade show"
-            onClick={onClose}
             style={{
                 display: "block",
                 position: "fixed",
@@ -38,7 +37,6 @@ const MyCarSelection = ({ show, onClose }) => {
             <div
                 className="modal-dialog modal-dialog-centered"
                 role="document"
-                onClick={(e) => e.stopPropagation()}
                 style={{
                     maxWidth: "550px",
                     width: "calc(100% - 30px)",

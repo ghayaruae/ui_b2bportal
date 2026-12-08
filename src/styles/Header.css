@@ -1173,3 +1173,7 @@
     transition: none;
   }
 }
+
+.dropdown-menu {
+  top: 72%;
+}

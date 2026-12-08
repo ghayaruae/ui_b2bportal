@@ -32,23 +32,7 @@ const AddToGarage = (CarIfo) => {
     
     localStorage.setItem('cars', JSON.stringify(cars));
 }
-const SaveCar = (index) => {
-    var cars = localStorage.getItem('cars');
-    if(cars){
-        cars = JSON.parse(cars);
-        cars[index].saved = 1;
-        localStorage.setItem('cars', JSON.stringify(cars));
-    }
-}
 
-const SaveCarVIN = (index, VIN) => {
-    var cars = localStorage.getItem('cars');
-    if(cars){
-        cars = JSON.parse(cars);
-        cars[index].VIN = VIN;
-        localStorage.setItem('cars', JSON.stringify(cars));
-    }
-}
 const GetGarages = () => {
     
     var cars = localStorage.getItem('cars');

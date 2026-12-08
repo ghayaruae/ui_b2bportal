@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 import UniCarSearch from "../Pages/Cars/UniCarSearch";
 import { axiosGet, axiosPost } from "../Apis/axiosMethods";
 
-const MyGarage = () => {
+const MyGarage = ({ showDropdown }) => {
 
   const [showModal, setShowModal] = useState(false);
   const { t } = useTranslation();
@@ -25,17 +25,17 @@ const MyGarage = () => {
   });
   const [showPassword, setShowPassword] = useState(false);
 
-  const { 
+  const {
     TillYear,
     apiURL,
     MyGarageCars,
-    setMyGarageCars, 
-    setContextPCID, 
-    setContextMSID, 
-    setLoginStatus, 
+    setMyGarageCars,
+    setContextPCID,
+    setContextMSID,
+    setLoginStatus,
     setToken,
     vehicleType
-   } =
+  } =
     useContext(ConfigContext);
   const dir = localStorage.getItem("dir");
   const handleSelectCarGarage = async (CAR) => {
@@ -83,6 +83,7 @@ const MyGarage = () => {
   }, []);
   const handleAddCar = async (PC_ID, index) => {
     const customerId = localStorage.getItem('business_id');
+
     if (!customerId || isNaN(customerId)) {
       setShowLoginModal(true);
       return;
@@ -189,7 +190,20 @@ const MyGarage = () => {
 
   return (
     <div>
-      <div style={{ zIndex: 10000000, maxWidth: 'min(420px, calc(100vw - 24px))', width: 'max-content', minWidth: '280px' }} className="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+
+      <div
+        className={`dropdown-menu dropdown-menu-right ${showDropdown ? "show" : ""}`}
+        aria-labelledby="dropdownMenuButton"
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        style={{
+          zIndex: 10000000,
+          maxWidth: "min(420px, calc(100vw - 24px))",
+          width: "max-content",
+          minWidth: "280px"
+        }}
+      >
+
         <div>
           <div
             className="p-4"

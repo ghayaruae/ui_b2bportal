@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -110,6 +110,23 @@ const Header = ({ openDrawer, isMobile }) => {
   const openSidebar = () => setIsSidebarOpen(true);
   const closeSidebar = () => setIsSidebarOpen(false);
 
+  const [showGarageDropdown, setShowGarageDropdown] = useState(false);
+  const garageRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (garageRef.current && !garageRef.current.contains(event.target)) {
+        setShowGarageDropdown(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
   /* =========================================
      COUNTRY WISE LOGO
   ========================================= */
@@ -214,7 +231,7 @@ const Header = ({ openDrawer, isMobile }) => {
      FETCH CATEGORIES
   ========================================= */
   useEffect(() => {
-    fetchDepartmentCategories({ pc_id, vehicleType }).catch(() => {});
+    fetchDepartmentCategories({ pc_id, vehicleType }).catch(() => { });
   }, [pc_id, vehicleType]);
 
   /* =========================================
@@ -369,251 +386,253 @@ const Header = ({ openDrawer, isMobile }) => {
 
 
 
-{/* =========================================
+        {/* =========================================
     DESKTOP SEARCH + USER OPTIONS ROW
 ========================================= */}
 
-<div className="ghx-top-wrapper">
-  <div className="ghx-top-content">
+        <div className="ghx-top-wrapper">
+          <div className="ghx-top-content">
 
-    {/* LEFT - VEHICLE SELECTION */}
-    <div className="ghx-brand">
-      <VehicleToggle
-        vehicleType={vehicleType}
-        onChange={handleChangeVehicle}
-      />
-    </div>
+            {/* LEFT - VEHICLE SELECTION */}
+            <div className="ghx-brand">
+              <VehicleToggle
+                vehicleType={vehicleType}
+                onChange={handleChangeVehicle}
+              />
+            </div>
 
-    {/* CENTER - SEARCH BAR */}
-    <div className="ghx-search-section">
-      <div className="ghx-search-wrapper">
-        <SearchBar />
-      </div>
-    </div>
-
-    {/* RIGHT - USER OPTIONS */}
-    <div className="ghx-user-options">
-
-      {/* MY CARS / MY TRUCKS */}
-      <div className="ghx-user-option">
-        <i className={vehicleIcon}></i>
-
-        <div
-          className="ghx-user-details"
-          id="dropdownMenuButton"
-          data-toggle="dropdown"
-          aria-expanded="false"
-        >
-          <strong>{vehicleLabel}</strong>
-
-          <small>
-            {vehicleSubtitle}
-            <i className="fas fa-chevron-down"></i>
-          </small>
-
-          <MyGarage />
-        </div>
-      </div>
-
-      {/* MY ACCOUNT */}
-      <div className="ghx-user-option">
-        <i className="far fa-user"></i>
-
-        <div
-          className="ghx-user-details"
-          onClick={() => navigate("/MyAccount")}
-        >
-          <strong>My Account</strong>
-
-          <small>
-            Login / Register
-            <i className="fas fa-chevron-down"></i>
-          </small>
-        </div>
-      </div>
-
-      {/* CART */}
-      <div
-        className="ghx-user-option ghx-cart-option"
-        onMouseEnter={() => setIsCartDropdownOpen(true)}
-        onMouseLeave={() => setIsCartDropdownOpen(false)}
-        onClick={() => navigate("/basket")}
-      >
-        <div className="ghx-cart-icon">
-          <i className="fas fa-shopping-cart"></i>
-          <span>{cartItems?.length || 0}</span>
-        </div>
-
-        <div className="ghx-user-details">
-          <strong>Cart</strong>
-        </div>
-
-        {isCartDropdownOpen && (
-          <div
-            className="dropdown-content"
-            style={{
-              position: "absolute",
-              background: "#fff",
-              top: "50px",
-              border: "1px solid #ccc",
-              zIndex: 100000000000,
-              width: "min(400px, calc(100vw - 24px))",
-              padding: "20px",
-              right: dir !== "rtl" ? 0 : "auto",
-              left: dir === "rtl" ? 0 : "auto",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {!cartItems || cartItems.length === 0 ? (
-              <div
-                onClick={() => navigate("/basket")}
-                style={{ textAlign: "center" }}
-              >
-                <h4 style={{ color: "#666" }}>
-                  Your basket is empty
-                </h4>
+            {/* CENTER - SEARCH BAR */}
+            <div className="ghx-search-section">
+              <div className="ghx-search-wrapper">
+                <SearchBar />
               </div>
-            ) : (
-              cartItems.map((item, index) => (
-                <table
-                  key={item.item_id || index}
-                  style={{ width: "100%" }}
+            </div>
+
+            {/* RIGHT - USER OPTIONS */}
+            <div className="ghx-user-options">
+
+
+              {/* MY CARS / MY TRUCKS */}
+              <div className="ghx-user-option" ref={garageRef}>
+                <i className={vehicleIcon}></i>
+
+                <div
+                  className="ghx-user-details"
+                  id="dropdownMenuButton"
+                  onClick={() => setShowGarageDropdown(prev => !prev)}
+                  aria-expanded={showGarageDropdown}
                 >
-                  <tbody>
-                    <tr>
-                      <td
-                        style={{
-                          width: "70px",
-                          minWidth: "70px",
-                        }}
-                        rowSpan={2}
-                      >
-                        <img
-                          src={item.item_img_url}
-                          style={{
-                            width: "70px",
-                            minWidth: "70px",
-                          }}
-                          alt={item.item_title}
-                        />
-                      </td>
+                  <strong>{vehicleLabel}</strong>
 
-                      <td
-                        className="pl-2 pr-2"
-                        style={{ color: "#000" }}
-                      >
-                        <b>{item.item_title}</b>
-                      </td>
+                  <small>
+                    {vehicleSubtitle}
+                    <i className="fas fa-chevron-down"></i>
+                  </small>
 
-                      {item.part_available === false && (
-                        <td>
+                  <MyGarage showDropdown={showGarageDropdown} />
+                </div>
+              </div>
+
+
+              {/* MY ACCOUNT */}
+              <div className="ghx-user-option">
+                <i className="far fa-user"></i>
+
+                <div
+                  className="ghx-user-details"
+                  onClick={() => navigate("/MyAccount")}
+                >
+                  <strong>My Account</strong>
+
+                  <small>
+                    Login / Register
+                    <i className="fas fa-chevron-down"></i>
+                  </small>
+                </div>
+              </div>
+
+              {/* CART */}
+              <div
+                className="ghx-user-option ghx-cart-option"
+                onMouseEnter={() => setIsCartDropdownOpen(true)}
+                onMouseLeave={() => setIsCartDropdownOpen(false)}
+                onClick={() => navigate("/basket")}
+              >
+                <div className="ghx-cart-icon">
+                  <i className="fas fa-shopping-cart"></i>
+                  <span>{cartItems?.length || 0}</span>
+                </div>
+
+                <div className="ghx-user-details">
+                  <strong>Cart</strong>
+                </div>
+
+                {isCartDropdownOpen && (
+                  <div
+                    className="dropdown-content"
+                    style={{
+                      position: "absolute",
+                      background: "#fff",
+                      top: "50px",
+                      border: "1px solid #ccc",
+                      zIndex: 100000000000,
+                      width: "min(400px, calc(100vw - 24px))",
+                      padding: "20px",
+                      right: dir !== "rtl" ? 0 : "auto",
+                      left: dir === "rtl" ? 0 : "auto",
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {!cartItems || cartItems.length === 0 ? (
+                      <div
+                        onClick={() => navigate("/basket")}
+                        style={{ textAlign: "center" }}
+                      >
+                        <h4 style={{ color: "#666" }}>
+                          Your basket is empty
+                        </h4>
+                      </div>
+                    ) : (
+                      cartItems.map((item, index) => (
+                        <table
+                          key={item.item_id || index}
+                          style={{ width: "100%" }}
+                        >
+                          <tbody>
+                            <tr>
+                              <td
+                                style={{
+                                  width: "70px",
+                                  minWidth: "70px",
+                                }}
+                                rowSpan={2}
+                              >
+                                <img
+                                  src={item.item_img_url}
+                                  style={{
+                                    width: "70px",
+                                    minWidth: "70px",
+                                  }}
+                                  alt={item.item_title}
+                                />
+                              </td>
+
+                              <td
+                                className="pl-2 pr-2"
+                                style={{ color: "#000" }}
+                              >
+                                <b>{item.item_title}</b>
+                              </td>
+
+                              {item.part_available === false && (
+                                <td>
+                                  <span
+                                    className="badge"
+                                    style={{
+                                      padding: "10px",
+                                      fontSize: "13px",
+                                      background: "#ffdddd",
+                                      color: "#d60000",
+                                      borderRadius: "8px",
+                                      fontWeight: "700",
+                                      border: "1px dashed #ffb3b3",
+                                    }}
+                                  >
+                                    Out of stock
+                                  </span>
+                                </td>
+                              )}
+                            </tr>
+
+                            <tr>
+                              <td
+                                className="pl-2 pr-2"
+                                style={{
+                                  color: "#999",
+                                  width: "200px",
+                                }}
+                              >
+                                {t("qty")} x {item.item_qty}
+                              </td>
+
+                              <td>{item.display_price}</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      ))
+                    )}
+
+                    <hr className="mt-2" style={{ margin: "unset" }} />
+
+                    {cartItems?.length > 0 && (
+                      <table className="table table-totals mb-0">
+                        <tbody>
+                          <tr style={{ border: "none" }}>
+                            <td
+                              style={{
+                                textAlign: dir === "rtl" ? "right" : "left",
+                              }}
+                            >
+                              {t("sub_total")}
+                            </td>
+
+                            <td
+                              className="custom-dark"
+                              style={{
+                                textAlign: dir !== "rtl" ? "right" : "left",
+                              }}
+                            >
+                              <span>{sub_total_display}</span>
+                              <br />
+                              <small>
+                                Offer price excl. 5.0% VAT, Free delivery
+                              </small>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    )}
+
+                    {cartItems?.length > 0 && (
+                      <div className="checkout-methods">
+                        <span
+                          onClick={() => navigate("/basket")}
+                          className="btn btn-block btn-dark"
+                        >
+                          {t("proceed_to_checkout")}
+                          <i className="fa fa-arrow-right" />
+                        </span>
+
+                        <br />
+
+                        <center>
                           <span
-                            className="badge"
+                            onClick={() => navigate("/basket")}
+                            className="mt-5"
                             style={{
-                              padding: "10px",
-                              fontSize: "13px",
-                              background: "#ffdddd",
-                              color: "#d60000",
-                              borderRadius: "8px",
-                              fontWeight: "700",
-                              border: "1px dashed #ffb3b3",
+                              fontSize: "22px",
+                              color: "#003e94",
+                              cursor: "pointer",
                             }}
                           >
-                            Out of stock
+                            {t("go_to_basket")}
                           </span>
-                        </td>
-                      )}
-                    </tr>
-
-                    <tr>
-                      <td
-                        className="pl-2 pr-2"
-                        style={{
-                          color: "#999",
-                          width: "200px",
-                        }}
-                      >
-                        {t("qty")} x {item.item_qty}
-                      </td>
-
-                      <td>{item.display_price}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              ))
-            )}
-
-            <hr className="mt-2" style={{ margin: "unset" }} />
-
-            {cartItems?.length > 0 && (
-              <table className="table table-totals mb-0">
-                <tbody>
-                  <tr style={{ border: "none" }}>
-                    <td
-                      style={{
-                        textAlign: dir === "rtl" ? "right" : "left",
-                      }}
-                    >
-                      {t("sub_total")}
-                    </td>
-
-                    <td
-                      className="custom-dark"
-                      style={{
-                        textAlign: dir !== "rtl" ? "right" : "left",
-                      }}
-                    >
-                      <span>{sub_total_display}</span>
-                      <br />
-                      <small>
-                        Offer price excl. 5.0% VAT, Free delivery
-                      </small>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            )}
-
-            {cartItems?.length > 0 && (
-              <div className="checkout-methods">
-                <span
-                  onClick={() => navigate("/basket")}
-                  className="btn btn-block btn-dark"
-                >
-                  {t("proceed_to_checkout")}
-                  <i className="fa fa-arrow-right" />
-                </span>
-
-                <br />
-
-                <center>
-                  <span
-                    onClick={() => navigate("/basket")}
-                    className="mt-5"
-                    style={{
-                      fontSize: "22px",
-                      color: "#003e94",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {t("go_to_basket")}
-                  </span>
-                </center>
+                        </center>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            )}
+
+            </div>
+
           </div>
-        )}
-      </div>
-
-    </div>
-
-  </div>
-</div>
-
-       
+        </div>
 
 
-       
+
+
+
 
         {/* =========================================
             DESKTOP BOTTOM NAVIGATION
@@ -626,9 +645,8 @@ const Header = ({ openDrawer, isMobile }) => {
                 return (
                   <div
                     key={item.label}
-                    className={`ghx-navigation-item ${
-                      isSpecialOffer ? "ghx-special-offer-item" : ""
-                    }`}
+                    className={`ghx-navigation-item ${isSpecialOffer ? "ghx-special-offer-item" : ""
+                      }`}
                     onClick={() => handleNavigation(item)}
                     role="button"
                     tabIndex={0}

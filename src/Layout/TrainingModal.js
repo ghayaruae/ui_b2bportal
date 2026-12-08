@@ -24,7 +24,6 @@ const TrainingModal = ({ show, onClose }) => {
     return (
         <div
             className="modal fade show"
-            onClick={onClose}
             style={{
                 display: "block",
                 position: "fixed",
@@ -40,7 +39,6 @@ const TrainingModal = ({ show, onClose }) => {
             <div
                 className="modal-dialog modal-dialog-centered modal-lg"
                 role="document"
-                onClick={(e) => e.stopPropagation()}
                 style={{
                     width: "calc(100% - 30px)",
                     maxWidth: "800px",
@@ -51,10 +49,7 @@ const TrainingModal = ({ show, onClose }) => {
 
                     {/* HEADER */}
                     <div className="modal-header">
-                        <h5
-                            className="modal-title"
-                            id="trainingModalTitle"
-                        >
+                        <h5 className="modal-title" id="trainingModalTitle">
                             Training Video
                         </h5>
 
