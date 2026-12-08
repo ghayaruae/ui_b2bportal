@@ -28,16 +28,16 @@ const Makes = () => {
 
   return (
     <center>
-      <div className="container-fluid custom-make-container">
+      <div className="container-fluid">
         {/* <h2 style={{ lineHeight: "0" }}>
           {t("popular_vehicle_makes")}
         </h2> */}
 
-        <h2 style={{ lineHeight: "1.3" }}>
+        <h2 style={{ lineHeight: "1.2" }}>
           {isTruck ? "Popular Truck Makes" : t("popular_vehicle_makes")}
         </h2>
 
-        <div className="row justify-content-center mt-2 make-row">
+        <div className="row justify-content-center make-row">
           {makes.map((make) => {
             if (
               [
@@ -82,7 +82,7 @@ const Makes = () => {
 
         <br />
 
-        <center style={{ direction: dir === "rtl" ? "ltr" : "" }}>
+        <div style={{ direction: dir === "rtl" ? "ltr" : "" }}>
           <NavLink
             className="mt-4"
             to="/Car-Brands"
@@ -90,10 +90,7 @@ const Makes = () => {
             {t("all_vehicle_makes")}{" "}
             <i className="fas fa-chevron-right"></i>
           </NavLink>
-        </center>
-
-        <br />
-        <br />
+        </div>
       </div>
     </center>
   );

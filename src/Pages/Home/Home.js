@@ -102,7 +102,7 @@ const Home = () => {
             <ShopByOEBrands />
             {isMobile ? (<MobSection />) : (<Sections from={true} />)}
             <NewArrivalsBanner />
-            <section className="f"><Makes />            </section>
+            <div className="mb-2"><Makes /></div>
             <CustomerSupport />
             {(currency || "").toLowerCase() !== "usd" && (
                 <>

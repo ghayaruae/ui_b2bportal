@@ -690,7 +690,7 @@ const UpcomingRedeemOffer = () => {
         !upcomingOffers.length
     ) {
         return (
-            <div className="container-fluid mb-1">
+            <div className="container-fluid mb-2">
                 <div className="upcoming-redeem-empty">
                     <div className="upcoming-empty-icon">
                         <FaGift />
@@ -720,7 +720,7 @@ const UpcomingRedeemOffer = () => {
     return (
         <>
             {Number(businessInfo?.business_reward_points_balance) > 0 && (
-                    <div className="container-fluid mb-1">
+                    <div className="container-fluid mb-2">
                         <div className="upcoming-redeem-section">
                             <div className="upcoming-redeem-header">
                                 <span className="upcoming-redeem-header-label">

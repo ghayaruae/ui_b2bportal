@@ -15,7 +15,7 @@ const CustomerSupport = () => {
         className="container-fluid"
         style={{
           borderTop: "1px solid #dedede",
-          paddingTop: "40px"
+          paddingTop: "20px"
         }}
         data-animation-name="fadeInUpShorter"
       >
