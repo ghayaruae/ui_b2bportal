@@ -304,7 +304,7 @@ const Tabs = ({ p_subs, p_title, p_STR_ID, p_index, from }) => {
                         className="row justify-content-center"
                         dir={dir}
                         key={`pp-${index}`}
-                        style={{margin:"10px"}}
+                        style={{ margin: "10px" }}
                     >
                         <ul className="nav nav-tabs nav-border-top nav-border-top-primary w-100 justify-content-center">
                             {rowItems.map((item) => (
@@ -359,7 +359,8 @@ const Tabs = ({ p_subs, p_title, p_STR_ID, p_index, from }) => {
                                                 <img
                                                     alt={item.STR_NODE_NAME}
                                                     loading="lazy"
-                                                    src={item?.str_image_url}
+                                                    // src={item?.str_image_url}
+                                                    src={localStorage.getItem("pc_id") ? `${gdcURL}/category-images/600x600/${item?.STR_ID}` : item?.str_image_url}
                                                     style={{
                                                         margin: "auto",
                                                         width: "100%",

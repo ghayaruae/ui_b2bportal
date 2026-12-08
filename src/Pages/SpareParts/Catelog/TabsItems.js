@@ -137,6 +137,9 @@ import slugify from "slugify";
 import { handleCategoryImageError } from "../../../Helper/imageUtils";
 
 const TabsItems = ({ subs, title, STR_ID, modalStatus }) => {
+
+    const { gdcURL } = useContext(ConfigContext)
+
     const [selectedCategories, setSelectedCategories] = useState([]);
     const dir = localStorage.getItem('dir');
 
@@ -229,7 +232,8 @@ const TabsItems = ({ subs, title, STR_ID, modalStatus }) => {
                     <tr>
                         <td width={60}>
                             <img
-                                src={item?.str_image_url ? item?.str_image_url : "https://placehold.co/100x100/FFFFFF/FFFFFF/png"}
+                                // src={item?.str_image_url ? item?.str_image_url : "https://placehold.co/100x100/FFFFFF/FFFFFF/png"}
+                                src={localStorage.getItem("pc_id") ? `${gdcURL}/category-images/600x600/${item?.STR_ID}` : item?.str_image_url}
                                 className="img-fluid"
                                 alt={item.STR_NODE_NAME}
                                 style={{ borderRadius: '5px' }}

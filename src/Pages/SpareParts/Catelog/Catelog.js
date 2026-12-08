@@ -71,7 +71,7 @@ const Catelog = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    }, []);
+  }, []);
 
 
   const saveScrollPosition = () => {
@@ -264,13 +264,13 @@ const Catelog = () => {
                           <div className={isMobile ? 'p-3 mr-1' : 'p-4 mr-3'} style={{ backgroundColor: '#f5f5f5', minHeight: isMobile ? '360px' : '460px', height: '100%', overflow: 'hidden' }} >
                             <div style={{ minHeight: '100px' }}>
                               <img
-                                src={item?.str_image_url}
+                                src={localStorage.getItem("pc_id") ? `${gdcURL}/category-images/600x600/${item?.STR_ID}` : item?.str_image_url}
                                 className="img-fluid"
                                 height={100}
                                 style={{ maxHeight: '140px', objectFit: 'contain', margin: '0 auto', display: 'block' }}
                                 alt={item.STR_NODE_NAME}
                                 onClick={() => handleShow(item.children, item.STR_NODE_NAME, item.STR_ID, indexxx)}
-                                />
+                              />
                             </div>
                             <div style={{ position: 'relative' }}>
                               <hr style={{ lineHeight: 0, margin: 0 }} />
@@ -359,7 +359,7 @@ const Catelog = () => {
                         <img
                           alt={child.STR_NODE_NAME}
                           onError={handlePlaceholderImageError}
-                          src={localStorage.getItem("pc_id") ? `${gdcURL}/category-images/600x600/${child?.STR_ID}` :child?.str_image_url}
+                          src={localStorage.getItem("pc_id") ? `${gdcURL}/category-images/600x600/${child?.STR_ID}` : child?.str_image_url}
                           style={{ width: '80px', maxWidth: '40%', marginRight: '10px', flexShrink: 0 }} />
                         <span>{child.STR_NODE_NAME}</span>
                       </NavLink>
