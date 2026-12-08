@@ -359,7 +359,7 @@ const Header = ({ openDrawer, isMobile }) => {
           <img
             className="ghx-logo-centered"
             src={logo}
-            style={{ height: `${logoHeight}px` }}
+            style={{ height: `${logoHeight}px`, marginBottom: "-10px" }}
             onClick={() => (window.location.href = "/")}
             alt="Ghayar Logo"
           />
