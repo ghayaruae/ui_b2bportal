@@ -354,7 +354,7 @@ const CarInfoBox = () => {
         <div
           className="modal-content"
           // style={{ minHeight: "300px", background: "transparent", boxShadow: "none", border: "none" }}
-          style={{ minHeight: "300px", background: "transparent", border: "none" }}
+          style={{ minHeight: "300px", background: "transparent", boxShadow: "none", border: "none" }}
         >
           <i
             className="fas fa-times position-absolute"

@@ -552,6 +552,7 @@ const MyGarage = ({ showDropdown, setShowGarageDropdown }) => {
             >
               {/* HEADER */}
               <div className="modal-header">
+
                 <button
                   type="button"
                   className="close"
