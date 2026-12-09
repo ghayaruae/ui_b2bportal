@@ -6,12 +6,12 @@ import { ConfigContext } from "../../Context/ConfigContext";
 import { default_image } from "../../Images";
 import useIsMobile from "../../Helper/useIsMobile";
 import BannerSlider from "../Home/Banners/BannerSlider";
+import SearchCarParts from "../../Components/SearchCarParts/SearchCarParts";
 
 const CarInfoBox = () => {
   const { t } = useTranslation();
 
-  const { gdcURL, TillYear, vehicleType } =
-    useContext(ConfigContext);
+  const { gdcURL, TillYear, vehicleType } = useContext(ConfigContext);
 
   const isTruck = Number(vehicleType) === 1;
   const isMobile = useIsMobile(768);
@@ -20,11 +20,6 @@ const CarInfoBox = () => {
   const [showCarModal, setShowCarModal] = useState(false);
   const [showCarDetailsModal, setShowCarDetailsModal] = useState(false);
 
-  // =========================================
-  // GET VEHICLE INFORMATION
-  // Compatible with BannerSlider car_info format
-  // =========================================
-
   const getVehicleInfo = () => {
     try {
       const storedInfo = JSON.parse(
@@ -32,12 +27,6 @@ const CarInfoBox = () => {
       );
 
       const vehicleKey = isTruck ? "truck" : "car";
-
-      // New format:
-      // [
-      //   { truck: {...} },
-      //   { car: {...} }
-      // ]
 
       if (Array.isArray(storedInfo)) {
         const vehicleEntry = storedInfo.find((item) => {
@@ -353,7 +342,6 @@ const CarInfoBox = () => {
       >
         <div
           className="modal-content"
-          // style={{ minHeight: "300px", background: "transparent", boxShadow: "none", border: "none" }}
           style={{ minHeight: "300px", background: "transparent", boxShadow: "none", border: "none" }}
         >
           <i
@@ -371,7 +359,7 @@ const CarInfoBox = () => {
 
           <div className="modal-body">
             <div style={{ marginTop: "90px" }}>
-              <BannerSlider isModal={true} />
+              <SearchCarParts isModal={true} />
             </div>
           </div>
         </div>

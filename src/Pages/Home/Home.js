@@ -89,16 +89,10 @@ const Home = () => {
             </Helmet>
 
             <DiscountBanner />
-
-            {/* <HeroSection /> */}
             <BannerSlider />
-
-            {/* <Slider /> */}
             <ShopByBrands />
             <OsscaBanner />
-
             {(currency || "").toLowerCase() !== "usd" && (<UpcomingRedeemOffer />)}
-
             <ShopByOEBrands />
             {isMobile ? (<MobSection />) : (<Sections from={true} />)}
             <NewArrivalsBanner />
