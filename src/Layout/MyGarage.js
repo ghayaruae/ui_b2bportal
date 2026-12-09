@@ -552,10 +552,6 @@ const MyGarage = ({ showDropdown, setShowGarageDropdown }) => {
             >
               {/* HEADER */}
               <div className="modal-header">
-                <h5 className="modal-title" id="garageModalTitle">
-                  {isTruck ? "Add New Truck" : t("add_new_car")}
-                </h5>
-
                 <button
                   type="button"
                   className="close"
