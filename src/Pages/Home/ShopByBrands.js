@@ -540,7 +540,7 @@ const ShopByBrands = () => {
                     <>
                       {sup.sup_warranty && (
                         <img
-                          src={`/assets/warrenty/${GetWarrantyImage(
+                          src={`/assets/images/resize/${GetWarrantyImage(
                             sup.sup_warranty
                           )}`}
                           alt="Warranty"
@@ -568,7 +568,7 @@ const ShopByBrands = () => {
 
                       {[358, 4595, 10069].includes(Number(sup.sup_id)) && (
                         <img
-                          src="/assets/images/banners/german_flag.gif"
+                          src="/assets/images/resize/german_flag.gif"
                           alt="German flag"
                           loading="lazy"
                           decoding="async"
@@ -640,7 +640,7 @@ const GetWarrantyImage = (warranty) => {
       return "3_years_warranty.png";
 
     default:
-      return "1_year_warranty.png";
+      return "1_warrenty.png";
   }
 };
 

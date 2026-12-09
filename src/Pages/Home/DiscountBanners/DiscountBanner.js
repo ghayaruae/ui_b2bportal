@@ -98,7 +98,7 @@ const DiscountBanner = () => {
                 >
 
                     <img
-                        src="/assets/images/banners/button_img.gif"
+                        src="/assets/images/resize/button_img.gif"
                         alt="discount"
                         onClick={handleButtonClick}
                         style={{ cursor: "pointer" }}

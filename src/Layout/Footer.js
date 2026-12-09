@@ -329,7 +329,7 @@ const Footer = () => {
               {/* BABY GIF */}
               <img
                 // src="/assets/images/footer_gif/baby.gif"
-                src="/assets/images/footer_gif/baby.gif"
+                src="/assets/images/resize/baby.gif"
                 alt="Baby"
                 className="footer-baby-gif"
               />
@@ -342,13 +342,13 @@ const Footer = () => {
       {/* CAR AND TRUCK ANIMATION */}
       <div className="animation_way">
         <img
-          src="/assets/images/footer_gif/car.gif"
+          src="/assets/images/resize/car.gif"
           alt="Car"
           className="moving_vehicle moving_car"
         />
 
         <img
-          src="/assets/images/footer_gif/truck.gif"
+          src="/assets/images/resize/truck.gif"
           alt="Truck"
           className="moving_vehicle moving_truck"
         />
