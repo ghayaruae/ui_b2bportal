@@ -287,15 +287,14 @@
 
 .ghx-header .ghx-multipart-btn {
   position: relative;
-  /* stays above SearchBar's dark focus overlay, same as the search bar */
   z-index: 1000000000;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 30px;
+  padding: 0 7px;
   margin: 0;
   background: #cc000b;
   color: #fff;
@@ -839,8 +838,8 @@
   }
 
   .ghx-header .ghx-multipart-btn {
-    padding: 0 11px;
-    font-size: 11px;
+    padding: 0 7px;
+    font-size: 9px;
   }
 
   .ghx-user-options {
@@ -876,8 +875,8 @@
   }
 
   .ghx-header .ghx-multipart-btn {
-    min-height: 40px;
-    padding: 0 16px;
+    min-height: 35px;
+    padding: 0 8px;
     font-size: 13px;
   }
 
