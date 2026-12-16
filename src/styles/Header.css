@@ -452,6 +452,7 @@
   padding: 5px 15px;
   background: #fff;
   border-top: 1px solid #eee;
+  background: #0b1823;
 }
 
 .ghx-navigation > .container-fluid {
@@ -476,15 +477,15 @@
   min-width: 0;
   height: 40px;
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 10px;
   border-right: 1px solid #dedede;
   border-bottom: 2px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  color: #171717;
+  color: #fff;
   transition:
     color 0.25s ease,
     border-color 0.25s ease,
@@ -527,9 +528,8 @@
 }
 
 .ghx-special-offer-item {
-  border-radius: 6px;
+  /* border-radius: 6px; */
   z-index: 2;
-  border-right: 1px solid transparent !important;
   border-bottom: 2px solid transparent;
   background: transparent !important;
   transform: none !important;
@@ -544,8 +544,8 @@
 
 .ghx-special-offer-item span {
   display: inline-block;
-  color: #172433 !important;
-  -webkit-text-fill-color: #172433 !important;
+  color: #cc000b !important;
+  -webkit-text-fill-color: #cc000b !important;
   font-weight: 900;
   animation: none !important;
   transform: none !important;
@@ -606,25 +606,31 @@
 }
 
 .ghx-training-action {
-  background: #fff;
-  color: #cc000b;
-  border: 1px solid #cc000b;
+  background: #0b1823;
+  color: #fff;
+  border: 1px solid #fff;
+  /* color: #cc000b;
+  border: 1px solid #cc000b; */
 }
 
 .ghx-training-action i,
 .ghx-training-action span {
-  color: #cc000b;
+  /* color: #cc000b; */
+  color: #fff;
 }
 
 .ghx-training-action:hover {
-  background: #cc000b;
+  background: #fff;
+  border-color: #fff;
+  color: #cc000b;
+  /* background: #cc000b;
   border-color: #cc000b;
-  color: #fff;
+  color: #fff; */
 }
 
 .ghx-training-action:hover i,
 .ghx-training-action:hover span {
-  color: #fff;
+  color: #0b1823;
 }
 
 .ghx-mobile-bar {
