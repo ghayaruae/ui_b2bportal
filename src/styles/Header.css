@@ -557,7 +557,7 @@
   -webkit-text-fill-color: transparent;
 
   animation:
-    specialOfferIconPulse 1.5s ease-in-out infinite,
+    /* specialOfferIconPulse 1.5s ease-in-out infinite, */
     specialOfferIconShine 2s linear infinite;
 }
 
