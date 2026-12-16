@@ -528,7 +528,6 @@
 }
 
 .ghx-special-offer-item {
-  /* border-radius: 6px; */
   z-index: 2;
   border-bottom: 2px solid transparent;
   background: transparent !important;
@@ -538,23 +537,50 @@
 
 .ghx-special-offer-item i {
   display: inline-block;
-  color: #cc000b !important;
-  animation: specialOfferIconPulse 1.5s ease-in-out infinite;
+  /* color: #cc000b !important; */
+  color: #fff !important;
+  animation:
+    specialOfferIconPulse 1.5s ease-in-out infinite,
+    specialOfferIconShine 2s linear infinite;
 }
 
 .ghx-special-offer-item span {
   display: inline-block;
-  color: #cc000b !important;
-  -webkit-text-fill-color: #cc000b !important;
   font-weight: 900;
-  animation: none !important;
-  transform: none !important;
-  text-shadow: none !important;
-  filter: none !important;
+
+  /* background: linear-gradient(90deg, #cc000b 0%, #ffffff 50%, #cc000b 100%); */
+  background: #fff;
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    specialOfferIconPulse 1.5s ease-in-out infinite,
+    specialOfferIconShine 2s linear infinite;
+}
+
+@keyframes specialOfferTextBlink {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
 }
 
 .ghx-special-offer-item:hover {
   border-bottom-color: #cc000b !important;
+}
+
+@keyframes specialOfferIconShine {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
 }
 
 @keyframes specialOfferIconPulse {
@@ -1360,9 +1386,10 @@
   }
 }
 
+.ghx-navigation-content .ghx-special-offer-item {
+  flex-grow: 1.35;
+}
+
 .ghx-special-offer-item img {
-  height: clamp(30px, 3vw, 46px);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+  height: clamp(32px, 2.5vw, 40px);
 }

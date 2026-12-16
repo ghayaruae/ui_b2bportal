@@ -14,15 +14,8 @@ import MyCarSelection from "./MyCarSelection";
 import TrainingModal from "./TrainingModal";
 import { axiosGet } from "../Apis/axiosMethods";
 
-/* =========================================
-   MULTIPLE PART SEARCH ROUTE
-   (change to your actual route)
-========================================= */
 const MULTI_PART_SEARCH_ROUTE = "/Spare-Parts/MultiPartSearch";
 
-/* =========================================
-   VEHICLE IMAGE BUTTONS (Car / Truck)
-========================================= */
 const VEHICLE_BTN_IMAGES = {
   car: {
     active: "/assets/images/buttons_car_and_truck/car button_red.png",
@@ -662,8 +655,33 @@ const Header = ({ openDrawer, isMobile }) => {
                         }
                       }}
                     >
-                      <i className={item.icon}></i>
-                      <span>{item.label}</span>
+                      {isSpecialOffer ? (
+                        <>
+                          <div className="ghx-special-offer-wrapper" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: 'center',
+                                marginLeft: "20px"
+                              }}>
+                              <i className={item.icon}></i>
+                              <span style={{ marginTop: "2px", marginLeft: "10px" }}>{item.label}</span>
+                            </div>
+
+                            <div className="">
+                              <img
+                                src="/assets/images/resize/hand_animation_gif_new3.gif"
+                                alt="hand"
+                              />
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <i className={item.icon}></i>
+                          <span>{item.label}</span>
+                        </>
+                      )}
                     </div>
                   </React.Fragment>
                 );
