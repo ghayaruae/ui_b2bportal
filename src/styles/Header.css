@@ -508,12 +508,12 @@
 }
 
 .ghx-navigation-item:hover {
-  color: #cc000b;
+  /* color: #cc000b; */
   border-bottom-color: #cc000b;
 }
 
 .ghx-navigation-item:hover i {
-  color: #cc000b;
+  /* color: #cc000b; */
   transform: translateY(-2px);
 }
 
