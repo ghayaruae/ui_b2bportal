@@ -9,7 +9,6 @@ export const CartsContext = createContext();
 export const CartsProvider = ({ children }) => {
 
     const {
-        apiB2BURL,
         business_id,
         apiHeaderJson,
         business_user_id,
@@ -22,8 +21,8 @@ export const CartsProvider = ({ children }) => {
         isFavUpdate,
         FavItems,
         business_delivery_days,
-        vat_amount
-
+        vat_amount,
+        vehicleType
     } = useContext(ConfigContext);
 
     const headers = apiHeaderJson;
@@ -65,7 +64,8 @@ export const CartsProvider = ({ children }) => {
                 stock_oe: sale_type === "oil" ? data?.stock_type : data?.stock_oe,
                 stock_delivery_days: business_delivery_days + data?.stock_delivery_days,
                 sale_type,
-                vat_amount: vatAmount
+                vat_amount: vatAmount,
+                business_item_vehicle_type: Number(vehicleType)
             }
 
             const response = await axiosPost(`/Orders/AddToCart`, payload, { headers })

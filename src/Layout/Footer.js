@@ -34,7 +34,7 @@ const Footer = () => {
       <ToastContainer position="bottom-right" hideProgressBar />
 
       <div
-        className="footer-middle"
+        className="footer-middle main-container"
         dir={dir}
         style={{
           textAlign: isMobile
@@ -114,9 +114,9 @@ const Footer = () => {
                   style={
                     isMobile
                       ? {
-                          display: 'flex',
-                          justifyContent: 'center'
-                        }
+                        display: 'flex',
+                        justifyContent: 'center'
+                      }
                       : {}
                   }
                 >
@@ -355,57 +355,61 @@ const Footer = () => {
       </div>
 
       {/* COPYRIGHT NOTICE */}
-      <div className="container-fluid footer-copyright-notice">
-        <div className="copyright-box">
-          <div className="copyright-badge">
-            <i className="fas fa-folder"></i>
-            <span>Ghayar Inside</span>
-          </div>
+      <div className="main-container">
 
-          <div className="copyright-text">
-            <p>
-              <strong>
-                The data displayed here, especially the entire database, may not be
-                copied.
-              </strong>
-              <br />
-              Reproducing and distributing the data and the database without prior
-              consent from <strong>Ghayar</strong> and/or engaging third parties in
-              such activities is strictly prohibited. Any unauthorised use of content
-              constitutes copyright infringement and will be subject to legal action.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* FOOTER BOTTOM */}
-      <div className="container-fluid">
-        <div className="footer-bottom">
-          <div className="container-fluid d-sm-flex align-items-center">
-            <div className="footer-left">
-              <span className="footer-copyright">
-                &copy; Ghayar LLC all rights reserved
-              </span>
+        <div className="container-fluid footer-copyright-notice">
+          <div className="copyright-box">
+            <div className="copyright-badge">
+              <i className="fas fa-folder"></i>
+              <span>Ghayar Inside</span>
             </div>
 
-            <img
-              src={
-                Config.country === 'uae'
-                  ? '/assets/icons/GhayarTruck.png'
-                  : '/assets/icons/ksa_ghayar_truck.png'
-              }
-              alt="GhayarTruck"
-              style={{
-                height: '30px',
-                marginLeft: '10px',
-                display: isMobile ? 'none' : '',
-                float: 'right',
-                position: 'absolute',
-                right: 10
-              }}
-            />
+            <div className="copyright-text">
+              <p>
+                <strong>
+                  The data displayed here, especially the entire database, may not be
+                  copied.
+                </strong>
+                <br />
+                Reproducing and distributing the data and the database without prior
+                consent from <strong>Ghayar</strong> and/or engaging third parties in
+                such activities is strictly prohibited. Any unauthorised use of content
+                constitutes copyright infringement and will be subject to legal action.
+              </p>
+            </div>
           </div>
         </div>
+
+        {/* FOOTER BOTTOM */}
+        <div className="container-fluid">
+          <div className="footer-bottom">
+            <div className="container-fluid d-sm-flex align-items-center">
+              <div className="footer-left">
+                <span className="footer-copyright">
+                  &copy; Ghayar LLC all rights reserved
+                </span>
+              </div>
+
+              <img
+                src={
+                  Config.country === 'uae'
+                    ? '/assets/icons/GhayarTruck.png'
+                    : '/assets/icons/ksa_ghayar_truck.png'
+                }
+                alt="GhayarTruck"
+                style={{
+                  height: '30px',
+                  marginLeft: '10px',
+                  display: isMobile ? 'none' : '',
+                  float: 'right',
+                  position: 'absolute',
+                  right: 30
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
       </div>
 
       {/* FOOTER CSS */}

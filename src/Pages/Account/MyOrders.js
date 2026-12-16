@@ -317,231 +317,235 @@ const MyOrders = () => {
                                 <h1>{t("orders")}</h1>
                             </div>
                         </div>
-                        <div className="container-fluid account-container custom-account-container">
-                            <div className="row">
-                                <AccountSiderBar />
-                                <div className="col-12 col-lg-12 order-lg-last order-1 tab-content">
-                                    <div className="tab-pane fade show active" id="address" role="tabpanel">
-                                        <div className="order-content">
-                                            <div style={{
-                                                display: 'flex',
-                                                flexWrap: 'wrap',
-                                                gap: '8px',
-                                                justifyContent: 'space-between',
-                                                alignItems: 'center',
-                                                marginBottom: '1rem'
-                                            }}>
-                                                <h3 className={`account-sub-title d-none d-md-block mb-0 ${dir === 'rtl' ? 'text-right' : ''}`} dir={dir}>
-                                                    <i className="sicon-social-dropbox align-middle mr-3" />
-                                                    {t("orders")}
-                                                </h3>
-                                                {orders.length > 0 && (
-                                                    <div>
-                                                        <label className="mr-2">{t("Download orders report")}: </label>
-                                                        <button
-                                                            onClick={downloadExcel}
-                                                            className="btn btn-primary"
+                        <div className="main-container">
 
-                                                            title={t("download_excel")}
-                                                        >
-                                                            <i className="fas fa-file-excel" style={{ color: '#FFF', fontSize: '1.2rem' }}></i> EXCEL
-                                                        </button>
-                                                        <button
-                                                            onClick={downloadPDF}
-                                                            className="btn btn-primary ml-2"
+                            <div className="container-fluid account-container">
+                                <div className="row">
+                                    <AccountSiderBar />
+                                    <div className="col-12 col-lg-12 order-lg-last order-1 tab-content">
+                                        <div className="tab-pane fade show active" id="address" role="tabpanel">
+                                            <div className="order-content">
+                                                <div style={{
+                                                    display: 'flex',
+                                                    flexWrap: 'wrap',
+                                                    gap: '8px',
+                                                    justifyContent: 'space-between',
+                                                    alignItems: 'center',
+                                                    marginBottom: '1rem'
+                                                }}>
+                                                    <h3 className={`account-sub-title d-none d-md-block mb-0 ${dir === 'rtl' ? 'text-right' : ''}`} dir={dir}>
+                                                        <i className="sicon-social-dropbox align-middle mr-3" />
+                                                        {t("orders")}
+                                                    </h3>
+                                                    {orders.length > 0 && (
+                                                        <div>
+                                                            <label className="mr-2">{t("Download orders report")}: </label>
+                                                            <button
+                                                                onClick={downloadExcel}
+                                                                className="btn btn-primary"
 
-                                                            title={t("download_pdf")}
-                                                        >
-                                                            <i className="fas fa-file-pdf" style={{ color: '#FFF', fontSize: '1.2rem' }}></i> PDF
-                                                        </button>
-                                                    </div>
-                                                )}
-                                            </div>
+                                                                title={t("download_excel")}
+                                                            >
+                                                                <i className="fas fa-file-excel" style={{ color: '#FFF', fontSize: '1.2rem' }}></i> EXCEL
+                                                            </button>
+                                                            <button
+                                                                onClick={downloadPDF}
+                                                                className="btn btn-primary ml-2"
 
-                                            <div className="order-table-container table-responsive text-center">
-                                                <table className="table table-order text-left">
-                                                    <thead>
-                                                        <tr>
-                                                            <th className="order-id">Sr No.</th>
-                                                            <th className="order-id">{t("order")}</th>
-                                                            <th className="order-date">{t("date")}</th>
-                                                            <th className="order-status">{t("status")}</th>
-                                                            <th className="order-price">{t("total")}</th>
-                                                            <th className="order-action">{t("actions")}</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {orders.length > 0 ? (
-                                                            orders.map((order, index) => (
-                                                                <tr key={order.secret_order_id}>
+                                                                title={t("download_pdf")}
+                                                            >
+                                                                <i className="fas fa-file-pdf" style={{ color: '#FFF', fontSize: '1.2rem' }}></i> PDF
+                                                            </button>
+                                                        </div>
+                                                    )}
+                                                </div>
 
-                                                                    <td className="order-id">
-                                                                        {((page - 1) * limit) + index + 1}
-                                                                    </td>
+                                                <div className="order-table-container table-responsive text-center">
+                                                    <table className="table table-order text-left">
+                                                        <thead>
+                                                            <tr>
+                                                                <th className="order-id">Sr No.</th>
+                                                                <th className="order-id">{t("order")}</th>
+                                                                <th className="order-date">{t("date")}</th>
+                                                                <th className="order-status">{t("status")}</th>
+                                                                <th className="order-price">{t("total")}</th>
+                                                                <th className="order-action">{t("actions")}</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {orders.length > 0 ? (
+                                                                orders.map((order, index) => (
+                                                                    <tr key={order.secret_order_id}>
+
+                                                                        <td className="order-id">
+                                                                            {((page - 1) * limit) + index + 1}
+                                                                        </td>
 
 
-                                                                    <td className="order-id" style={{ fontWeight: "bold" }}>
-                                                                        <NavLink
-                                                                            to={`/MyAccount/Orders/${order.secret_order_id}`}
-                                                                            className={`nav-link`}
-                                                                            onClick={saveScrollPosition}
-                                                                        >
-                                                                            {order.secret_order_id}
-                                                                        </NavLink>
-                                                                    </td>
-                                                                    <td className="order-date text-dark" style={{ fontWeight: "bold" }}>{dayjs(order.business_order_date).format("DD-MM-YYYY")}</td>
+                                                                        <td className="order-id" style={{ fontWeight: "bold" }}>
+                                                                            <NavLink
+                                                                                to={`/MyAccount/Orders/${order.secret_order_id}`}
+                                                                                className={`nav-link`}
+                                                                                onClick={saveScrollPosition}
+                                                                            >
+                                                                                {order.secret_order_id}
+                                                                            </NavLink>
+                                                                        </td>
+                                                                        <td className="order-date text-dark" style={{ fontWeight: "bold" }}>{dayjs(order.business_order_date).format("DD-MM-YYYY")}</td>
 
-                                                                    <td className="order-status">
-                                                                        {(() => {
-                                                                            const status = GetOrderStatus(order.business_order_status);
+                                                                        <td className="order-status">
+                                                                            {(() => {
+                                                                                const status = GetOrderStatus(order.business_order_status);
 
-                                                                            return (
-                                                                                <span className={`${status.class} text-white`}>
-                                                                                    {status.label}
-                                                                                </span>
-                                                                            );
-                                                                        })()}
-                                                                    </td>
+                                                                                return (
+                                                                                    <span className={`${status.class} text-white`}>
+                                                                                        {status.label}
+                                                                                    </span>
+                                                                                );
+                                                                            })()}
+                                                                        </td>
 
-                                                                    {
-                                                                        order?.business_order_status === 7 ?
-                                                                            <td className="text-success" style={{ fontWeight: "bold" }}>
-                                                                                <span>Order Fully Returned</span>
-                                                                            </td>
-                                                                            : order?.business_order_status === 6 ?
-                                                                                <td className="text-danger" style={{ fontWeight: "bold" }}>
-                                                                                    <span>Order Cancelled</span>
-                                                                                </td> :
-                                                                                <td className="text-dark" style={{ fontWeight: "bold" }}>
-                                                                                    {
-                                                                                        isBlackFridayOrder(order?.business_order_date)
-                                                                                            ? `${Number(calculateOrderAmount(
-                                                                                                order?.business_order_sub_total,
-                                                                                                order?.business_order_additional_discount_percentage
-                                                                                            ).grandTotal || 0).toFixed(2)} ${Config.currency}`
-                                                                                            : order?.display_business_order_grand_total
-                                                                                    }
+                                                                        {
+                                                                            order?.business_order_status === 7 ?
+                                                                                <td className="text-success" style={{ fontWeight: "bold" }}>
+                                                                                    <span>Order Fully Returned</span>
                                                                                 </td>
-                                                                    }
+                                                                                : order?.business_order_status === 6 ?
+                                                                                    <td className="text-danger" style={{ fontWeight: "bold" }}>
+                                                                                        <span>Order Cancelled</span>
+                                                                                    </td> :
+                                                                                    <td className="text-dark" style={{ fontWeight: "bold" }}>
+                                                                                        {
+                                                                                            isBlackFridayOrder(order?.business_order_date)
+                                                                                                ? `${Number(calculateOrderAmount(
+                                                                                                    order?.business_order_sub_total,
+                                                                                                    order?.business_order_additional_discount_percentage
+                                                                                                ).grandTotal || 0).toFixed(2)} ${Config.currency}`
+                                                                                                : order?.display_business_order_grand_total
+                                                                                        }
+                                                                                    </td>
+                                                                        }
 
-                                                                    <td className="order-action">
-                                                                        <NavLink to={`/MyAccount/Orders/${order.secret_order_id}`} className={`nav-link`}>
-                                                                            <button
-                                                                                type="button"
-                                                                                className="btn btn-primary btn-sm"
-                                                                                style={{ padding: '0.2em 0.5em', fontSize: '1.1rem' }}>
-                                                                                <i className="fa fa-info"></i> {t("details")}
-                                                                            </button>
-                                                                        </NavLink>
+                                                                        <td className="order-action">
+                                                                            <NavLink to={`/MyAccount/Orders/${order.secret_order_id}`} className={`nav-link`}>
+                                                                                <button
+                                                                                    type="button"
+                                                                                    className="btn btn-primary btn-sm"
+                                                                                    style={{ padding: '0.2em 0.5em', fontSize: '1.1rem' }}>
+                                                                                    <i className="fa fa-info"></i> {t("details")}
+                                                                                </button>
+                                                                            </NavLink>
+                                                                        </td>
+                                                                    </tr>
+                                                                ))
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="text-center p-0" colSpan={5}>
+                                                                        <p className="mb-5 mt-5">{t("no_order_yet_made")}</p>
                                                                     </td>
                                                                 </tr>
-                                                            ))
-                                                        ) : (
+                                                            )}
+                                                        </tbody>
+                                                        <tfoot>
                                                             <tr>
-                                                                <td className="text-center p-0" colSpan={5}>
-                                                                    <p className="mb-5 mt-5">{t("no_order_yet_made")}</p>
-                                                                </td>
-                                                            </tr>
-                                                        )}
-                                                    </tbody>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <td colSpan={9}>
+                                                                <td colSpan={9}>
 
-                                                                <div className="d-flex justify-content-end align-items-center flex-wrap gap-2">
+                                                                    <div className="d-flex justify-content-end align-items-center flex-wrap gap-2">
 
-                                                                    {/* Show entries info */}
-                                                                    <div className="show-entries">
-                                                                        Showing{" "}
-                                                                        {total_records === 0 ? 0 : (page - 1) * limit + 1}{" "}
-                                                                        to{" "}
-                                                                        {Math.min(page * limit, total_records)}{" "}
-                                                                        of {total_records} entries
-                                                                    </div>
-
-
-                                                                    {/* Right side controls */}
-                                                                    <div className="d-flex align-items-center gap-3">
-
-                                                                        {/* Pagination */}
-                                                                        <nav>
-                                                                            <ul className="custom-pagination mb-0">
-                                                                                <li
-                                                                                    className={`page-btn ${page === 1 ? "disabled" : ""}`}
-                                                                                    onClick={() => page > 1 && handlePageChange(1)}
-                                                                                >
-                                                                                    &laquo;
-                                                                                </li>
-
-                                                                                {/* Previous */}
-                                                                                <li
-                                                                                    className={`page-btn ${page === 1 ? "disabled" : ""}`}
-                                                                                    onClick={() => page > 1 && handlePageChange(page - 1)}
-                                                                                >
-                                                                                    &lt;
-                                                                                </li>
-
-                                                                                {/* Pages */}
-                                                                                {getPageNumbers().map((p, index) => (
-                                                                                    p === "..." ? (
-                                                                                        <li key={`dots-${index}`} className="page-btn dots">...</li>
-                                                                                    ) : (
-                                                                                        <li
-                                                                                            key={p}
-                                                                                            className={`page-btn ${p === page ? "active" : ""}`}
-                                                                                            onClick={() => handlePageChange(p)}
-                                                                                        >
-                                                                                            {p}
-                                                                                        </li>
-                                                                                    )
-                                                                                ))}
-
-                                                                                {/* Next */}
-                                                                                <li
-                                                                                    className={`page-btn ${page === total_pages ? "disabled" : ""}`}
-                                                                                    onClick={() => page < total_pages && handlePageChange(page + 1)}
-                                                                                >
-                                                                                    &gt;
-                                                                                </li>
-
-                                                                                <li
-                                                                                    className={`page-btn ${page === total_pages ? "disabled" : ""}`}
-                                                                                    onClick={() => page < total_pages && handlePageChange(total_pages)}
-                                                                                >
-                                                                                    &raquo;
-                                                                                </li>
-
-                                                                            </ul>
-                                                                        </nav>
-
-                                                                        <div className="d-flex align-items-center" style={{ marginLeft: "10px" }}>
-                                                                            <select
-                                                                                className="form-control form-control-sm"
-                                                                                value={limit}
-                                                                                onChange={handleLimitChange}
-                                                                            >
-                                                                                <option value={20}>20</option>
-                                                                                <option value={50}>50</option>
-                                                                                <option value={100}>100</option>
-                                                                                <option value={150}>150</option>
-                                                                                <option value={200}>200</option>
-                                                                                <option value={250}>250</option>
-                                                                            </select>
+                                                                        {/* Show entries info */}
+                                                                        <div className="show-entries">
+                                                                            Showing{" "}
+                                                                            {total_records === 0 ? 0 : (page - 1) * limit + 1}{" "}
+                                                                            to{" "}
+                                                                            {Math.min(page * limit, total_records)}{" "}
+                                                                            of {total_records} entries
                                                                         </div>
 
+
+                                                                        {/* Right side controls */}
+                                                                        <div className="d-flex align-items-center gap-3">
+
+                                                                            {/* Pagination */}
+                                                                            <nav>
+                                                                                <ul className="custom-pagination mb-0">
+                                                                                    <li
+                                                                                        className={`page-btn ${page === 1 ? "disabled" : ""}`}
+                                                                                        onClick={() => page > 1 && handlePageChange(1)}
+                                                                                    >
+                                                                                        &laquo;
+                                                                                    </li>
+
+                                                                                    {/* Previous */}
+                                                                                    <li
+                                                                                        className={`page-btn ${page === 1 ? "disabled" : ""}`}
+                                                                                        onClick={() => page > 1 && handlePageChange(page - 1)}
+                                                                                    >
+                                                                                        &lt;
+                                                                                    </li>
+
+                                                                                    {/* Pages */}
+                                                                                    {getPageNumbers().map((p, index) => (
+                                                                                        p === "..." ? (
+                                                                                            <li key={`dots-${index}`} className="page-btn dots">...</li>
+                                                                                        ) : (
+                                                                                            <li
+                                                                                                key={p}
+                                                                                                className={`page-btn ${p === page ? "active" : ""}`}
+                                                                                                onClick={() => handlePageChange(p)}
+                                                                                            >
+                                                                                                {p}
+                                                                                            </li>
+                                                                                        )
+                                                                                    ))}
+
+                                                                                    {/* Next */}
+                                                                                    <li
+                                                                                        className={`page-btn ${page === total_pages ? "disabled" : ""}`}
+                                                                                        onClick={() => page < total_pages && handlePageChange(page + 1)}
+                                                                                    >
+                                                                                        &gt;
+                                                                                    </li>
+
+                                                                                    <li
+                                                                                        className={`page-btn ${page === total_pages ? "disabled" : ""}`}
+                                                                                        onClick={() => page < total_pages && handlePageChange(total_pages)}
+                                                                                    >
+                                                                                        &raquo;
+                                                                                    </li>
+
+                                                                                </ul>
+                                                                            </nav>
+
+                                                                            <div className="d-flex align-items-center" style={{ marginLeft: "10px" }}>
+                                                                                <select
+                                                                                    className="form-control form-control-sm"
+                                                                                    value={limit}
+                                                                                    onChange={handleLimitChange}
+                                                                                >
+                                                                                    <option value={20}>20</option>
+                                                                                    <option value={50}>50</option>
+                                                                                    <option value={100}>100</option>
+                                                                                    <option value={150}>150</option>
+                                                                                    <option value={200}>200</option>
+                                                                                    <option value={250}>250</option>
+                                                                                </select>
+                                                                            </div>
+
+                                                                        </div>
                                                                     </div>
-                                                                </div>
 
 
-                                                            </td>
-                                                        </tr>
-                                                    </tfoot>
-                                                </table>
+                                                                </td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </main>
             }

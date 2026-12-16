@@ -809,10 +809,11 @@ const BannerSlider = ({
     // =========================================
 
     const CustomControl = ({ children, ...props }) => {
+
         const controlIcons = {
             "1": "fas fa-car",
             "2": "fas fa-car-side",
-            "3": "far fa-calendar-alt",
+            "3": "fas fa-cogs",
         };
 
         return (

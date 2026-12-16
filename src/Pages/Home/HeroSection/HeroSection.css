@@ -103,7 +103,6 @@
 
 /* =========================================
    DASHBOARD STATISTICS
-   Relative to complete background image
 ========================================= */
 
 .hero-stats {
@@ -145,6 +144,8 @@
 
   transform: translateX(-50%);
   box-sizing: border-box;
+
+  pointer-events: auto;
 }
 
 /* Cart Icon */
@@ -187,6 +188,8 @@
 
   color: var(--hero-red);
   text-align: center;
+
+  cursor: pointer;
 }
 
 .hero-stat-item p {
@@ -202,6 +205,33 @@
   text-align: center;
 
   white-space: nowrap;
+  cursor: pointer;
+}
+
+/* =========================================
+   HOVER SCALE ANIMATION
+========================================= */
+
+.hero-stat-text h2,
+.hero-stat-text p {
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+}
+
+/* Complete Statistic Hover */
+.hero-stat-item:hover .hero-stat-text h2,
+.hero-stat-item:hover .hero-stat-text p {
+  transform: scale(1.12);
+}
+
+/* Number Hover */
+.hero-stat-text h2:hover {
+  transform: scale(1.18);
+}
+
+/* Label Hover */
+.hero-stat-text p:hover {
+  transform: scale(1.12);
 }
 
 /* =========================================
@@ -345,5 +375,23 @@
     line-height: 1.15;
     margin-top: 2px;
     white-space: normal;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stat-text h2,
+  .hero-stat-text p {
+    transition: none;
+  }
+
+  .hero-stat-item:hover .hero-stat-text h2,
+  .hero-stat-item:hover .hero-stat-text p,
+  .hero-stat-text h2:hover,
+  .hero-stat-text p:hover {
+    transform: none;
   }
 }

@@ -72,6 +72,7 @@ import Batteries from "../Pages/SpareParts/CarBatteries/Batteries";
 import OilLubes from "../Pages/SpareParts/OilSale/OilLubes";
 import Wiper from "../Pages/SpareParts/Wiper";
 import useIsMobile from "../Helper/useIsMobile";
+import MultiPartSearch from "../Pages/SpareParts/MultiPartSearch";
 
 
 const ResponsiveRoute = ({ mobile, desktop, breakpoint = 991 }) => {
@@ -148,6 +149,7 @@ const routesAll = [
 
   { path: '/Spare-Parts/OEM/:slug', element: <CrossFitParts /> },
   { path: '/Spare-Parts/BulkPricing', element: <BulkPricing /> },
+  { path: '/Spare-Parts/MultiPartSearch', element: <MultiPartSearch /> },
   { path: '/Spare-Parts/SpecialOffers', element: <SpecialOffers /> },
   { path: '/Spare-Parts/ByDepartment/:STR_ID?/:STR_NODE_NAME?', element: <ByDepartment /> },
   { path: '/Spare-Parts/Catelog/:s_str_id?', element: <Catelog /> },

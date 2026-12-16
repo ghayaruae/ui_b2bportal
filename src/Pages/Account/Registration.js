@@ -153,7 +153,7 @@ const Registration = () => {
                     {
                         Config.country === "uae" ?
                             <source
-                                src="/assets/images/videos/login_page.mp4"
+                                src="/assets/images/videos/login_section.mp4"
                                 type="video/mp4"
                             />
                             : Config.country === "ksa" ?

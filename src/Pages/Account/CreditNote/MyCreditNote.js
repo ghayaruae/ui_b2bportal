@@ -182,177 +182,180 @@ const MyCreditNote = () => {
                     <main style={{ marginTop: '-10px' }}>
                         <PageTitle primary={"My Account"} title={"Credit Note"} />
 
+                        <div className="main-container">
 
-                        <div className="container-fluid mt-2">
-                            <h3 className={`account-sub-title d-none d-md-block mb-0`}>
-                                <i className="sicon-credit-card align-middle mr-3" />
-                                Credit Note
-                            </h3>
+                            <div className="container-fluid mt-2">
+                                <h3 className={`account-sub-title d-none d-md-block mb-0`}>
+                                    <i className="sicon-credit-card align-middle mr-3" />
+                                    Credit Note
+                                </h3>
 
 
-                            <div className="order-table-container table-responsive text-center mt-2">
-                                <table className="table table-order text-left">
-                                    <thead>
-                                        <tr>
-                                            <th>Sr No.</th>
-                                            <th>Order Id</th>
-                                            <th>Voucher ID</th>
-                                            <th>Date</th>
-                                            <th>Type</th>
-                                            <th>Amount</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {creditNotes?.length > 0 ? (
-                                            creditNotes.map((item, index) => (
-                                                <tr key={item.voucher_id}>
-
-                                                    {/* Sr No */}
-                                                    <td>
-                                                        {((page - 1) * limit) + index + 1}
-                                                    </td>
-
-                                                    {/* Voucher ID */}
-                                                    <td className='text-primary' style={{ fontWeight: "bold" }}>
-                                                        {item.secret_order_id}
-                                                    </td>
-
-                                                    {/* Voucher ID */}
-                                                    <td>
-                                                        {item.voucher_id}
-                                                    </td>
-
-                                                    {/* Date */}
-                                                    <td>
-                                                        {dayjs(item.voucher_date).format("DD-MM-YYYY")}
-                                                    </td>
-
-                                                    {/* Status */}
-                                                    <td className="text-success" style={{ fontWeight: "bold" }}>
-                                                        Credit Note
-                                                    </td>
-
-                                                    {/* Amount */}
-                                                    <td>
-                                                        {item.amount} AED
-                                                    </td>
-
-                                                    {/* Action */}
-                                                    <td>
-                                                        <button
-                                                            className="btn btn-primary btn-sm"
-                                                            onClick={() => {
-                                                                navigate(`/MyAccount/PreviewCreditNote/${item?.voucher_id}`)
-                                                                saveScrollPosition();
-                                                            }}
-                                                        >
-                                                            <i className="fa fa-eye"></i> View
-                                                        </button>
-                                                    </td>
-
-                                                </tr>
-                                            ))
-                                        ) : (
+                                <div className="order-table-container table-responsive text-center mt-2">
+                                    <table className="table table-order text-left">
+                                        <thead>
                                             <tr>
-                                                <td colSpan={7} className="text-center">
-                                                    No Credit Notes Found
-                                                </td>
+                                                <th>Sr No.</th>
+                                                <th>Order Id</th>
+                                                <th>Voucher ID</th>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Amount</th>
+                                                <th>Action</th>
                                             </tr>
-                                        )}
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colSpan={9}>
+                                        </thead>
+                                        <tbody>
+                                            {creditNotes?.length > 0 ? (
+                                                creditNotes.map((item, index) => (
+                                                    <tr key={item.voucher_id}>
 
-                                                <div className="d-flex justify-content-end align-items-center flex-wrap gap-2">
+                                                        {/* Sr No */}
+                                                        <td>
+                                                            {((page - 1) * limit) + index + 1}
+                                                        </td>
 
-                                                    {/* Show entries info */}
-                                                    <div className="show-entries">
-                                                        Showing{" "}
-                                                        {total_records === 0 ? 0 : (page - 1) * limit + 1}{" "}
-                                                        to{" "}
-                                                        {Math.min(page * limit, total_records)}{" "}
-                                                        of {total_records} entries
-                                                    </div>
+                                                        {/* Voucher ID */}
+                                                        <td className='text-primary' style={{ fontWeight: "bold" }}>
+                                                            {item.secret_order_id}
+                                                        </td>
 
+                                                        {/* Voucher ID */}
+                                                        <td>
+                                                            {item.voucher_id}
+                                                        </td>
 
-                                                    {/* Right side controls */}
-                                                    <div className="d-flex align-items-center gap-3">
+                                                        {/* Date */}
+                                                        <td>
+                                                            {dayjs(item.voucher_date).format("DD-MM-YYYY")}
+                                                        </td>
 
-                                                        {/* Pagination */}
-                                                        <nav>
-                                                            <ul className="custom-pagination mb-0">
-                                                                <li
-                                                                    className={`page-btn ${page === 1 ? "disabled" : ""}`}
-                                                                    onClick={() => page > 1 && handlePageChange(1)}
-                                                                >
-                                                                    &laquo;
-                                                                </li>
+                                                        {/* Status */}
+                                                        <td className="text-success" style={{ fontWeight: "bold" }}>
+                                                            Credit Note
+                                                        </td>
 
-                                                                {/* Previous */}
-                                                                <li
-                                                                    className={`page-btn ${page === 1 ? "disabled" : ""}`}
-                                                                    onClick={() => page > 1 && handlePageChange(page - 1)}
-                                                                >
-                                                                    &lt;
-                                                                </li>
+                                                        {/* Amount */}
+                                                        <td>
+                                                            {item.amount} AED
+                                                        </td>
 
-                                                                {/* Pages */}
-                                                                {getPageNumbers().map((p, index) => (
-                                                                    p === "..." ? (
-                                                                        <li key={`dots-${index}`} className="page-btn dots">...</li>
-                                                                    ) : (
-                                                                        <li
-                                                                            key={p}
-                                                                            className={`page-btn ${p === page ? "active" : ""}`}
-                                                                            onClick={() => handlePageChange(p)}
-                                                                        >
-                                                                            {p}
-                                                                        </li>
-                                                                    )
-                                                                ))}
-
-                                                                {/* Next */}
-                                                                <li
-                                                                    className={`page-btn ${page === total_pages ? "disabled" : ""}`}
-                                                                    onClick={() => page < total_pages && handlePageChange(page + 1)}
-                                                                >
-                                                                    &gt;
-                                                                </li>
-
-                                                                <li
-                                                                    className={`page-btn ${page === total_pages ? "disabled" : ""}`}
-                                                                    onClick={() => page < total_pages && handlePageChange(total_pages)}
-                                                                >
-                                                                    &raquo;
-                                                                </li>
-
-                                                            </ul>
-                                                        </nav>
-
-                                                        <div className="d-flex align-items-center" style={{ marginLeft: "10px" }}>
-                                                            <select
-                                                                className="form-control form-control-sm"
-                                                                value={limit}
-                                                                onChange={handleLimitChange}
+                                                        {/* Action */}
+                                                        <td>
+                                                            <button
+                                                                className="btn btn-primary btn-sm"
+                                                                onClick={() => {
+                                                                    navigate(`/MyAccount/PreviewCreditNote/${item?.voucher_id}`)
+                                                                    saveScrollPosition();
+                                                                }}
                                                             >
-                                                                <option value={50}>50</option>
-                                                                <option value={100}>100</option>
-                                                                <option value={150}>150</option>
-                                                                <option value={200}>200</option>
-                                                                <option value={250}>250</option>
-                                                            </select>
+                                                                <i className="fa fa-eye"></i> View
+                                                            </button>
+                                                        </td>
+
+                                                    </tr>
+                                                ))
+                                            ) : (
+                                                <tr>
+                                                    <td colSpan={7} className="text-center">
+                                                        No Credit Notes Found
+                                                    </td>
+                                                </tr>
+                                            )}
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colSpan={9}>
+
+                                                    <div className="d-flex justify-content-end align-items-center flex-wrap gap-2">
+
+                                                        {/* Show entries info */}
+                                                        <div className="show-entries">
+                                                            Showing{" "}
+                                                            {total_records === 0 ? 0 : (page - 1) * limit + 1}{" "}
+                                                            to{" "}
+                                                            {Math.min(page * limit, total_records)}{" "}
+                                                            of {total_records} entries
                                                         </div>
 
+
+                                                        {/* Right side controls */}
+                                                        <div className="d-flex align-items-center gap-3">
+
+                                                            {/* Pagination */}
+                                                            <nav>
+                                                                <ul className="custom-pagination mb-0">
+                                                                    <li
+                                                                        className={`page-btn ${page === 1 ? "disabled" : ""}`}
+                                                                        onClick={() => page > 1 && handlePageChange(1)}
+                                                                    >
+                                                                        &laquo;
+                                                                    </li>
+
+                                                                    {/* Previous */}
+                                                                    <li
+                                                                        className={`page-btn ${page === 1 ? "disabled" : ""}`}
+                                                                        onClick={() => page > 1 && handlePageChange(page - 1)}
+                                                                    >
+                                                                        &lt;
+                                                                    </li>
+
+                                                                    {/* Pages */}
+                                                                    {getPageNumbers().map((p, index) => (
+                                                                        p === "..." ? (
+                                                                            <li key={`dots-${index}`} className="page-btn dots">...</li>
+                                                                        ) : (
+                                                                            <li
+                                                                                key={p}
+                                                                                className={`page-btn ${p === page ? "active" : ""}`}
+                                                                                onClick={() => handlePageChange(p)}
+                                                                            >
+                                                                                {p}
+                                                                            </li>
+                                                                        )
+                                                                    ))}
+
+                                                                    {/* Next */}
+                                                                    <li
+                                                                        className={`page-btn ${page === total_pages ? "disabled" : ""}`}
+                                                                        onClick={() => page < total_pages && handlePageChange(page + 1)}
+                                                                    >
+                                                                        &gt;
+                                                                    </li>
+
+                                                                    <li
+                                                                        className={`page-btn ${page === total_pages ? "disabled" : ""}`}
+                                                                        onClick={() => page < total_pages && handlePageChange(total_pages)}
+                                                                    >
+                                                                        &raquo;
+                                                                    </li>
+
+                                                                </ul>
+                                                            </nav>
+
+                                                            <div className="d-flex align-items-center" style={{ marginLeft: "10px" }}>
+                                                                <select
+                                                                    className="form-control form-control-sm"
+                                                                    value={limit}
+                                                                    onChange={handleLimitChange}
+                                                                >
+                                                                    <option value={50}>50</option>
+                                                                    <option value={100}>100</option>
+                                                                    <option value={150}>150</option>
+                                                                    <option value={200}>200</option>
+                                                                    <option value={250}>250</option>
+                                                                </select>
+                                                            </div>
+
+                                                        </div>
                                                     </div>
-                                                </div>
 
 
-                                            </td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
                             </div>
 
                         </div>

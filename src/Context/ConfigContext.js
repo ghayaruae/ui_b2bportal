@@ -200,12 +200,6 @@ export const ConfigProvider = ({ children }) => {
   const vat_amount = 5;
 
 
-
-  const [marqueeRows, setMarqueeRows] = useState(() => {
-    const data = localStorage.getItem("marqueeRows");
-    return data ? JSON.parse(data) : [];
-  });
-
   const setPaymentMethod = (value) => {
     setPaymentMethodState(value);
     localStorage.setItem('paymentMethod', value);
@@ -219,11 +213,6 @@ export const ConfigProvider = ({ children }) => {
   const setIsCartDropdownOpen = (status) => {
     setIsCartDropdownOpenState(status);
   }
-  const setMarqueeData = (data) => {
-    localStorage.setItem('marqueeRows', JSON.stringify(data));
-    setMarqueeRows(data);
-  }
-
   const [resizeState, setResizeState] = useState({
     isMobile: typeof window !== 'undefined' ? window.innerWidth <= 768 : false,
     loading: false,
@@ -603,7 +592,6 @@ const fetchDepartmentCategories = useCallback(async ({
     paymentMethod, setPaymentMethod,
     isCartDropdownOpen, setIsCartDropdownOpen,
     apiB2BURL,
-    marqueeRows, setMarqueeData,
     FavItemsQty, setFavItemsQty,
     FavItems, setFavItems,
 

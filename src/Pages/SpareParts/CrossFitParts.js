@@ -490,7 +490,7 @@ const CrossFitParts = () => {
       </div>
     ) :
       <div
-        className="header-bottom"
+        className="header-bottom main-container"
         style={{
           borderBottom: "1px solid rgb(226, 226, 226)",
           marginBottom: "10px",
@@ -503,7 +503,7 @@ const CrossFitParts = () => {
             className="main-nav w-100 mt-2"
             style={{ textAlign: dir === "rtl" ? "right" : "left" }}>
             <div className="row justify-content-center">
-              <div className="col-12 col-lg-3 mb-3 mb-lg-0">
+              <div className="col-12 col-lg-3 mt-3 mb-lg-0">
                 <UniCarSearch redirectURL={`/Spare-Parts/OEM/${PRODUCT_NAME}-${ART_NUMBER}`} />
               </div>
 

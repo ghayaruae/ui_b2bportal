@@ -2105,7 +2105,7 @@ const Wiper = () => {
                         position: "absolute",
                         right: 0,
                         top: "8px",
-                        marginRight: "-10px",
+                        // marginRight: "-10px",
                     }}
                     className="btn btn-outline-dark btn-sm"
                     onClick={() => next()}
@@ -2141,7 +2141,7 @@ const Wiper = () => {
                 <Carousel
                     arrows={false}
                     renderButtonGroupOutside={afmBrands.length > 9}
-                    customButtonGroup={<ButtonGroup />}
+                    customButtonGroup={afmBrands.length > 9 && <ButtonGroup />}
                     responsive={responsive}
                     swipeable
                     draggable

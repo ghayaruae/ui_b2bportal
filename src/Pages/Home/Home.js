@@ -14,8 +14,7 @@ import ShopByOEBrands from "./ShopByOEBrands";
 import { useContext, useEffect } from "react";
 import { ConfigContext } from "../../Context/ConfigContext";
 import UpcomingRedeemOffer from "./UpcomingRedeemOffer/UpcomingRedeemOffer";
-import { useParams, useLocation } from "react-router-dom";
-import HeroSection from "./HeroSection/HeroSection";
+import { useParams, useLocation } from "react-router-dom"
 import BannerSlider from "./Banners/BannerSlider";
 import DiscountBanner from "./DiscountBanners/DiscountBanner";
 

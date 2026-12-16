@@ -175,6 +175,62 @@ const OEPartDetails = () => {
     setSelectedQty(Math.max(step, currentQty - step));
   };
 
+  // const handleAddToCart = async (partInfo) => {
+  //   if (isAddingRef.current) return;
+
+  //   isAddingRef.current = true;
+  //   setAddToCartLoading(true);
+
+  //   try {
+  //     const url = window.location.href;
+
+  //     const prev_qty = await GetCartItemQty(partInfo?.ART_SEARCH_NUMBER);
+
+  //     const addQty = Number(selectQty);
+
+  //     if (Number(qty) >= addQty + prev_qty) {
+  //       const item = {
+  //         ART_ID: partInfo?.ART_ID,
+  //         ART_ARTICLE_NR: partInfo?.ART_SEARCH_NUMBER,
+  //         PRODUCT_GROUP_EN: partInfo?.ART_PRODUCT_NAME,
+  //         stock_price_mrp: partInfo?.stock_price_mrp,
+  //         ART_SUP_ID: 0,
+  //         ART_SUP_BRAND: partInfo?.stock_brand_name,
+  //         inventory_store_id: partInfo?.inventory_store_id,
+  //         stock_oe: partInfo?.stock_oe ?? 0,
+  //         VD_QTY: partInfo?.stock_available_qty,
+  //         VD_BG_PRICE: partInfo?.stock_bg_price,
+  //         VD_BB_PRICE: partInfo?.stock_bb_price
+  //       };
+
+  //       await AddToCart(
+  //         item,
+  //         addQty,
+  //         oeThumb,
+  //         url
+  //       );
+
+  //       setIsCartDropdownOpen(true);
+  //       window.scrollTo(0, 0);
+
+  //     } else {
+  //       toast.success(
+  //         <AddToCartNotifier
+  //           item_name={t("sorry_we_have_only", { value: qty })}
+  //           item_img={"https://api.carz7.com/public/placeholder_category.jpeg"}
+  //         />,
+  //         {}
+  //       );
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //   } finally {
+  //     setAddToCartLoading(false);
+  //     isAddingRef.current = false;
+  //   }
+  // };
+
+
   const handleAddToCart = async (partInfo) => {
     if (isAddingRef.current) return;
 
@@ -184,25 +240,58 @@ const OEPartDetails = () => {
     try {
       const url = window.location.href;
 
-      const prev_qty = await GetCartItemQty(partInfo?.ART_SEARCH_NUMBER);
+      const prev_qty = Number(
+        await GetCartItemQty(partInfo?.ART_SEARCH_NUMBER)
+      );
 
-      const addQty = Number(selectQty);
+      const stock = Number(partInfo?.stock_available_qty);
 
-      if (Number(qty) >= addQty + prev_qty) {
-        const item = {
-          ART_ID: partInfo?.ART_ID,
-          ART_ARTICLE_NR: partInfo?.ART_SEARCH_NUMBER,
-          PRODUCT_GROUP_EN: partInfo?.ART_PRODUCT_NAME,
-          stock_price_mrp: partInfo?.stock_price_mrp,
-          ART_SUP_ID: 0,
-          ART_SUP_BRAND: partInfo?.stock_brand_name,
-          inventory_store_id: partInfo?.inventory_store_id,
-          stock_oe: partInfo?.stock_oe ?? 0,
-          VD_QTY: partInfo?.stock_available_qty,
-          VD_BG_PRICE: partInfo?.stock_bg_price,
-          VD_BB_PRICE: partInfo?.stock_bb_price
-        };
+      if (!stock) {
+        toast.success(
+          <AddToCartNotifier
+            item_name={"We dont have stock for this part"}
+            item_img={""}
+          />
+        );
+        return;
+      }
 
+      // Get Stock Policy
+      const stockPolicy = await GetStockPolicyItem(
+        partInfo?.ART_SEARCH_NUMBER,
+        partInfo?.stock_oe,
+        partInfo?.stock_sup_id,
+        partInfo?.stock_brand_name
+      );
+
+      const minQty = Number(stockPolicy?.policy_min_qty || 1);
+
+      // Selected quantity
+      let addQty = Math.max(Number(selectQty), minQty);
+
+      // Remaining stock after cart quantity
+      const remainingStock = stock - prev_qty;
+
+      // If remaining stock is less than minimum quantity
+      if (remainingStock < minQty && remainingStock > 0) {
+        addQty = remainingStock;
+      }
+
+      const item = {
+        ART_ID: partInfo?.ART_ID,
+        ART_ARTICLE_NR: partInfo?.ART_SEARCH_NUMBER,
+        PRODUCT_GROUP_EN: partInfo?.ART_PRODUCT_NAME,
+        stock_price_mrp: partInfo?.stock_price_mrp,
+        ART_SUP_ID: 0,
+        ART_SUP_BRAND: partInfo?.stock_brand_name,
+        inventory_store_id: partInfo?.inventory_store_id,
+        stock_oe: partInfo?.stock_oe ?? 0,
+        VD_QTY: partInfo?.stock_available_qty,
+        VD_BG_PRICE: partInfo?.stock_bg_price,
+        VD_BB_PRICE: partInfo?.stock_bb_price
+      };
+
+      if (remainingStock >= addQty) {
         await AddToCart(
           item,
           addQty,
@@ -216,19 +305,23 @@ const OEPartDetails = () => {
       } else {
         toast.success(
           <AddToCartNotifier
-            item_name={t("sorry_we_have_only", { value: qty })}
+            item_name={t("sorry_we_have_only", {
+              value: stock
+            })}
             item_img={"https://api.carz7.com/public/placeholder_category.jpeg"}
           />,
           {}
         );
       }
+
     } catch (error) {
-      console.log(error);
+      console.log("handleAddToCart Error:", error);
     } finally {
       setAddToCartLoading(false);
       isAddingRef.current = false;
     }
   };
+
 
   const handleRemoveToFavorite = async () => {
     try {
@@ -341,35 +434,36 @@ const OEPartDetails = () => {
                 </Helmet>
 
 
+                <div className="main-container">
 
-                <div className="container-fluid">
-                  <nav aria-label="breadcrumb" className="breadcrumb-nav">
-                    <ol className="breadcrumb">
-                      <li className="breadcrumb-item">
-                        <NavLink to={'/'}>
-                          <i className="icon-home" />
-                        </NavLink>
-                      </li>
-                      <li className="breadcrumb-item">
-                        <NavLink to={`/Spare-Parts/Catelog`}>Catelog</NavLink>
-                      </li>
-                      {partInfo ? (
+                  <div className="container-fluid">
+                    <nav aria-label="breadcrumb" className="breadcrumb-nav">
+                      <ol className="breadcrumb">
                         <li className="breadcrumb-item">
-                          {partInfo.ART_PRODUCT_NAME}{" "}
+                          <NavLink to={'/'}>
+                            <i className="icon-home" />
+                          </NavLink>
                         </li>
-                      ) : (
                         <li className="breadcrumb-item">
-                          <NavLink to={() => { }}>...</NavLink>
+                          <NavLink to={`/Spare-Parts/Catelog`}>Catelog</NavLink>
                         </li>
-                      )}
-                    </ol>
+                        {partInfo ? (
+                          <li className="breadcrumb-item">
+                            {partInfo.ART_PRODUCT_NAME}{" "}
+                          </li>
+                        ) : (
+                          <li className="breadcrumb-item">
+                            <NavLink to={() => { }}>...</NavLink>
+                          </li>
+                        )}
+                      </ol>
 
 
-                  </nav>
+                    </nav>
 
-                  <CarInfoBox />
+                    <CarInfoBox />
 
-                  {/* {partInfo && InvalidCarMatchWithPartLoading === false && localStorage.getItem('car_info') && car_info && car_info[0] &&
+                    {/* {partInfo && InvalidCarMatchWithPartLoading === false && localStorage.getItem('car_info') && car_info && car_info[0] &&
                     <div>
                       {loading === false && InvalidCarMatchWithPart ?
                         <div className='pl-5 pr-5 pt-5 pb-3' style={{ backgroundColor: 'rgb(254, 245, 245)' }}>
@@ -386,121 +480,116 @@ const OEPartDetails = () => {
                     </div>
                   } */}
 
-                  <ToastContainer
-                    position="bottom-right"
-                    autoClose={5000}
-                    hideProgressBar
-                    newestOnTop={false}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="light"
-                  />
+                    <ToastContainer
+                      position="bottom-right"
+                      autoClose={5000}
+                      hideProgressBar
+                      newestOnTop={false}
+                      closeOnClick
+                      rtl={false}
+                      pauseOnFocusLoss
+                      draggable
+                      pauseOnHover
+                      theme="light"
+                    />
 
 
 
 
-                  <div className="product-single-container product-single-default">
-                    <div className="cart-message d-none">
-                      <strong className="single-cart-notice">
+                    <div className="product-single-container product-single-default">
+                      <div className="cart-message d-none">
+                        <strong className="single-cart-notice">
 
-                      </strong>
-                      <span>has been added to your cart.</span>
-                    </div>
-                    <div className='row'>
-
-
-
-                      <div className='col-md-6'>
-                        <h3 className="product-title mb-2 mt-2"   >
-                          {partInfo && partInfo.stock_brand_name} {partInfo && partInfo.ART_ARTICLE_NR} {partInfo && partInfo.ART_PRODUCT_NAME}
-                        </h3>
+                        </strong>
+                        <span>has been added to your cart.</span>
                       </div>
+                      <div className='row'>
 
-                      <div className="col-md-6 mt-2 d-flex justify-content-start align-items-center">
-                        {policyMinQty > 1 && (
-                          <div style={{
-                            backgroundColor: '#E3F2FD',
-                            padding: '8px 16px',
-                            borderRadius: '6px',
-                            border: '1px solid #64B5F6',
-                            borderLeft: '5px solid #1976D2',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '10px',
-                            maxWidth: '100%'
-                          }}>
-                            <i className="fas fa-info-circle" style={{ color: '#1976D2', fontSize: '18px' }}></i>
-                            <span style={{
-                              color: '#0D47A1',
-                              fontSize: '13px',
-                              fontWeight: '500',
-                              whiteSpace: 'normal'
+
+
+                        <div className='col-md-6'>
+                          <h3 className="product-title mb-2 mt-2"   >
+                            {partInfo && partInfo.stock_brand_name} {partInfo && partInfo.ART_ARTICLE_NR} {partInfo && partInfo.ART_PRODUCT_NAME}
+                          </h3>
+                        </div>
+
+                        <div className="col-md-6 mt-2 d-flex justify-content-start align-items-center">
+                          {policyMinQty > 1 && (
+                            <div style={{
+                              backgroundColor: '#E3F2FD',
+                              padding: '8px 16px',
+                              borderRadius: '6px',
+                              border: '1px solid #64B5F6',
+                              borderLeft: '5px solid #1976D2',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '10px',
+                              maxWidth: '100%'
                             }}>
-                              This product can only be ordered in multiples of <strong
-                                style={{
-                                  fontSize: '18px',
-                                  color: '#1565C0',
-                                  borderRadius: '4px'
-                                }}>{policyMinQty}</strong>
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                              <i className="fas fa-info-circle" style={{ color: '#1976D2', fontSize: '18px' }}></i>
+                              <span style={{
+                                color: '#0D47A1',
+                                fontSize: '13px',
+                                fontWeight: '500',
+                                whiteSpace: 'normal'
+                              }}>
+                                This product can only be ordered in multiples of <strong
+                                  style={{
+                                    fontSize: '18px',
+                                    color: '#1565C0',
+                                    borderRadius: '4px'
+                                  }}>{policyMinQty}</strong>
+                              </span>
+                            </div>
+                          )}
+                        </div>
 
-                      <div className='col-md-12 mt-1'>
-                        <div className="ratings-container">
-                          {partInfo && <span className="mt-1 ml2 mr-2">{t('article_number', { value: partInfo.ART_ARTICLE_NR })}</span>}
+                        <div className='col-md-12 mt-1'>
+                          <div className="ratings-container">
+                            {partInfo && <span className="mt-1 ml2 mr-2">{t('article_number', { value: partInfo.ART_ARTICLE_NR })}</span>}
 
-                          <NavLink
-                            to="#"
-                            className="rating-link"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              const reviewsSection = document.getElementById('reviews-section');
-                              if (reviewsSection) {
-                                reviewsSection.scrollIntoView({ behavior: 'smooth' });
+                            <NavLink
+                              to="#"
+                              className="rating-link"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                const reviewsSection = document.getElementById('reviews-section');
+                                if (reviewsSection) {
+                                  reviewsSection.scrollIntoView({ behavior: 'smooth' });
+                                }
+                              }}
+                            >
+                              {roundedRating > 0
+                                ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating)
+                                : '☆☆☆☆☆'
                               }
-                            }}
-                          >
-                            {roundedRating > 0
-                              ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating)
-                              : '☆☆☆☆☆'
-                            }
 
-                            ({totalReviews} Reviews)
-                          </NavLink>
+                              ({totalReviews} Reviews)
+                            </NavLink>
 
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className="row">
-                      <div className="col-lg-5 col-md-6 product-single-gallery">
-                        {partInfo && <OEPartImages PART_NUMBER={partInfo.ART_SEARCH_NUMBER} setOEThumb={setOEThumb} />}
-                      </div>
+                      <div className="row">
+                        <div className="col-lg-5 col-md-6 product-single-gallery">
+                          {partInfo && <OEPartImages PART_NUMBER={partInfo.ART_SEARCH_NUMBER} setOEThumb={setOEThumb} />}
+                        </div>
 
-                      {/* End .product-single-gallery */}
-                      <div className="col-lg-3 col-md-6 product-single-details">
-                        {/* End .price-box */}
-                        <div className="product-desc ml-0">
-                          <div
-                            className="tab-pane fade show active"
-                            id="product-desc-content"
-                            role="tabpanel"
-                            aria-labelledby="product-tab-desc"
-                          >
+                        {/* End .product-single-gallery */}
+                        <div className="col-lg-3 col-md-6 product-single-details">
+                          {/* End .price-box */}
+                          <div className="product-desc ml-0">
+                            <div
+                              className="tab-pane fade show active"
+                              id="product-desc-content"
+                              role="tabpanel"
+                              aria-labelledby="product-tab-desc"
+                            >
 
-
-                            {/* <div className="product-desc-content">
-
-
-                              {
-                                (Array.isArray(partInfo) ? partInfo : [partInfo])
+                              <div className="product-desc-content">
+                                {(Array.isArray(partInfo) ? partInfo : [partInfo])
                                   .filter(Boolean)
                                   .map((part, index) => {
-
                                     let articleCriteria = [];
 
                                     try {
@@ -515,77 +604,127 @@ const OEPartDetails = () => {
                                       console.log("ARTICLE_CRITERIA_JSON Parse Error:", err);
                                     }
 
+                                    const specialParts = [
+                                      "64193NLHCB",
+                                      "64210NLHCB",
+                                      "64211CBNHCB",
+                                    ];
+
+                                    const isSpecialPart = specialParts.includes(
+                                      part?.ART_SEARCH_NUMBER
+                                    );
+
+                                    // Group criteria with the same name
+                                    const groupedCriteria = [];
+
+                                    articleCriteria.forEach((criteria) => {
+                                      const criteriaName = criteria.criteria_en || "";
+                                      const criteriaValue = criteria.value_en ?? "";
+
+                                      const existing = groupedCriteria.find(
+                                        (item) =>
+                                          item.criteria_en.toLowerCase() ===
+                                          criteriaName.toLowerCase()
+                                      );
+
+                                      if (existing) {
+                                        existing.values.push(criteriaValue);
+                                      } else {
+                                        groupedCriteria.push({
+                                          criteria_en: criteriaName,
+                                          values: [criteriaValue],
+                                        });
+                                      }
+                                    });
+
                                     return (
                                       <div key={`info-spec-${index}`}>
-                                        <h5 style={{ fontSize: "18px", lineHeight: 0 }}>
+                                        <h5
+                                          style={{
+                                            fontSize: "18px",
+                                            marginBottom: "15px",
+                                          }}
+                                        >
                                           {t("specification")}
                                         </h5>
 
-                                        <table
-                                          className="table"
-                                          style={{
-                                            fontSize: "13px",
-                                            color: "#333",
-                                          }}
-                                        >
-                                          <tbody>
-                                            {articleCriteria
-                                              .slice(0, specLimit)
-                                              .map((criteria, indixSub) => (
-                                                <tr key={`info-tr-${indixSub}`}>
-                                                  <td style={{ padding: "5px" }}>
-                                                    <span
-                                                      style={{
-                                                        color:
-                                                          ["64193NLHCB", "64210NLHCB", "64211CBNHCB"].includes(
-                                                            part.ART_SEARCH_NUMBER
-                                                          ) &&
-                                                            criteria.criteria_en?.toLowerCase() === "quantity"
-                                                            ? "red"
-                                                            : "#333",
-                                                        fontWeight:
-                                                          ["64193NLHCB", "64210NLHCB", "64211CBNHCB"].includes(
-                                                            part.ART_SEARCH_NUMBER
-                                                          ) &&
-                                                            criteria.criteria_en?.toLowerCase() === "quantity"
-                                                            ? "600"
-                                                            : "400",
-                                                      }}
-                                                    >
-                                                      {criteria.criteria_en}
-                                                    </span>
-                                                  </td>
+                                        <div className="table-responsive">
+                                          <table
+                                            className="table"
+                                            dir={dir}
+                                            style={{
+                                              width: "100%",
+                                              tableLayout: "auto",
+                                              textAlign: dir === "rtl" ? "right" : "left",
+                                              fontSize: "13px",
+                                              color: "#333",
+                                              borderCollapse: "collapse",
+                                            }}
+                                          >
+                                            <tbody>
+                                              {groupedCriteria
+                                                .slice(0, specLimit)
+                                                .map((criteria, criteriaIndex) => {
+                                                  const isQuantity =
+                                                    criteria.criteria_en.toLowerCase() ===
+                                                    "quantity";
 
-                                                  <td style={{ padding: "5px" }}>
-                                                    <span
-                                                      style={{
-                                                        color:
-                                                          ["64193NLHCB", "64210NLHCB", "64211CBNHCB"].includes(
-                                                            part.ART_SEARCH_NUMBER
-                                                          ) &&
-                                                            criteria.criteria_en?.toLowerCase() === "quantity"
-                                                            ? "red"
-                                                            : "#333",
-                                                        fontWeight:
-                                                          ["64193NLHCB", "64210NLHCB", "64211CBNHCB"].includes(
-                                                            part.ART_SEARCH_NUMBER
-                                                          ) &&
-                                                            criteria.criteria_en?.toLowerCase() === "quantity"
-                                                            ? "600"
-                                                            : "400",
-                                                      }}
-                                                    >
-                                                      {criteria.value_en}
-                                                    </span>
-                                                  </td>
-                                                </tr>
-                                              ))}
-                                          </tbody>
-                                        </table>
+                                                  const shouldHighlight =
+                                                    isSpecialPart && isQuantity;
 
-                                        {articleCriteria.length > 10 && (
+                                                  return (
+                                                    <tr key={`info-tr-${index}-${criteriaIndex}`}>
+                                                      <td
+                                                        style={{
+                                                          width: "40%",
+                                                          padding: "8px 10px",
+                                                          verticalAlign: "top",
+                                                          borderBottom: "1px solid #ddd",
+                                                          overflowWrap: "anywhere",
+                                                          color: shouldHighlight ? "red" : "#333",
+                                                          fontWeight: shouldHighlight ? "600" : "400",
+                                                        }}
+                                                      >
+                                                        {criteria.criteria_en}
+                                                      </td>
+
+                                                      <td
+                                                        style={{
+                                                          width: "60%",
+                                                          padding: "0 10px",
+                                                          verticalAlign: "top",
+                                                          borderBottom: "1px solid #ddd",
+                                                          overflowWrap: "anywhere",
+                                                        }}
+                                                      >
+                                                        {criteria.values.map((value, valueIndex) => (
+                                                          <div
+                                                            key={`value-${index}-${criteriaIndex}-${valueIndex}`}
+                                                            style={{
+                                                              padding: "8px 0",
+                                                              borderBottom:
+                                                                valueIndex < criteria.values.length - 1
+                                                                  ? "1px solid #ddd"
+                                                                  : "none",
+                                                              color: shouldHighlight ? "red" : "#333",
+                                                              fontWeight: shouldHighlight ? "600" : "400",
+                                                            }}
+                                                          >
+                                                            {value || "-"}
+                                                          </div>
+                                                        ))}
+                                                      </td>
+                                                    </tr>
+                                                  );
+                                                })}
+                                            </tbody>
+                                          </table>
+                                        </div>
+
+                                        {groupedCriteria.length > 10 && (
                                           <center>
                                             <button
+                                              type="button"
                                               onClick={() =>
                                                 setSpecLimit(specLimit > 10 ? 10 : 200)
                                               }
@@ -597,461 +736,308 @@ const OEPartDetails = () => {
                                         )}
                                       </div>
                                     );
-                                  })
-                              }
-                            </div> */}
+                                  })}
+                              </div>
 
 
-                            <div className="product-desc-content">
-                              {(Array.isArray(partInfo) ? partInfo : [partInfo])
-                                .filter(Boolean)
-                                .map((part, index) => {
-                                  let articleCriteria = [];
 
-                                  try {
-                                    let parsed = part?.ARTICLE_CRITERIA_JSON;
-
-                                    while (typeof parsed === "string") {
-                                      parsed = JSON.parse(parsed);
-                                    }
-
-                                    articleCriteria = Array.isArray(parsed) ? parsed : [];
-                                  } catch (err) {
-                                    console.log("ARTICLE_CRITERIA_JSON Parse Error:", err);
-                                  }
-
-                                  const specialParts = [
-                                    "64193NLHCB",
-                                    "64210NLHCB",
-                                    "64211CBNHCB",
-                                  ];
-
-                                  const isSpecialPart = specialParts.includes(
-                                    part?.ART_SEARCH_NUMBER
-                                  );
-
-                                  // Group criteria with the same name
-                                  const groupedCriteria = [];
-
-                                  articleCriteria.forEach((criteria) => {
-                                    const criteriaName = criteria.criteria_en || "";
-                                    const criteriaValue = criteria.value_en ?? "";
-
-                                    const existing = groupedCriteria.find(
-                                      (item) =>
-                                        item.criteria_en.toLowerCase() ===
-                                        criteriaName.toLowerCase()
-                                    );
-
-                                    if (existing) {
-                                      existing.values.push(criteriaValue);
-                                    } else {
-                                      groupedCriteria.push({
-                                        criteria_en: criteriaName,
-                                        values: [criteriaValue],
-                                      });
-                                    }
-                                  });
-
-                                  return (
-                                    <div key={`info-spec-${index}`}>
-                                      <h5
-                                        style={{
-                                          fontSize: "18px",
-                                          marginBottom: "15px",
-                                        }}
-                                      >
-                                        {t("specification")}
-                                      </h5>
-
-                                      <div className="table-responsive">
-                                      <table
-                                        className="table"
-                                        dir={dir}
-                                        style={{
-                                          width: "100%",
-                                          tableLayout: "auto",
-                                          textAlign: dir === "rtl" ? "right" : "left",
-                                          fontSize: "13px",
-                                          color: "#333",
-                                          borderCollapse: "collapse",
-                                        }}
-                                      >
-                                        <tbody>
-                                          {groupedCriteria
-                                            .slice(0, specLimit)
-                                            .map((criteria, criteriaIndex) => {
-                                              const isQuantity =
-                                                criteria.criteria_en.toLowerCase() ===
-                                                "quantity";
-
-                                              const shouldHighlight =
-                                                isSpecialPart && isQuantity;
-
-                                              return (
-                                                <tr key={`info-tr-${index}-${criteriaIndex}`}>
-                                                  <td
-                                                    style={{
-                                                      width: "40%",
-                                                      padding: "8px 10px",
-                                                      verticalAlign: "top",
-                                                      borderBottom: "1px solid #ddd",
-                                                      overflowWrap: "anywhere",
-                                                      color: shouldHighlight ? "red" : "#333",
-                                                      fontWeight: shouldHighlight ? "600" : "400",
-                                                    }}
-                                                  >
-                                                    {criteria.criteria_en}
-                                                  </td>
-
-                                                  <td
-                                                    style={{
-                                                      width: "60%",
-                                                      padding: "0 10px",
-                                                      verticalAlign: "top",
-                                                      borderBottom: "1px solid #ddd",
-                                                      overflowWrap: "anywhere",
-                                                    }}
-                                                  >
-                                                    {criteria.values.map((value, valueIndex) => (
-                                                      <div
-                                                        key={`value-${index}-${criteriaIndex}-${valueIndex}`}
-                                                        style={{
-                                                          padding: "8px 0",
-                                                          borderBottom:
-                                                            valueIndex < criteria.values.length - 1
-                                                              ? "1px solid #ddd"
-                                                              : "none",
-                                                          color: shouldHighlight ? "red" : "#333",
-                                                          fontWeight: shouldHighlight ? "600" : "400",
-                                                        }}
-                                                      >
-                                                        {value || "-"}
-                                                      </div>
-                                                    ))}
-                                                  </td>
-                                                </tr>
-                                              );
-                                            })}
-                                        </tbody>
-                                      </table>
-                                      </div>
-
-                                      {groupedCriteria.length > 10 && (
-                                        <center>
-                                          <button
-                                            type="button"
-                                            onClick={() =>
-                                              setSpecLimit(specLimit > 10 ? 10 : 200)
-                                            }
-                                            className="btn btn-link"
-                                          >
-                                            {specLimit > 10 ? t("Less") : t("More")}
-                                          </button>
-                                        </center>
-                                      )}
-                                    </div>
-                                  );
-                                })}
+                              {/* End .product-desc-content */}
                             </div>
-
-
-
-                            {/* End .product-desc-content */}
                           </div>
-                        </div>
-                        {/* End .product-desc */}
-                        <ul className="single-info-list ml-2" >
-                          <li className="mr-5">
-                            {t('part_number')} : <strong>
-                              {partInfo && partInfo.ART_ARTICLE_NR}
-                            </strong>
-                          </li>
-                          <li>
-                            {t('category')} : <strong>
-                              <NavLink to={() => { }} className="product-category">
-                                {partInfo && partInfo.ART_PRODUCT_NAME}
-                              </NavLink>
-                            </strong>
-                          </li>
-                          {car_info && car_info[0] && car_info[0].ART_SUP_BRAND &&
+                          {/* End .product-desc */}
+                          <ul className="single-info-list ml-2" >
+                            <li className="mr-5">
+                              {t('part_number')} : <strong>
+                                {partInfo && partInfo.ART_ARTICLE_NR}
+                              </strong>
+                            </li>
                             <li>
-
-                              {t('brand')} : <strong>
+                              {t('category')} : <strong>
                                 <NavLink to={() => { }} className="product-category">
-                                  {car_info && car_info[0] && car_info[0].ART_SUP_BRAND && car_info[0].ART_SUP_BRAND}
+                                  {partInfo && partInfo.ART_PRODUCT_NAME}
                                 </NavLink>
                               </strong>
-                              ,
-                            </li>}
-                          <li> {t('condition')}:{" "} <strong> <NavLink to={() => { }} className="product-category"> {t('new')} </NavLink> </strong> </li>
+                            </li>
+                            {car_info && car_info[0] && car_info[0].ART_SUP_BRAND &&
+                              <li>
 
-                        </ul>
+                                {t('brand')} : <strong>
+                                  <NavLink to={() => { }} className="product-category">
+                                    {car_info && car_info[0] && car_info[0].ART_SUP_BRAND && car_info[0].ART_SUP_BRAND}
+                                  </NavLink>
+                                </strong>
+                                ,
+                              </li>}
+                            <li> {t('condition')}:{" "} <strong> <NavLink to={() => { }} className="product-category"> {t('new')} </NavLink> </strong> </li>
 
-                        {/* End .product-action */}
-                        <hr className="divider mb-0 mt-0" />
-                        <div className="product-single-share mb-3">
-                          <label className="sr-only">{t('share')}:</label>
-                          <div className="social-icons mr-2">
-                            <FacebookShareButton url={window.location.href}>
-                              <i className="social-icon  fab" target="_blank" title="Facebook" >
-                                <RiFacebookBoxLine />
-                              </i>
-                            </FacebookShareButton>
-                            <TwitterShareButton url={window.location.href}>
-                              <i className="social-icon  fab" target="_blank" title="Twitter" >
-                                <RiTwitterXFill />
-                              </i>
-                            </TwitterShareButton>
-                            <LinkedinShareButton url={window.location.href}>
-                              <i className="social-icon  fab" target="_blank" title="Linkedin" >
-                                <RiLinkedinBoxFill />
-                              </i>
-                            </LinkedinShareButton>
-                            <WhatsappShareButton url={window.location.href}>
-                              <i className="social-icon  fab" target="_blank" title="WhatsApp" >
-                                <RiWhatsappFill />
-                              </i>
-                            </WhatsappShareButton>
-                            <EmailShareButton url={window.location.href}>
-                              <i className="social-icon  fab" target="_blank" title="Mail" >
-                                <RiMailFill />
-                              </i>
-                            </EmailShareButton>
+                          </ul>
 
+                          {/* End .product-action */}
+                          <hr className="divider mb-0 mt-0" />
+                          <div className="product-single-share mb-3">
+                            <label className="sr-only">{t('share')}:</label>
+                            <div className="social-icons mr-2">
+                              <FacebookShareButton url={window.location.href}>
+                                <i className="social-icon  fab" target="_blank" title="Facebook" >
+                                  <RiFacebookBoxLine />
+                                </i>
+                              </FacebookShareButton>
+                              <TwitterShareButton url={window.location.href}>
+                                <i className="social-icon  fab" target="_blank" title="Twitter" >
+                                  <RiTwitterXFill />
+                                </i>
+                              </TwitterShareButton>
+                              <LinkedinShareButton url={window.location.href}>
+                                <i className="social-icon  fab" target="_blank" title="Linkedin" >
+                                  <RiLinkedinBoxFill />
+                                </i>
+                              </LinkedinShareButton>
+                              <WhatsappShareButton url={window.location.href}>
+                                <i className="social-icon  fab" target="_blank" title="WhatsApp" >
+                                  <RiWhatsappFill />
+                                </i>
+                              </WhatsappShareButton>
+                              <EmailShareButton url={window.location.href}>
+                                <i className="social-icon  fab" target="_blank" title="Mail" >
+                                  <RiMailFill />
+                                </i>
+                              </EmailShareButton>
+
+                            </div>
                           </div>
                         </div>
-                      </div>
 
 
-                      <div className='col-lg-4 col-md-6'>
-                        <div className="product-action">
-                          <div className='row'>
+                        <div className='col-lg-4 col-md-6'>
+                          <div className="product-action">
+                            <div className='row'>
 
 
 
 
-                            <div className='col-md-12 mb-2'>
+                              <div className='col-md-12 mb-2'>
 
-                              {/* IN STOCK */}
-                              {inStock && (
-                                <div style={{ marginBottom: '6px' }}>
-                                  <span style={{ color: '#007600' }}>
-                                    <i className="far fa-dot-circle"></i>
-                                  </span>
-                                  <span style={{ marginLeft: '6px', color: '#555' }}>
-                                    {t('in_stock')} (Item(s) Left : {qty})
-                                  </span>
-                                </div>
-                              )}
-
-                              {/* OUT OF STOCK */}
-                              {!inStock && (
-                                <h1 className='mt-4'>{t('out_of_stock')}</h1>
-                              )}
-
-                              {/* PRICE */}
-                              {inStock && (
-                                <div style={{ display: "flex", alignItems: "center" }}>
-                                  <div>
-                                    <span style={{
-                                      fontSize: "35px",
-                                      fontWeight: 600,
-                                      lineHeight: 1
-                                    }}>
-                                      {partInfo?.display_price}
+                                {/* IN STOCK */}
+                                {inStock && (
+                                  <div style={{ marginBottom: '6px' }}>
+                                    <span style={{ color: '#007600' }}>
+                                      <i className="far fa-dot-circle"></i>
+                                    </span>
+                                    <span style={{ marginLeft: '6px', color: '#555' }}>
+                                      {t('in_stock')} (Item(s) Left : {qty})
                                     </span>
                                   </div>
+                                )}
 
-                                  <div style={{ marginLeft: "10px", marginTop: "18px" }}>
-                                    {Number(beforePrice) > price && (
-                                      <span style={{ color: '#666', fontSize: '16px' }}>
-                                        Was:&nbsp;
-                                        <del style={{ fontWeight: 500 }}>
-                                          {Number(beforePrice).toFixed(2)} AED
-                                        </del>
-                                      </span>
-                                    )}
-                                  </div>
-                                </div>
-                              )}
+                                {/* OUT OF STOCK */}
+                                {!inStock && (
+                                  <h1 className='mt-4'>{t('out_of_stock')}</h1>
+                                )}
 
-                              {/* OFFER */}
-                              {inStock && (
-                                <div>
-                                  <span style={{ color: '#007600', fontWeight: 600 }}>
-                                    Offer price excl. 5% VAT,
-                                  </span>
-                                  {
-                                    (currency || "").toLowerCase() !== "usd" &&
-                                    <span style={{ marginLeft: '6px', color: '#B12704', fontWeight: 600 }}>
-                                      Free Delivery
-                                    </span>
-                                  }
-                                </div>
-                              )}
-
-                            </div>
-
-
-                            {
-                              hasPrice && qty > 0 &&
-                              <div className='col-md-12 mb-2' style={{ marginTop: "-12px" }}>
-                                {
-                                  partInfo && (currency || "").toLowerCase() !== "usd" && (
-                                    <DeliveryDaysComponent
-                                      stock_delivery_days={partInfo?.stock_delivery_days}
-                                      business_delivery_days={business_delivery_days}
-                                    />
-                                  )
-                                }
-                              </div>
-                            }
-
-                            {/* ================= QTY SELECT ================= */}
-                            {hasPrice && qty > 0 && (
-                              <div className="col-12 col-sm-5 col-xl-4">
-                                <table
-                                  className='table-bordered'
-                                  style={{ width: '100%', maxWidth: '110px' }}
-                                >
-                                  <tbody>
-                                    <tr>
-                                      <td
-                                        rowSpan={2}
-                                        style={{
-                                          verticalAlign: 'middle',
-                                          textAlign: 'center',
-                                          fontWeight: '500',
-                                          color: '#132530',
-                                          height: '50px'
-                                        }}
-                                      >
-                                        {selectQty}
-                                      </td>
-                                      <td
-                                        style={{ padding: 0, textAlign: 'center', fontSize: '12px', cursor: 'pointer' }}
-                                        onClick={() => incrementQty(partInfo)}
-                                      >
-                                        <i className='fas fa-chevron-up'></i>
-                                      </td>
-                                    </tr>
-                                    <tr>
-                                      <td
-                                        style={{ padding: 0, textAlign: 'center', fontSize: '12px', cursor: 'pointer' }}
-                                        onClick={() => decrementQty(partInfo)}
-                                      >
-                                        <i className='fas fa-chevron-down'></i>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </div>
-                            )}
-
-                            {/* ================= ADD TO CART ================= */}
-                            <div className="col-12 col-sm-7 col-xl-8">
-                              {hasPrice && qty > 0 && (
-                                <button
-                                  onClick={() => handleAddToCart(partInfo)}
-                                  className="btn btn-dark add-cart text-light"
-                                  style={{ width: '100%' }}
-                                  disabled={
-                                    addToCartLoading ||
-                                    isAddingRef.current
-                                  }
-                                >
-                                  <i className='fas fa-shopping-cart'></i> {t('add_to_cart')}
-                                </button>
-                              )}
-                            </div>
-
-
-                            {/* ================= WISHLIST ================= */}
-                            {
-                              hasPrice && qty > 0 &&
-                              <div
-                                className="col-12 mt-2 mb-2"
-                                style={{ cursor: 'pointer' }}
-                                onClick={() =>
-                                  isFavorite ? handleRemoveToFavorite() : handleAddToFavorite()
-                                }
-                              >
-                                <i
-                                  className={`isFavorite ${isFavorite ? 'fas' : 'far'} fa-heart favHeart ${isFavorite ? 'active' : ''}`}
-                                  style={{ fontSize: '18px' }}
-                                ></i>
-                                <span style={{ fontSize: '14px', fontWeight: 500, marginLeft: '6px' }}>
-                                  {t('add_to_wishlist')}
-                                </span>
-                              </div>
-                            }
-
-                            {price > 0 && hasPrice > 0 && currency.toLowerCase() !== "usd" &&
-                              (
-                                <div className="alert alert-danger" style={{ border: "1px dashed #f06548" }}>
-                                  <div className="d-flex align-items-center">
-
-                                    <lord-icon
-                                      src="https://cdn.lordicon.com/nkmsrxys.json"
-                                      trigger="loop"
-                                      style={{ width: "60px", height: "60px" }}
-                                      colors="primary:#cc000b,secondary:#0e1f2a"
-                                    />
-
+                                {/* PRICE */}
+                                {inStock && (
+                                  <div style={{ display: "flex", alignItems: "center" }}>
                                     <div>
-                                      <span style={{ color: "#000" }}>
-                                        Earn
-                                      </span>
-
-                                      <span className="ml-2 mr-2">
-                                        <b className='text-primary'>
-                                          {UseRewardsPoints(price) ?? 0} Points
-                                        </b>
-                                      </span>
-
-                                      <span style={{ color: "#000" }}>
-                                        On This Product
+                                      <span style={{
+                                        fontSize: "35px",
+                                        fontWeight: 600,
+                                        lineHeight: 1
+                                      }}>
+                                        {partInfo?.display_price}
                                       </span>
                                     </div>
 
+                                    <div style={{ marginLeft: "10px", marginTop: "18px" }}>
+                                      {Number(beforePrice) > price && (
+                                        <span style={{ color: '#666', fontSize: '16px' }}>
+                                          Was:&nbsp;
+                                          <del style={{ fontWeight: 500 }}>
+                                            {Number(beforePrice).toFixed(2)} AED
+                                          </del>
+                                        </span>
+                                      )}
+                                    </div>
                                   </div>
+                                )}
+
+                                {/* OFFER */}
+                                {inStock && (
+                                  <div>
+                                    <span style={{ color: '#007600', fontWeight: 600 }}>
+                                      Offer price excl. 5% VAT,
+                                    </span>
+                                    {
+                                      (currency || "").toLowerCase() !== "usd" &&
+                                      <span style={{ marginLeft: '6px', color: '#B12704', fontWeight: 600 }}>
+                                        Free Delivery
+                                      </span>
+                                    }
+                                  </div>
+                                )}
+
+                              </div>
+
+
+                              {
+                                hasPrice && qty > 0 &&
+                                <div className='col-md-12 mb-2' style={{ marginTop: "-12px" }}>
+                                  {
+                                    partInfo && (currency || "").toLowerCase() !== "usd" && (
+                                      <DeliveryDaysComponent
+                                        stock_delivery_days={partInfo?.stock_delivery_days}
+                                        business_delivery_days={business_delivery_days}
+                                      />
+                                    )
+                                  }
+                                </div>
+                              }
+
+                              {/* ================= QTY SELECT ================= */}
+                              {hasPrice && qty > 0 && (
+                                <div className="col-12 col-sm-5 col-xl-4">
+                                  <table
+                                    className='table-bordered'
+                                    style={{ width: '100%', maxWidth: '110px' }}
+                                  >
+                                    <tbody>
+                                      <tr>
+                                        <td
+                                          rowSpan={2}
+                                          style={{
+                                            verticalAlign: 'middle',
+                                            textAlign: 'center',
+                                            fontWeight: '500',
+                                            color: '#132530',
+                                            height: '50px'
+                                          }}
+                                        >
+                                          {selectQty}
+                                        </td>
+                                        <td
+                                          style={{ padding: 0, textAlign: 'center', fontSize: '12px', cursor: 'pointer' }}
+                                          onClick={() => incrementQty(partInfo)}
+                                        >
+                                          <i className='fas fa-chevron-up'></i>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <td
+                                          style={{ padding: 0, textAlign: 'center', fontSize: '12px', cursor: 'pointer' }}
+                                          onClick={() => decrementQty(partInfo)}
+                                        >
+                                          <i className='fas fa-chevron-down'></i>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
                                 </div>
                               )}
 
+                              {/* ================= ADD TO CART ================= */}
+                              <div className="col-12 col-sm-7 col-xl-8">
+                                {hasPrice && qty > 0 && (
+                                  <button
+                                    onClick={() => handleAddToCart(partInfo)}
+                                    className="btn btn-dark add-cart text-light"
+                                    style={{ width: '100%' }}
+                                    disabled={
+                                      addToCartLoading ||
+                                      isAddingRef.current
+                                    }
+                                  >
+                                    <i className='fas fa-shopping-cart'></i> {t('add_to_cart')}
+                                  </button>
+                                )}
+                              </div>
 
 
+                              {/* ================= WISHLIST ================= */}
+                              {
+                                hasPrice && qty > 0 &&
+                                <div
+                                  className="col-12 mt-2 mb-2"
+                                  style={{ cursor: 'pointer' }}
+                                  onClick={() =>
+                                    isFavorite ? handleRemoveToFavorite() : handleAddToFavorite()
+                                  }
+                                >
+                                  <i
+                                    className={`isFavorite ${isFavorite ? 'fas' : 'far'} fa-heart favHeart ${isFavorite ? 'active' : ''}`}
+                                    style={{ fontSize: '18px' }}
+                                  ></i>
+                                  <span style={{ fontSize: '14px', fontWeight: 500, marginLeft: '6px' }}>
+                                    {t('add_to_wishlist')}
+                                  </span>
+                                </div>
+                              }
+
+                              {price > 0 && hasPrice > 0 && currency.toLowerCase() !== "usd" &&
+                                (
+                                  <div className="alert alert-danger" style={{ border: "1px dashed #f06548" }}>
+                                    <div className="d-flex align-items-center">
+
+                                      <lord-icon
+                                        src="https://cdn.lordicon.com/nkmsrxys.json"
+                                        trigger="loop"
+                                        style={{ width: "60px", height: "60px" }}
+                                        colors="primary:#cc000b,secondary:#0e1f2a"
+                                      />
+
+                                      <div>
+                                        <span style={{ color: "#000" }}>
+                                          Earn
+                                        </span>
+
+                                        <span className="ml-2 mr-2">
+                                          <b className='text-primary'>
+                                            {UseRewardsPoints(price) ?? 0} Points
+                                          </b>
+                                        </span>
+
+                                        <span style={{ color: "#000" }}>
+                                          On This Product
+                                        </span>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                )}
+
+
+
+                            </div>
                           </div>
                         </div>
+
+
                       </div>
 
 
+                      {partInfo && <CompatibilityCars ART_ID={partInfo?.ART_ID} invalidPartMatch={invalidPartMatch} />}
+                      {partInfo && <OESimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
+                      {partInfo && <SimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
+
+
+                      <hr style={{ marginTop: 0, marginBottom: '10px' }} />
+                      <div id="reviews-section">
+                        {partInfo &&
+                          <Reviews title={t('have_you_ever_bought',
+                            { value: `${partInfo?.ART_SUP_BRAND} ${partInfo?.ART_ARTICLE_NR} ${partInfo?.ART_PRODUCT_NAME} ` })}
+                            partNumber={partInfo?.ART_SEARCH_NUMBER}
+                            reviews={reviewsData}
+                          />
+                        }
+                      </div>
+
+
+                      {partInfo && <GetPaymentMethods part={partInfo} />}
+                      {partInfo && <SimilarCharacteristics ART_ID={partInfo.ART_ID} part={partInfo} />}
+                      {/* {partInfo && <RecentViews />} */}
+
+
                     </div>
-
-
-                    {partInfo && <CompatibilityCars ART_ID={partInfo?.ART_ID} invalidPartMatch={invalidPartMatch} />}
-                    {partInfo && <OESimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
-                    {partInfo && <SimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
-
-
-                    <hr style={{ marginTop: 0, marginBottom: '10px' }} />
-                    <div id="reviews-section">
-                      {partInfo &&
-                        <Reviews title={t('have_you_ever_bought',
-                          { value: `${partInfo?.ART_SUP_BRAND} ${partInfo?.ART_ARTICLE_NR} ${partInfo?.ART_PRODUCT_NAME} ` })}
-                          partNumber={partInfo?.ART_SEARCH_NUMBER}
-                          reviews={reviewsData}
-                        />
-                      }
-                    </div>
-
-
-                    {partInfo && <GetPaymentMethods part={partInfo} />}
-                    {partInfo && <SimilarCharacteristics ART_ID={partInfo.ART_ID} part={partInfo} />}
-                    {/* {partInfo && <RecentViews />} */}
-
-
                   </div>
+
                 </div>
               </>
             }

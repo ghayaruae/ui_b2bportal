@@ -271,225 +271,176 @@ const CreditStatement = () => {
                     <style>
                         {printStyles}
                     </style>
+                    <div className="main-container">
 
-                    {/* ========================================= */}
-                    {/* PRINT / PDF BUTTONS */}
-                    {/* ========================================= */}
+                        <div className="credit-statement-container">
 
-                    <div
-                        className="container-fluid mb-3 no-print"
-                        style={{
-                            position: "absolute",
-                            display: "none",
-                        }}
-                    >
-                        <div className="d-flex justify-content-end gap-2">
+                            <div className="container-fluid py-4">
 
-                            <button
-                                onClick={
-                                    handlePrint
-                                }
-                                className="btn btn-light"
-                                style={{
-                                    width: "40px",
-                                    height: "40px",
-                                    padding: "0",
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    borderRadius: "4px",
-                                    marginRight: "8px",
-                                }}
-                                title="Print Statement"
-                            >
-                                <i className="fas fa-print"></i>
-                            </button>
+                                <div className="card shadow-sm">
 
-                            <button
-                                onClick={handleDownloadPDF}
-                                className="btn btn-light"
-                                style={{
-                                    width: "40px",
-                                    height: "40px",
-                                    padding: "0",
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    borderRadius: "4px",
-                                }}
-                                title="Download PDF"
-                            >
-                                <i className="fas fa-file-pdf text-danger"></i>
-                            </button>
+                                    {/* ================================= */}
+                                    {/* HEADER */}
+                                    {/* ================================= */}
 
-                        </div>
-                    </div>
+                                    <div className="card-header bg-white border-0">
 
-                    {/* ========================================= */}
-                    {/* CREDIT STATEMENT */}
-                    {/* ========================================= */}
+                                        <div className="row align-items-center">
 
-                    <div className="credit-statement-container">
+                                            <div className="col-md-6">
 
-                        <div className="container-fluid py-4">
+                                                <img
+                                                    src="/assets/images/Logo/logo_dark.png"
+                                                    alt="Company Logo"
+                                                    className="img-fluid"
+                                                    style={{
+                                                        maxWidth:
+                                                            "200px",
+                                                    }}
+                                                />
 
-                            <div className="card shadow-sm">
+                                            </div>
 
-                                {/* ================================= */}
-                                {/* HEADER */}
-                                {/* ================================= */}
+                                            <div className="col-md-6 text-end">
 
-                                <div className="card-header bg-white border-0">
-
-                                    <div className="row align-items-center">
-
-                                        <div className="col-md-6">
-
-                                            <img
-                                                src="/assets/images/Logo/logo_dark.png"
-                                                alt="Company Logo"
-                                                className="img-fluid"
-                                                style={{
-                                                    maxWidth:
-                                                        "200px",
-                                                }}
-                                            />
-
-                                        </div>
-
-                                        <div className="col-md-6 text-end">
-
-                                            <h4 className="mb-1 text-primary">
-                                                Credit Statement
-                                            </h4>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                {/* ================================= */}
-                                {/* SUMMARY */}
-                                {/* ================================= */}
-
-                                <div className="card-body border-bottom">
-
-                                    {/* BUSINESS INFO */}
-
-                                    <div className="col-md-12">
-
-                                        To,{" "}
-
-                                        <strong>
-                                            {
-                                                businessInfo?.business_name ||
-                                                "-"
-                                            }
-                                        </strong>
-
-                                        <br />
-
-                                        {
-                                            businessInfo?.business_email ||
-                                            "-"
-                                        }
-
-                                        <br />
-
-                                        {
-                                            businessInfo?.business_level_title ||
-                                            "-"
-                                        }
-
-                                    </div>
-
-                                    {/* SUMMARY CARDS */}
-
-                                    <div className="row mt-2">
-
-                                        {/* PAYMENT DUE DATE */}
-
-                                        <div className="col-md-4">
-
-                                            <div className="summary-box p-3">
-
-                                                <h6 className="text-muted mb-1">
-                                                    Payment due date
-                                                </h6>
-
-                                                <h4 className="mb-0 text-danger">
-
-                                                    {currentStatement
-                                                        ? formatDate(
-                                                            currentStatement.due_date
-                                                        )
-                                                        : "-"}
-
+                                                <h4 className="mb-1 text-primary">
+                                                    Credit Statement
                                                 </h4>
 
                                             </div>
 
                                         </div>
 
-                                        {/* AMOUNTS */}
+                                    </div>
 
-                                        <div className="col-md-8">
+                                    {/* ================================= */}
+                                    {/* SUMMARY */}
+                                    {/* ================================= */}
 
-                                            <div className="row">
+                                    <div className="card-body border-bottom">
 
-                                                {/* TOTAL STATEMENT DUE */}
+                                        {/* BUSINESS INFO */}
 
-                                                <div className="col-12 col-sm-6 col-md-4 mb-2">
 
-                                                    <div className="summary-box p-3">
-
-                                                        <h6 className="text-muted mb-1">
-                                                            Total Statement Due Amount
-                                                        </h6>
-
-                                                        <h4 className="mb-0 text-danger">
-                                                            {formatAmount(totalDueAmount)} {config.currency}
-
-                                                        </h4>
-
+                                        <div className="col-md-12">
+                                            <div className="business-credit-info" style={{ display: "flex", gap: "20px" }}>
+                                                <div className="business-details">
+                                                    <div>
+                                                        To, <strong>{businessInfo?.business_name || "-"}</strong>
                                                     </div>
+
+                                                    <div>{businessInfo?.business_email || "-"}</div>
+
+                                                    <div>{businessInfo?.business_level_title || "-"}</div>
+                                                </div>
+
+                                                <div className="credit-details">
+                                                    <div className="credit-row">
+                                                        <strong>Credit Balance :</strong>
+                                                        <span className="ml-2 text-primary" style={{ fontWeight: "bold" }}>
+                                                            {businessInfo?.business_credit_balance || 0} {Config.currency}
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="credit-row">
+                                                        <strong>Used Credit :</strong>
+                                                        <span className="ml-2 text-primary" style={{ fontWeight: "bold" }}>
+                                                            {businessInfo?.business_credit_used || 0} {Config.currency}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        {/* SUMMARY CARDS */}
+
+                                        <div className="row mt-2">
+
+                                            {/* PAYMENT DUE DATE */}
+
+                                            <div className="col-md-4">
+
+                                                <div className="summary-box p-3">
+
+                                                    <h6 className="text-muted mb-1">
+                                                        Payment due date
+                                                    </h6>
+
+                                                    <h4 className="mb-0 text-danger">
+
+                                                        {currentStatement
+                                                            ? formatDate(
+                                                                currentStatement.due_date
+                                                            )
+                                                            : "-"}
+
+                                                    </h4>
 
                                                 </div>
 
-                                                {/* CURRENT DUE */}
+                                            </div>
 
-                                                <div className="col-12 col-sm-6 col-md-4 mb-2">
+                                            {/* AMOUNTS */}
 
-                                                    <div className="summary-box p-3">
+                                            <div className="col-md-8">
 
-                                                        <h6 className="text-muted mb-1">
-                                                            Current Due Amount
-                                                        </h6>
+                                                <div className="row">
 
-                                                        <h4 className="mb-0 text-danger">
-                                                            {formatAmount(currentDue)} {config.currency}
+                                                    {/* TOTAL STATEMENT DUE */}
 
-                                                        </h4>
+                                                    <div className="col-12 col-sm-6 col-md-4 mb-2">
+
+                                                        <div className="summary-box p-3">
+
+                                                            <h6 className="text-muted mb-1">
+                                                                Total Statement Due Amount
+                                                            </h6>
+
+                                                            <h4 className="mb-0 text-danger">
+                                                                {formatAmount(totalDueAmount)} {config.currency}
+
+                                                            </h4>
+
+                                                        </div>
 
                                                     </div>
 
-                                                </div>
+                                                    {/* CURRENT DUE */}
 
-                                                {/* CREDIT LIMIT */}
+                                                    <div className="col-12 col-sm-6 col-md-4 mb-2">
 
-                                                <div className="col-12 col-sm-12 col-md-4 mb-2">
+                                                        <div className="summary-box p-3">
 
-                                                    <div className="summary-box p-3">
+                                                            <h6 className="text-muted mb-1">
+                                                                Current Due Amount
+                                                            </h6>
 
-                                                        <h6 className="text-muted mb-1">
-                                                            Credit Limit
-                                                        </h6>
+                                                            <h4 className="mb-0 text-danger">
+                                                                {formatAmount(currentDue)} {config.currency}
 
-                                                        <h4 className="mb-0 text-danger">
-                                                            {formatAmount(businessInfo?.business_credit_limit)} {config.currency}
+                                                            </h4>
 
-                                                        </h4>
+                                                        </div>
+
+                                                    </div>
+
+                                                    {/* CREDIT LIMIT */}
+
+                                                    <div className="col-12 col-sm-12 col-md-4 mb-2">
+
+                                                        <div className="summary-box p-3">
+
+                                                            <h6 className="text-muted mb-1">
+                                                                Credit Limit
+                                                            </h6>
+
+                                                            <h4 className="mb-0 text-danger">
+                                                                {formatAmount(businessInfo?.business_credit_limit)} {config.currency}
+
+                                                            </h4>
+
+                                                        </div>
 
                                                     </div>
 
@@ -501,114 +452,114 @@ const CreditStatement = () => {
 
                                     </div>
 
-                                </div>
+                                    {/* ================================= */}
+                                    {/* STATEMENTS TABLE */}
+                                    {/* ================================= */}
 
-                                {/* ================================= */}
-                                {/* STATEMENTS TABLE */}
-                                {/* ================================= */}
+                                    <div className="card-body">
 
-                                <div className="card-body">
+                                        <div className="table-responsive">
 
-                                    <div className="table-responsive">
+                                            <table className="table table-hover">
 
-                                        <table className="table table-hover">
+                                                <thead className="table-light">
 
-                                            <thead className="table-light">
+                                                    <tr>
 
-                                                <tr>
+                                                        <th>
+                                                            Date
+                                                        </th>
 
-                                                    <th>
-                                                        Date
-                                                    </th>
+                                                        <th>
+                                                            Statement No.
+                                                        </th>
 
-                                                    <th>
-                                                        Statement No.
-                                                    </th>
+                                                        <th className="text-end">
+                                                            Due Amount
+                                                        </th>
 
-                                                    <th className="text-end">
-                                                        Due Amount
-                                                    </th>
+                                                        <th className="text-end">
+                                                            Download
+                                                        </th>
 
-                                                    <th className="text-end">
-                                                        Download
-                                                    </th>
+                                                    </tr>
 
-                                                </tr>
+                                                </thead>
 
-                                            </thead>
+                                                <tbody>
 
-                                            <tbody>
+                                                    {statements?.length > 0 ? (
+                                                        statements.map((statement, index) => (
 
-                                                {statements?.length > 0 ? (
-                                                    statements.map((statement, index) => (
+                                                            <tr key={statement.business_credit_statement_id || index}>
 
-                                                        <tr key={statement.business_credit_statement_id || index}>
+                                                                <td>
+                                                                    {formatDate(statement.created_date)}
+                                                                </td>
 
-                                                            <td>
-                                                                {formatDate(statement.created_date)}
-                                                            </td>
+                                                                <td>
 
-                                                            <td>
+                                                                    <span className="badge bg-light text-dark">
 
-                                                                <span className="badge bg-light text-dark">
+                                                                        #{statement?.credit_statement_id}
 
-                                                                    #{statement?.credit_statement_id}
+                                                                    </span>
 
-                                                                </span>
+                                                                </td>
 
-                                                            </td>
+                                                                <td className="text-end">
 
-                                                            <td className="text-end">
+                                                                    <span className="fw-bold text-danger">
+                                                                        {formatAmount(statement.total_amount)} {Config.currency}
 
-                                                                <span className="fw-bold text-danger">
-                                                                    {formatAmount(statement.total_amount)} {Config.currency}
+                                                                    </span>
 
-                                                                </span>
+                                                                </td>
 
-                                                            </td>
+                                                                <td className="text-end">
 
-                                                            <td className="text-end">
+                                                                    {statement.credit_statement ? (
 
-                                                                {statement.credit_statement ? (
+                                                                        <a
+                                                                            target="_blank"
+                                                                            rel="noreferrer"
+                                                                            href={`${Config?.statement_api}/public/statements/${statement.credit_statement}`}
+                                                                            className="btn btn-link"
+                                                                        >
+                                                                            Download
+                                                                        </a>
 
-                                                                    <a
-                                                                        target="_blank"
-                                                                        rel="noreferrer"
-                                                                        href={`${Config?.statement_api}/public/statements/${statement.credit_statement}`}
-                                                                        className="btn btn-link"
-                                                                    >
-                                                                        Download
-                                                                    </a>
+                                                                    ) : (
+                                                                        "-"
+                                                                    )}
 
-                                                                ) : (
-                                                                    "-"
-                                                                )}
+                                                                </td>
 
+                                                            </tr>
+
+                                                        )
+                                                        )
+
+                                                    ) : (
+
+                                                        <tr>
+
+                                                            <td
+                                                                colSpan="4"
+                                                                className="text-center text-muted py-4"
+                                                            >
+                                                                No statements found
                                                             </td>
 
                                                         </tr>
 
-                                                    )
-                                                    )
+                                                    )}
 
-                                                ) : (
+                                                </tbody>
 
-                                                    <tr>
+                                            </table>
 
-                                                        <td
-                                                            colSpan="4"
-                                                            className="text-center text-muted py-4"
-                                                        >
-                                                            No statements found
-                                                        </td>
-
-                                                    </tr>
-
-                                                )}
-
-                                            </tbody>
-
-                                        </table>
+                                        </div>
 
                                     </div>
 

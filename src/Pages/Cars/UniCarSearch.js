@@ -834,7 +834,7 @@ const UniCarSearch = ({
     const controlIcons = {
       "1": isTruck ? "fas fa-truck" : "fas fa-car",
       "2": isTruck ? "fas fa-truck-moving" : "fas fa-car-side",
-      "3": "far fa-calendar-alt"
+      "3": "far fa-cogs"
     };
 
     return (

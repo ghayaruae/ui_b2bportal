@@ -628,294 +628,298 @@ const AddEditAddress = ({ address_id, countries, handleNavigationState, recall, 
   };
 
   return (
-    <div className="container-fluid">
+    <div className="main-container">
 
-      <div className="card mt-3">
-        <div className="card-header" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-          <button className="btn btn-link" onClick={() => handleNavigationState(-1)}>
-            <i className={`fas ${dir === 'rtl' ? 'fa-arrow-right' : 'fa-arrow-left'}`}></i> {" "} {t('back_to_address')}
-          </button>
-          <span style={{ marginLeft: '20px', fontWeight: 'bold' }}>
-            {address_id && address_id !== 0 ? t('edit_address') : t('add_new_address')}
-          </span>
-        </div>
-        <div className="card-body" style={{ textAlign: 'left' }}>
-          <div className="container-fluid">
-            <div className="row">
-              <div className="col-md-6">
-                <div className="form-group">
-                  <label>
-                    {t("first_name")} <span className="required">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    required
-                    name="firstName"
-                  />
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="form-group">
-                  <label>
-                    {t("last_name")} <span className="required">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    required
-                    name="lastName"
-                  />
-                </div>
-              </div>
+      <div className="container-fluid">
 
-            </div>
-            <div dir={dir}>
-              <div className="d-flex align-items-center p-3 p-md-5 mb-3"
-                style={{
-                  background: '#f8f9fa',
-                  border: '1px dashed #dee2e6',
-                  borderRadius: '8px'
-                }}>
-                <div className={dir === "rtl" ? "ml-3 ml-md-5" : "mr-3 mr-md-5"}>
-                  <i className="fas fa-map-marker-alt"
-                    style={{
-                      fontSize: '34px',
-                      color: '#cc000b'
-                    }}></i>
-                </div>
-                <div className={dir === "rtl" ? "ml-2" : "mr-2"} style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                  <h6 className="mb-1" style={{ fontWeight: 'bold', lineHeight: 0 }}>
-                    {t("pin_your_location")}
-                  </h6>
-                  <p className="mb-0" style={{ color: '#6c757d' }}>
-                    {t("drop_pin_or_search_address")}
-                  </p>
-                </div>
-              </div>
-
-              <LoadScript
-                googleMapsApiKey="AIzaSyCnDyGNIfJgUAA3evE-n805f1u16Doq6Qs"
-                libraries={['places', 'geocoder']}
-              >
-                <GoogleMap
-                  mapContainerStyle={mapContainerStyle}
-                  center={mapCenter}
-                  zoom={15}
-                  onClick={handleMapClick}
-                  region={business_country_code}
-                >
-                  <div style={searchBoxStyle}>
-                    <Autocomplete
+        <div className="card mt-3">
+          <div className="card-header" style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
+            <button className="btn btn-link" onClick={() => handleNavigationState(-1)}>
+              <i className={`fas ${dir === 'rtl' ? 'fa-arrow-right' : 'fa-arrow-left'}`}></i> {" "} {t('back_to_address')}
+            </button>
+            <span style={{ marginLeft: '20px', fontWeight: 'bold' }}>
+              {address_id && address_id !== 0 ? t('edit_address') : t('add_new_address')}
+            </span>
+          </div>
+          <div className="card-body" style={{ textAlign: 'left' }}>
+            <div className="container-fluid">
+              <div className="row">
+                <div className="col-md-6">
+                  <div className="form-group">
+                    <label>
+                      {t("first_name")} <span className="required">*</span>
+                    </label>
+                    <input
+                      type="text"
                       className="form-control"
-                      onPlaceSelected={handlePlaceSelected}
-                      placeholder={t("search_location")}
-                      options={{
-                        types: ['geocode', 'establishment'],
-                        componentRestrictions: { country: business_country_code }
-                      }}
-                      style={{ width: '100%', height: '40px', paddingLeft: '16px' }}
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      required
+                      name="firstName"
                     />
                   </div>
-                  <Marker position={mapCenter} />
-                  <i
-                    className="fas fa-crosshairs"
-                    style={{
-                      position: "absolute",
-                      top: "150px",
-                      right: "10px",
-                      fontSize: "24px",
-                      color: "#333",
-                      cursor: "pointer",
-                      zIndex: 1000,
-                      padding: "8px",
-                      backgroundColor: "white",
-                      borderRadius: "4px",
-                      boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
-                    }}
-                    onClick={() => {
-                      if (navigator.geolocation) {
-                        navigator.geolocation.getCurrentPosition(
-                          (position) => {
-                            const currentLocation = {
-                              lat: position.coords.latitude,
-                              lng: position.coords.longitude
-                            };
-                            setMapCenter(currentLocation);
+                </div>
+                <div className="col-md-6">
+                  <div className="form-group">
+                    <label>
+                      {t("last_name")} <span className="required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      required
+                      name="lastName"
+                    />
+                  </div>
+                </div>
 
-                            const geocoder = new window.google.maps.Geocoder();
-                            geocoder.geocode({ location: currentLocation }, (results, status) => {
-                              if (status === "OK" && results[0]) {
-                                setCompleteAddress(results[0].formatted_address);
-                                handlePlaceSelected(results[0]);
-                              }
-                            });
-                          },
-                          (error) => {
-                            console.log("Error getting location:", error);
-                          }
-                        );
-                      }
-                    }}
-                  />
-                </GoogleMap>
-              </LoadScript>
-            </div>
-
-          </div>
-          <div>
-            <div className="selected-address-container p-3 p-md-4 mt-4"
-              style={{
-                background: '#fff',
-                borderRadius: '10px',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
-                border: '1px solid #eee'
-              }}>
-              {completeAddress ? (
-                <>
-                  <div className="d-flex align-items-center mb-3">
-                    <div className="location-dot"
+              </div>
+              <div dir={dir}>
+                <div className="d-flex align-items-center p-3 p-md-5 mb-3"
+                  style={{
+                    background: '#f8f9fa',
+                    border: '1px dashed #dee2e6',
+                    borderRadius: '8px'
+                  }}>
+                  <div className={dir === "rtl" ? "ml-3 ml-md-5" : "mr-3 mr-md-5"}>
+                    <i className="fas fa-map-marker-alt"
                       style={{
-                        width: '12px',
-                        height: '12px',
-                        background: '#cc000b',
-                        borderRadius: '50%',
-                        marginRight: '10px'
-                      }} />
-                    <h6 className="mb-0" style={{ fontWeight: '600' }}>
-                      {t("selected_location")}
+                        fontSize: '34px',
+                        color: '#cc000b'
+                      }}></i>
+                  </div>
+                  <div className={dir === "rtl" ? "ml-2" : "mr-2"} style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
+                    <h6 className="mb-1" style={{ fontWeight: 'bold', lineHeight: 0 }}>
+                      {t("pin_your_location")}
                     </h6>
-                  </div>
-
-                  <div className="address-details"
-                    style={{
-                      paddingLeft: '22px',
-                      borderLeft: '1px dashed #cc000b',
-                      marginLeft: '5px'
-                    }}>
-                    <p className="mb-2" style={{ fontSize: '15px', color: '#333' }}>
-                      {completeAddress}
+                    <p className="mb-0" style={{ color: '#6c757d' }}>
+                      {t("drop_pin_or_search_address")}
                     </p>
-                    <div className="d-flex flex-wrap">
-                      {pincode && pincode !== '0' && (
-                        <span className="address-tag mr-2 mb-2"
-                          style={{
-                            background: '#f8f9fa',
-                            padding: '4px 12px',
-                            borderRadius: '20px',
-                            fontSize: '13px',
-                            color: '#666'
-                          }}>
-                          <i className="fas fa-map-pin mr-1" style={{ color: '#cc000b' }}></i>
-                          {pincode}
-                        </span>
-                      )}
-                      {city && (
-                        <span className="address-tag mr-2 mb-2"
-                          style={{
-                            background: '#f8f9fa',
-                            padding: '4px 12px',
-                            borderRadius: '20px',
-                            fontSize: '13px',
-                            color: '#666'
-                          }}>
-                          <i className="fas fa-city mr-1" style={{ color: '#cc000b' }}></i>
-                          {city}
-                        </span>
-                      )}
-                      {country ? (
-                        <span className="address-tag mb-2"
-                          style={{
-                            background: '#f8f9fa',
-                            padding: '4px 12px',
-                            borderRadius: '20px',
-                            fontSize: '13px',
-                            color: '#666'
-                          }}>
-                          <i className="fas fa-globe mr-1" style={{ color: '#cc000b' }}></i>
-                          {country}
-                        </span>
-                      ) : (
-                        <span className="address-tag mb-2"
-                          style={{
-                            background: '#f8f9fa',
-                            padding: '4px 12px',
-                            borderRadius: '20px',
-                            fontSize: '13px',
-                            color: '#666'
-                          }}>
-                          <i className="fas fa-globe mr-1" style={{ color: '#cc000b' }}></i>
-                          {t("not_applicable")}
-                        </span>
-                      )}
-                    </div>
                   </div>
-                </>
-              ) : (
-                <div className="text-center text-muted p-3">
-                  <i className="fas fa-map-marker-alt mb-2" style={{ fontSize: '24px', color: '#cc000b' }}></i>
-                  <p className="mb-0">{t("no_address_selected")}</p>
                 </div>
-              )}
+
+                <LoadScript
+                  googleMapsApiKey="AIzaSyCnDyGNIfJgUAA3evE-n805f1u16Doq6Qs"
+                  libraries={['places', 'geocoder']}
+                >
+                  <GoogleMap
+                    mapContainerStyle={mapContainerStyle}
+                    center={mapCenter}
+                    zoom={15}
+                    onClick={handleMapClick}
+                    region={business_country_code}
+                  >
+                    <div style={searchBoxStyle}>
+                      <Autocomplete
+                        className="form-control"
+                        onPlaceSelected={handlePlaceSelected}
+                        placeholder={t("search_location")}
+                        options={{
+                          types: ['geocode', 'establishment'],
+                          componentRestrictions: { country: business_country_code }
+                        }}
+                        style={{ width: '100%', height: '40px', paddingLeft: '16px' }}
+                      />
+                    </div>
+                    <Marker position={mapCenter} />
+                    <i
+                      className="fas fa-crosshairs"
+                      style={{
+                        position: "absolute",
+                        top: "150px",
+                        right: "10px",
+                        fontSize: "24px",
+                        color: "#333",
+                        cursor: "pointer",
+                        zIndex: 1000,
+                        padding: "8px",
+                        backgroundColor: "white",
+                        borderRadius: "4px",
+                        boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
+                      }}
+                      onClick={() => {
+                        if (navigator.geolocation) {
+                          navigator.geolocation.getCurrentPosition(
+                            (position) => {
+                              const currentLocation = {
+                                lat: position.coords.latitude,
+                                lng: position.coords.longitude
+                              };
+                              setMapCenter(currentLocation);
+
+                              const geocoder = new window.google.maps.Geocoder();
+                              geocoder.geocode({ location: currentLocation }, (results, status) => {
+                                if (status === "OK" && results[0]) {
+                                  setCompleteAddress(results[0].formatted_address);
+                                  handlePlaceSelected(results[0]);
+                                }
+                              });
+                            },
+                            (error) => {
+                              console.log("Error getting location:", error);
+                            }
+                          );
+                        }
+                      }}
+                    />
+                  </GoogleMap>
+                </LoadScript>
+              </div>
+
             </div>
-          </div>
-          <div className="row p-3 mt-3">
-            <div className="col-md-6">
-              <div className="form-group mb-3">
-                <label>
-                  {t("phone")} <span className="required">*</span>
-                </label>
-                <div className="input-group">
-                  <div className="input-group-prepend">
-                    <span className="input-group-text pl-4 pr-4" style={{ background: '#f8f9fa', borderRight: 'none' }}>
-                      +{countryCode}
-                    </span>
+            <div>
+              <div className="selected-address-container p-3 p-md-4 mt-4"
+                style={{
+                  background: '#fff',
+                  borderRadius: '10px',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.05)',
+                  border: '1px solid #eee'
+                }}>
+                {completeAddress ? (
+                  <>
+                    <div className="d-flex align-items-center mb-3">
+                      <div className="location-dot"
+                        style={{
+                          width: '12px',
+                          height: '12px',
+                          background: '#cc000b',
+                          borderRadius: '50%',
+                          marginRight: '10px'
+                        }} />
+                      <h6 className="mb-0" style={{ fontWeight: '600' }}>
+                        {t("selected_location")}
+                      </h6>
+                    </div>
+
+                    <div className="address-details"
+                      style={{
+                        paddingLeft: '22px',
+                        borderLeft: '1px dashed #cc000b',
+                        marginLeft: '5px'
+                      }}>
+                      <p className="mb-2" style={{ fontSize: '15px', color: '#333' }}>
+                        {completeAddress}
+                      </p>
+                      <div className="d-flex flex-wrap">
+                        {pincode && pincode !== '0' && (
+                          <span className="address-tag mr-2 mb-2"
+                            style={{
+                              background: '#f8f9fa',
+                              padding: '4px 12px',
+                              borderRadius: '20px',
+                              fontSize: '13px',
+                              color: '#666'
+                            }}>
+                            <i className="fas fa-map-pin mr-1" style={{ color: '#cc000b' }}></i>
+                            {pincode}
+                          </span>
+                        )}
+                        {city && (
+                          <span className="address-tag mr-2 mb-2"
+                            style={{
+                              background: '#f8f9fa',
+                              padding: '4px 12px',
+                              borderRadius: '20px',
+                              fontSize: '13px',
+                              color: '#666'
+                            }}>
+                            <i className="fas fa-city mr-1" style={{ color: '#cc000b' }}></i>
+                            {city}
+                          </span>
+                        )}
+                        {country ? (
+                          <span className="address-tag mb-2"
+                            style={{
+                              background: '#f8f9fa',
+                              padding: '4px 12px',
+                              borderRadius: '20px',
+                              fontSize: '13px',
+                              color: '#666'
+                            }}>
+                            <i className="fas fa-globe mr-1" style={{ color: '#cc000b' }}></i>
+                            {country}
+                          </span>
+                        ) : (
+                          <span className="address-tag mb-2"
+                            style={{
+                              background: '#f8f9fa',
+                              padding: '4px 12px',
+                              borderRadius: '20px',
+                              fontSize: '13px',
+                              color: '#666'
+                            }}>
+                            <i className="fas fa-globe mr-1" style={{ color: '#cc000b' }}></i>
+                            {t("not_applicable")}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="text-center text-muted p-3">
+                    <i className="fas fa-map-marker-alt mb-2" style={{ fontSize: '24px', color: '#cc000b' }}></i>
+                    <p className="mb-0">{t("no_address_selected")}</p>
                   </div>
+                )}
+              </div>
+            </div>
+            <div className="row p-3 mt-3">
+              <div className="col-md-6">
+                <div className="form-group mb-3">
+                  <label>
+                    {t("phone")} <span className="required">*</span>
+                  </label>
+                  <div className="input-group">
+                    <div className="input-group-prepend">
+                      <span className="input-group-text pl-4 pr-4" style={{ background: '#f8f9fa', borderRight: 'none' }}>
+                        +{countryCode}
+                      </span>
+                    </div>
+                    <input
+                      type="number"
+                      className="form-control"
+                      value={mobileNumber1}
+                      onChange={(e) => setMobileNumber1(e.target.value)}
+                      required
+                      style={{ borderLeft: 'none' }}
+                      name="mobileNumber1"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-6">
+                <div className="form-group mb-3">
+                  <label>
+                    {t("email")} <span className="required">*</span>
+                  </label>
                   <input
-                    type="number"
+                    type="email"
                     className="form-control"
-                    value={mobileNumber1}
-                    onChange={(e) => setMobileNumber1(e.target.value)}
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
                     required
-                    style={{ borderLeft: 'none' }}
-                    name="mobileNumber1"
+                    name="contactEmail"
                   />
                 </div>
               </div>
             </div>
-            <div className="col-md-6">
-              <div className="form-group mb-3">
-                <label>
-                  {t("email")} <span className="required">*</span>
-                </label>
-                <input
-                  type="email"
-                  className="form-control"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                  required
-                  name="contactEmail"
-                />
-              </div>
-            </div>
+          </div>
+          <div className="card-footer">
+            <center>
+              <button
+                onClick={() => AddUpdateCustomerAddress()}
+                className="btn btn-primary btn-lg"
+                style={{ width: '300px' }}
+                disabled={saving}
+              >
+                {saving ? t('saving') : (address_id && address_id !== 0 ? t('update') : t('save'))}
+              </button>
+            </center>
           </div>
         </div>
-        <div className="card-footer">
-          <center>
-            <button
-              onClick={() => AddUpdateCustomerAddress()}
-              className="btn btn-primary btn-lg"
-              style={{ width: '300px' }}
-              disabled={saving}
-            >
-              {saving ? t('saving') : (address_id && address_id !== 0 ? t('update') : t('save'))}
-            </button>
-          </center>
-        </div>
+
       </div>
 
     </div>

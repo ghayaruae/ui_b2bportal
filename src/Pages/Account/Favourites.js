@@ -240,23 +240,25 @@ const Favourites = () => {
                                 <h1>{t("Favourites")}</h1>
                             </div>
                         </div>
-                        <div className="container-fluid account-container custom-account-container">
-                            <div className="row">
-                                <AccountSiderBar />
-                                <div className="col-lg-12 order-lg-last order-1 tab-content">
-                                    <div className="tab-pane fade show active" id="favourites" role="tabpanel">
-                                        <div className="order-content">
-                                            <div style={{
-                                                display: 'flex',
-                                                justifyContent: 'space-between',
-                                                alignItems: 'center',
-                                                marginBottom: '1rem'
-                                            }}>
-                                                <h3 className={`account-sub-title d-none d-md-block mb-0 ${dir === 'rtl' ? 'text-right' : ''}`} dir={dir}>
-                                                    <i className="fas fa-heart align-middle mr-3" />
-                                                    {t("Favourites")}
-                                                </h3>
-                                                {/* {favorites.length > 0 && (
+                        <div className="main-container">
+
+                            <div className="container-fluid account-container custom-account-container">
+                                <div className="row">
+                                    <AccountSiderBar />
+                                    <div className="col-lg-12 order-lg-last order-1 tab-content">
+                                        <div className="tab-pane fade show active" id="favourites" role="tabpanel">
+                                            <div className="order-content">
+                                                <div style={{
+                                                    display: 'flex',
+                                                    justifyContent: 'space-between',
+                                                    alignItems: 'center',
+                                                    marginBottom: '1rem'
+                                                }}>
+                                                    <h3 className={`account-sub-title d-none d-md-block mb-0 ${dir === 'rtl' ? 'text-right' : ''}`} dir={dir}>
+                                                        <i className="fas fa-heart align-middle mr-3" />
+                                                        {t("Favourites")}
+                                                    </h3>
+                                                    {/* {favorites.length > 0 && (
                                         <button 
                                             onClick={handleDeleteAllFavorites} 
                                             className="btn btn-danger"
@@ -265,86 +267,88 @@ const Favourites = () => {
                                             <i className="fas fa-trash"></i> {t("delete_all")}
                                         </button>
                                     )} */}
-                                            </div>
+                                                </div>
 
-                                            <div className="order-table-container text-center table-responsive">
-                                                <table className="table table-order text-left enable-select">
-                                                    <thead>
-                                                        <tr>
-                                                            <th></th>
-                                                            <th>{t("Part Name")}</th>
-                                                            <th>{t("Part Number")}</th>
-                                                            {/* <th>{t("MRP")}</th> */}
-                                                            <th>{t("Price")}</th>
-                                                            <th>Available Qty</th>
-                                                            <th>{t("actions")}</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {loading ? (
+                                                <div className="order-table-container text-center table-responsive">
+                                                    <table className="table table-order text-left enable-select">
+                                                        <thead>
                                                             <tr>
-                                                                <td colSpan={7} className="text-center">
-                                                                    <center><Spinner /></center>
-                                                                </td>
+                                                                <th></th>
+                                                                <th>{t("Part Name")}</th>
+                                                                <th>{t("Part Number")}</th>
+                                                                {/* <th>{t("MRP")}</th> */}
+                                                                <th>{t("Price")}</th>
+                                                                <th>Available Qty</th>
+                                                                <th>{t("actions")}</th>
                                                             </tr>
-                                                        ) : favorites.length > 0 ? (
-                                                            favorites.map((fav) => (
-                                                                <tr key={fav.fav_id}>
-                                                                    <td>
-                                                                        <img
-                                                                            src={fav.item_img_url}
-                                                                            alt={fav.item_title}
-                                                                            style={{ width: 60, height: 60, objectFit: 'contain' }}
-                                                                        />
-                                                                    </td>
-                                                                    <td>{fav.item_title}</td>
-                                                                    <td>{fav.item_number}</td>
-                                                                    <td>
-                                                                        {fav?.display_price}
-                                                                    </td>
-                                                                    <td>{fav?.max_qty}</td>
-                                                                    <td>
-                                                                        <button
-                                                                            type="button"
-                                                                            className="btn btn-danger btn-sm"
-                                                                            onClick={() => handleDeleteFavorite(fav.favorite_id)}
-                                                                            title={t("delete")}
-                                                                        >
-                                                                            <i className="fa fa-trash"></i>
-                                                                        </button>
-                                                                        <button
-                                                                            type="button"
-                                                                            className="btn btn-dark btn-sm ml-2"
-                                                                            onClick={() => handleAddToCart(fav, fav.item_img_url)}
-                                                                            title={t("add_to_cart")}
-                                                                            style={{ minWidth: 'unset', padding: '8px 12px' }}
-                                                                        >
-                                                                            <i className="fas fa-cart-plus"></i>
-                                                                        </button>
+                                                        </thead>
+                                                        <tbody>
+                                                            {loading ? (
+                                                                <tr>
+                                                                    <td colSpan={7} className="text-center">
+                                                                        <center><Spinner /></center>
                                                                     </td>
                                                                 </tr>
-                                                            ))
-                                                        ) : (
-                                                            <tr>
-                                                                <td className="text-center p-0" colSpan={7}>
-                                                                    <p className="mb-5 mt-5">{t("No favourites yet")}</p>
-                                                                </td>
-                                                            </tr>
-                                                        )}
-                                                    </tbody>
-                                                </table>
-                                                <hr className="mt-0 mb-3 pb-2" />
-                                                <NavLink to={`/`}
-                                                    className="btn btn-primary"
-                                                    onClick={saveScrollPosition}
-                                                >
-                                                    {t("go_shop")}
-                                                </NavLink>
+                                                            ) : favorites.length > 0 ? (
+                                                                favorites.map((fav) => (
+                                                                    <tr key={fav.fav_id}>
+                                                                        <td>
+                                                                            <img
+                                                                                src={fav.item_img_url}
+                                                                                alt={fav.item_title}
+                                                                                style={{ width: 60, height: 60, objectFit: 'contain' }}
+                                                                            />
+                                                                        </td>
+                                                                        <td>{fav.item_title}</td>
+                                                                        <td>{fav.item_number}</td>
+                                                                        <td>
+                                                                            {fav?.display_price}
+                                                                        </td>
+                                                                        <td>{fav?.max_qty}</td>
+                                                                        <td>
+                                                                            <button
+                                                                                type="button"
+                                                                                className="btn btn-danger btn-sm"
+                                                                                onClick={() => handleDeleteFavorite(fav.favorite_id)}
+                                                                                title={t("delete")}
+                                                                            >
+                                                                                <i className="fa fa-trash"></i>
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                className="btn btn-dark btn-sm ml-2"
+                                                                                onClick={() => handleAddToCart(fav, fav.item_img_url)}
+                                                                                title={t("add_to_cart")}
+                                                                                style={{ minWidth: 'unset', padding: '8px 12px' }}
+                                                                            >
+                                                                                <i className="fas fa-cart-plus"></i>
+                                                                            </button>
+                                                                        </td>
+                                                                    </tr>
+                                                                ))
+                                                            ) : (
+                                                                <tr>
+                                                                    <td className="text-center p-0" colSpan={7}>
+                                                                        <p className="mb-5 mt-5">{t("No favourites yet")}</p>
+                                                                    </td>
+                                                                </tr>
+                                                            )}
+                                                        </tbody>
+                                                    </table>
+                                                    <hr className="mt-0 mb-3 pb-2" />
+                                                    <NavLink to={`/`}
+                                                        className="btn btn-primary"
+                                                        onClick={saveScrollPosition}
+                                                    >
+                                                        {t("go_shop")}
+                                                    </NavLink>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                            
                         </div>
                     </main>
             }

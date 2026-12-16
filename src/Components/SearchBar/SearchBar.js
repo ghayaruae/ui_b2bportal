@@ -51,28 +51,27 @@ const SearchBar = () => {
       try {
         setLoading(true);
 
-        const response = await axiosGet(`/Parts/GetPartsSearchParts`, {
+        const response = await axiosGet(`/Parts/GetSearchParts`, {
           keyword: keyword.trim().replace(/[^a-zA-Z0-9]/g, ""),
           pc_id: localStorage.getItem("pc_id"),
           lang: lang
         });
 
         const docs = response.data.response.docs;
+
         const seen = new Set();
 
         const uniqueDocs = docs.filter((doc) => {
-          if (doc.SEARCH_TYPE === "OENumber") {
-            const key = `OE_${String(doc.ART_SEARCH_NUMBER || "")
-              .replace(/[^a-zA-Z0-9]/g, "")
-              .toUpperCase()}`;
+          const searchText = Array.isArray(doc.SEARCH_KEY_WORDS)
+            ? doc.SEARCH_KEY_WORDS.join(" ")
+            : String(doc.SEARCH_KEY_WORDS || "");
 
-            if (seen.has(key)) return false;
+          const key = searchText
+            .trim()
+            .replace(/\s+/g, " ")
+            .toLowerCase();
 
-            seen.add(key);
-            return true;
-          }
-
-          const key = `${doc.SEARCH_TYPE}_${doc.ART_ID}_${doc.SUP_ID}_${doc.ART_SEARCH_NUMBER}`;
+          if (!key) return true;
 
           if (seen.has(key)) return false;
 
@@ -235,6 +234,8 @@ const SearchBar = () => {
       return `${Config.api}/Parts/GetOEImages?part_number=${encodeURIComponent(part?.ART_SEARCH_NUMBER || '')}`;
     } else if (part.SEARCH_TYPE === 'PRODUCTS') {
       return `${gdcURL}/product-images/600x600/${part.ART_ID}`;
+    } else if (part.SEARCH_TYPE === undefined || part.SEARCH_TYPE === null) {
+      return `${Config.api}/Parts/GetAFMImages?part_number=${encodeURIComponent(part?.ART_SEARCH_NUMBER || '')}&sup_id=${part?.SUP_ID}`;
     }
 
     return `${default_image}`;

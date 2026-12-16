@@ -361,305 +361,310 @@ const RedeemPoints = () => {
                         <meta name="description" content={`Find the best spare parts suppliers at ${t("site_name")}. We offer a wide range of high-quality parts to meet your needs.`} />
                     </Helmet>
 
-                    <div className="container-fluid">
-                        <nav aria-label="breadcrumb" className="breadcrumb-nav my-3">
-                            <ol className="breadcrumb">
-                                <li className="breadcrumb-item">
-                                    <NavLink to="/">
-                                        <i className="icon-home" />
-                                    </NavLink>
-                                </li>
-                                <li className="breadcrumb-item active">Redeem Points</li>
-                            </ol>
-                        </nav>
-                    </div>
+                    <div className="main-container">
 
-                    <div className="container-fluid">
-                        <div className="d-flex flex-wrap justify-content-between align-items-center mb-3" style={{ gap: "8px" }}>
-                            <h3 className="mb-0">Redeem Your Points</h3>
-
-                            <NavLink to="/MyAccount/RequestedRedeemPoints" onClick={saveScrollPosition} className="btn btn-outline-primary btn-sm">
-                                <i className="fas fa-gift mr-2"></i>
-                                Requested Redeem Points
-                            </NavLink>
+                        <div className="container-fluid">
+                            <nav aria-label="breadcrumb" className="breadcrumb-nav my-3">
+                                <ol className="breadcrumb">
+                                    <li className="breadcrumb-item">
+                                        <NavLink to="/">
+                                            <i className="icon-home" />
+                                        </NavLink>
+                                    </li>
+                                    <li className="breadcrumb-item active">Redeem Points</li>
+                                </ol>
+                            </nav>
                         </div>
 
-                        <PointsCardsSummary
-                            rewardsPointsStates={rewardsPointsStates}
-                            offers={offers}
-                        />
+                        <div className="container-fluid">
+                            <div className="d-flex flex-wrap justify-content-between align-items-center mb-3" style={{ gap: "8px" }}>
+                                <h3 className="mb-0">Redeem Your Points</h3>
+
+                                <NavLink to="/MyAccount/RequestedRedeemPoints" onClick={saveScrollPosition} className="btn btn-outline-primary btn-sm">
+                                    <i className="fas fa-gift mr-2"></i>
+                                    Requested Redeem Points
+                                </NavLink>
+                            </div>
+
+                            <PointsCardsSummary
+                                rewardsPointsStates={rewardsPointsStates}
+                                offers={offers}
+                            />
 
 
-                        <div className="row mb-2">
-                            <div className="col-12">
-                                <div className="d-flex align-items-center justify-content-between">
-                                    <div className="redeem-category-navbar flex-grow-1">
-                                        <div
-                                            className={`redeem-category-item text-uppercase mr-2 ${selectedOfferCategories === null ? "active" : ""
-                                                }`}
-                                            onClick={() => setSelectedOfferCategories(null)}
-                                        >
-                                            All
-                                        </div>
+                            <div className="row mb-2">
+                                <div className="col-12">
+                                    <div className="d-flex align-items-center justify-content-between">
+                                        <div className="redeem-category-navbar flex-grow-1">
+                                            <div
+                                                className={`redeem-category-item text-uppercase mr-2 ${selectedOfferCategories === null ? "active" : ""
+                                                    }`}
+                                                onClick={() => setSelectedOfferCategories(null)}
+                                            >
+                                                All
+                                            </div>
 
-                                        {offerCategories.map((category) => {
-                                            const hasChildren =
-                                                Array.isArray(category?.children) &&
-                                                category.children.length > 0;
+                                            {offerCategories.map((category) => {
+                                                const hasChildren =
+                                                    Array.isArray(category?.children) &&
+                                                    category.children.length > 0;
 
-                                            const isSelected =
-                                                selectedOfferCategories ===
-                                                category?.business_redeem_offers_category_id;
+                                                const isSelected =
+                                                    selectedOfferCategories ===
+                                                    category?.business_redeem_offers_category_id;
 
-                                            return (
-                                                <div
-                                                    className="redeem-category-wrapper"
-                                                    key={category?.business_redeem_offers_category_id}
-                                                >
+                                                return (
                                                     <div
-                                                        className={`redeem-category-item mr-2 ${isSelected ? "active" : ""}`}
-                                                        onClick={() =>
-                                                            !hasChildren &&
-                                                            setSelectedOfferCategories(category?.business_redeem_offers_category_id)
-                                                        }
+                                                        className="redeem-category-wrapper"
+                                                        key={category?.business_redeem_offers_category_id}
                                                     >
-                                                        <span>
-                                                            {category?.business_redeem_offers_category_name}
-                                                        </span>
+                                                        <div
+                                                            className={`redeem-category-item mr-2 ${isSelected ? "active" : ""}`}
+                                                            onClick={() =>
+                                                                !hasChildren &&
+                                                                setSelectedOfferCategories(category?.business_redeem_offers_category_id)
+                                                            }
+                                                        >
+                                                            <span>
+                                                                {category?.business_redeem_offers_category_name}
+                                                            </span>
+
+                                                            {hasChildren && (
+                                                                <i className="fas fa-chevron-down ml-2"></i>
+                                                            )}
+                                                        </div>
 
                                                         {hasChildren && (
-                                                            <i className="fas fa-chevron-down ml-2"></i>
-                                                        )}
-                                                    </div>
-
-                                                    {hasChildren && (
-                                                        <div className="redeem-category-dropdown">
-                                                            <div
-                                                                className={`redeem-category-child ${selectedOfferCategories ===
-                                                                    category?.business_redeem_offers_category_id
-                                                                    ? "active"
-                                                                    : ""
-                                                                    }`}
-                                                                onClick={() =>
-                                                                    setSelectedOfferCategories(
-                                                                        category?.business_redeem_offers_category_id
-                                                                    )
-                                                                }
-                                                            >
-                                                                View All
-                                                            </div>
-
-                                                            {category.children.map((child) => (
+                                                            <div className="redeem-category-dropdown">
                                                                 <div
-                                                                    key={
-                                                                        child?.business_redeem_offers_category_id
-                                                                    }
                                                                     className={`redeem-category-child ${selectedOfferCategories ===
-                                                                        child?.business_redeem_offers_category_id
+                                                                        category?.business_redeem_offers_category_id
                                                                         ? "active"
                                                                         : ""
                                                                         }`}
                                                                     onClick={() =>
                                                                         setSelectedOfferCategories(
-                                                                            child?.business_redeem_offers_category_id
+                                                                            category?.business_redeem_offers_category_id
                                                                         )
                                                                     }
                                                                 >
-                                                                    {
-                                                                        child?.business_redeem_offers_category_name
-                                                                    }
+                                                                    View All
                                                                 </div>
-                                                            ))}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
 
-                                    <button
-                                        type="button"
-                                        className="btn btn-outline-primary btn-sm px-3 ml-3"
-                                        onClick={ResetFilters}
-                                    >
-                                        <i className="fas fa-redo mr-2"></i>
-                                        Reset
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div className="row mb-1">
-                            <div className="col-12">
-                                <div className="d-flex align-items-center justify-content-between border points-summary">
-                                    <div className="d-flex align-items-center ml-4">
-                                        <p className="mb-0">
-                                            You have <span style={{ color: "#000", fontWeight: "bold", fontSize: "18px" }}>{availablePoints}</span> Points
-                                        </p>
-
-                                        <div className="ml-5">
-                                            <span className="badge badge-success-subtle">Available to redeem now</span>
+                                                                {category.children.map((child) => (
+                                                                    <div
+                                                                        key={
+                                                                            child?.business_redeem_offers_category_id
+                                                                        }
+                                                                        className={`redeem-category-child ${selectedOfferCategories ===
+                                                                            child?.business_redeem_offers_category_id
+                                                                            ? "active"
+                                                                            : ""
+                                                                            }`}
+                                                                        onClick={() =>
+                                                                            setSelectedOfferCategories(
+                                                                                child?.business_redeem_offers_category_id
+                                                                            )
+                                                                        }
+                                                                    >
+                                                                        {
+                                                                            child?.business_redeem_offers_category_name
+                                                                        }
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                );
+                                            })}
                                         </div>
 
-                                    </div>
-
-                                    <div className="d-flex flex-wrap align-items-center">
-                                        <span className="mr-3">Show what i can redeem</span>
-
-                                        <div className="redeem-switch">
-                                            <input type="checkbox" id="showRedeemableOnly" checked={showRedeemableOnly} onChange={(e) => setShowRedeemableOnly(e.target.checked)} />
-
-                                            <label htmlFor="showRedeemableOnly">
-                                                <span className="switch-off">off</span>
-                                                <span className="switch-on">on</span>
-                                            </label>
-                                        </div>
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-primary btn-sm px-3 ml-3"
+                                            onClick={ResetFilters}
+                                        >
+                                            <i className="fas fa-redo mr-2"></i>
+                                            Reset
+                                        </button>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div className="row mb-1">
-                            <div className="col-lg col-md-6">
-                                <label>
-                                    <span style={{ fontSize: '16px', fontWeight: "bold", textAlign: "center" }}>
-                                        Smart Filters
-                                    </span>
-                                </label>
-                                <Select
-                                    options={offerPoints}
-                                    value={selectedPoints}
-                                    onChange={setSelectedPoints}
-                                    styles={selectStyles}
-                                    placeholder="Points"
-                                    menuPortalTarget={document.body}
-                                    isClearable
-                                />
-                            </div>
 
-                            <div className="col-lg col-md-6">
-                                <label className="mb-1">Cash Value</label>
-                                <Select
-                                    options={offerCashData}
-                                    value={selectedCashValue}
-                                    onChange={setSelectedCashValue}
-                                    styles={selectStyles}
-                                    placeholder="Select Cash Values..."
-                                    menuPortalTarget={document.body}
-                                    isClearable
-                                />
-                            </div>
+                            <div className="row mb-1">
+                                <div className="col-12">
+                                    <div className="d-flex align-items-center justify-content-between border points-summary">
+                                        <div className="d-flex align-items-center ml-4">
+                                            <p className="mb-0">
+                                                You have <span style={{ color: "#000", fontWeight: "bold", fontSize: "18px" }}>{availablePoints}</span> Points
+                                            </p>
 
-                            <div className="col-lg col-md-6">
-                                <label className="mb-1">Brands</label>
-                                <Select
-                                    options={offerBrands}
-                                    value={selectedBrand}
-                                    onChange={setSelectedBrand}
-                                    styles={selectStyles}
-                                    placeholder="Brands"
-                                    menuPortalTarget={document.body}
-                                    isClearable
-                                />
-                            </div>
-
-                            <div className="col-lg col-md-6">
-                                <label className="mb-1">Occasion</label>
-                                <Select
-                                    options={offerOccasionData}
-                                    value={selectedOccasion}
-                                    onChange={setSelectedOccasion}
-                                    styles={selectStyles}
-                                    placeholder="Occasion"
-                                    menuPortalTarget={document.body}
-                                    isClearable
-                                />
-                            </div>
-
-                            <div className="col-lg col-md-6">
-                                <label className="mb-1">Sort By</label>
-                                <Select
-                                    options={GetSortByStatus}
-                                    value={selectedSortBy}
-                                    onChange={setSelectedSortBy}
-                                    styles={selectStyles}
-                                    placeholder="Select Sort By..."
-                                    menuPortalTarget={document.body}
-                                    isClearable
-                                />
-                            </div>
-                        </div>
-
-                        <div className="row mb-1">
-                            <div className="col-12">
-                                <span style={{ fontSize: "20px", fontWeight: "bold" }}>You can redeem these now</span>
-                            </div>
-                        </div>
-
-                        <div className="row">
-                            {displayedOffers.length > 0 ? (
-                                displayedOffers.map((item, index) => (
-                                    <div key={item?.business_redeem_offer_id || index} className="col-md-2-4 mb-4">
-                                        <div className="offer-card h-100 d-flex flex-column justify-content-between shadow-sm rounded border position-relative">
-                                            <div className={`position-absolute top-0 end-0 px-3 py-1 text-white fw-semibold ${batchColor(item?.business_redeem_offers_category_name)}`} style={{ borderBottomLeftRadius: "20px", fontSize: "13px", zIndex: 2 }}>
-                                                {item?.business_redeem_offers_category_name || "-"}
+                                            <div className="ml-5">
+                                                <span className="badge badge-success-subtle">Available to redeem now</span>
                                             </div>
-                                            {item?.business_event_sticker_logo_url && (
-                                                <div className="offer-event-sticker">
-                                                    <img
-                                                        src={item.business_event_sticker_logo_url}
-                                                        alt="Event Sticker"
-                                                    />
-                                                </div>
-                                            )}
 
-                                            <NavLink
-                                                to={`/MyAccount/RedeemPointsDetails/${item?.business_redeem_offer_id}`}
-                                                onClick={saveScrollPosition}
-                                            >
-                                                <div className="offer-image">
-                                                    <img src={item?.business_redeem_offer_image_url} alt={item?.business_redeem_offer_title || "Reward"} />
-                                                </div>
-                                            </NavLink>
+                                        </div>
 
-                                            <div className="product-details p-3 d-flex flex-column flex-grow-1">
-                                                <div>
-                                                    <h6 className="text-truncate mb-1">
-                                                        <NavLink
-                                                            to={`/MyAccount/RedeemPointsDetails/${item?.business_redeem_offer_id}`}
-                                                            onClick={saveScrollPosition}
-                                                        >
-                                                            <span className="text-dark">{item?.business_redeem_offer_title || "Product Name"}</span>
-                                                        </NavLink>
-                                                    </h6>
+                                        <div className="d-flex flex-wrap align-items-center">
+                                            <span className="mr-3">Show what i can redeem</span>
 
-                                                    <p className="text-muted small offer-desc mb-2">{item?.business_redeem_offer_description || ""}</p>
-                                                </div>
+                                            <div className="redeem-switch">
+                                                <input type="checkbox" id="showRedeemableOnly" checked={showRedeemableOnly} onChange={(e) => setShowRedeemableOnly(e.target.checked)} />
 
-                                                <div className="d-flex justify-content-between align-items-center mt-auto">
-                                                    <span className="font-weight-bold text-dark">
-                                                        {Number(item?.business_redeem_offer_points || 0)}
-                                                        <small className="ml-1">Pts</small>
-                                                    </span>
-
-                                                    <button type="button" className="btn btn-primary btn-sm redeem-btn" onClick={() => SendRequest(item?.business_redeem_offer_id)}>
-                                                        Buy it now
-                                                    </button>
-                                                </div>
+                                                <label htmlFor="showRedeemableOnly">
+                                                    <span className="switch-off">off</span>
+                                                    <span className="switch-on">on</span>
+                                                </label>
                                             </div>
                                         </div>
                                     </div>
-                                ))
-                            ) : (
-                                <div className="col-12 text-center py-5">
-                                    <h5 className="text-muted">
-                                        {showRedeemableOnly ? "No rewards available with your current points." : "No offers available at the moment."}
-                                    </h5>
                                 </div>
-                            )}
+                            </div>
+
+                            <div className="row mb-1">
+                                <div className="col-lg col-md-6">
+                                    <label>
+                                        <span style={{ fontSize: '16px', fontWeight: "bold", textAlign: "center" }}>
+                                            Smart Filters
+                                        </span>
+                                    </label>
+                                    <Select
+                                        options={offerPoints}
+                                        value={selectedPoints}
+                                        onChange={setSelectedPoints}
+                                        styles={selectStyles}
+                                        placeholder="Points"
+                                        menuPortalTarget={document.body}
+                                        isClearable
+                                    />
+                                </div>
+
+                                <div className="col-lg col-md-6">
+                                    <label className="mb-1">Cash Value</label>
+                                    <Select
+                                        options={offerCashData}
+                                        value={selectedCashValue}
+                                        onChange={setSelectedCashValue}
+                                        styles={selectStyles}
+                                        placeholder="Select Cash Values..."
+                                        menuPortalTarget={document.body}
+                                        isClearable
+                                    />
+                                </div>
+
+                                <div className="col-lg col-md-6">
+                                    <label className="mb-1">Brands</label>
+                                    <Select
+                                        options={offerBrands}
+                                        value={selectedBrand}
+                                        onChange={setSelectedBrand}
+                                        styles={selectStyles}
+                                        placeholder="Brands"
+                                        menuPortalTarget={document.body}
+                                        isClearable
+                                    />
+                                </div>
+
+                                <div className="col-lg col-md-6">
+                                    <label className="mb-1">Occasion</label>
+                                    <Select
+                                        options={offerOccasionData}
+                                        value={selectedOccasion}
+                                        onChange={setSelectedOccasion}
+                                        styles={selectStyles}
+                                        placeholder="Occasion"
+                                        menuPortalTarget={document.body}
+                                        isClearable
+                                    />
+                                </div>
+
+                                <div className="col-lg col-md-6">
+                                    <label className="mb-1">Sort By</label>
+                                    <Select
+                                        options={GetSortByStatus}
+                                        value={selectedSortBy}
+                                        onChange={setSelectedSortBy}
+                                        styles={selectStyles}
+                                        placeholder="Select Sort By..."
+                                        menuPortalTarget={document.body}
+                                        isClearable
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="row mb-1">
+                                <div className="col-12">
+                                    <span style={{ fontSize: "20px", fontWeight: "bold" }}>You can redeem these now</span>
+                                </div>
+                            </div>
+
+                            <div className="row">
+                                {displayedOffers.length > 0 ? (
+                                    displayedOffers.map((item, index) => (
+                                        <div key={item?.business_redeem_offer_id || index} className="col-md-2-4 mb-4">
+                                            <div className="offer-card h-100 d-flex flex-column justify-content-between shadow-sm rounded border position-relative">
+                                                <div className={`position-absolute top-0 end-0 px-3 py-1 text-white fw-semibold ${batchColor(item?.business_redeem_offers_category_name)}`} style={{ borderBottomLeftRadius: "20px", fontSize: "13px", zIndex: 2 }}>
+                                                    {item?.business_redeem_offers_category_name || "-"}
+                                                </div>
+                                                {item?.business_event_sticker_logo_url && (
+                                                    <div className="offer-event-sticker">
+                                                        <img
+                                                            src={item.business_event_sticker_logo_url}
+                                                            alt="Event Sticker"
+                                                        />
+                                                    </div>
+                                                )}
+
+                                                <NavLink
+                                                    to={`/MyAccount/RedeemPointsDetails/${item?.business_redeem_offer_id}`}
+                                                    onClick={saveScrollPosition}
+                                                >
+                                                    <div className="offer-image">
+                                                        <img src={item?.business_redeem_offer_image_url} alt={item?.business_redeem_offer_title || "Reward"} />
+                                                    </div>
+                                                </NavLink>
+
+                                                <div className="product-details p-3 d-flex flex-column flex-grow-1">
+                                                    <div>
+                                                        <h6 className="text-truncate mb-1">
+                                                            <NavLink
+                                                                to={`/MyAccount/RedeemPointsDetails/${item?.business_redeem_offer_id}`}
+                                                                onClick={saveScrollPosition}
+                                                            >
+                                                                <span className="text-dark">{item?.business_redeem_offer_title || "Product Name"}</span>
+                                                            </NavLink>
+                                                        </h6>
+
+                                                        <p className="text-muted small offer-desc mb-2">{item?.business_redeem_offer_description || ""}</p>
+                                                    </div>
+
+                                                    <div className="d-flex justify-content-between align-items-center mt-auto">
+                                                        <span className="font-weight-bold text-dark">
+                                                            {Number(item?.business_redeem_offer_points || 0)}
+                                                            <small className="ml-1">Pts</small>
+                                                        </span>
+
+                                                        <button type="button" className="btn btn-primary btn-sm redeem-btn" onClick={() => SendRequest(item?.business_redeem_offer_id)}>
+                                                            Buy it now
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="col-12 text-center py-5">
+                                        <h5 className="text-muted">
+                                            {showRedeemableOnly ? "No rewards available with your current points." : "No offers available at the moment."}
+                                        </h5>
+                                    </div>
+                                )}
+                            </div>
                         </div>
+
                     </div>
+
 
                     <style>
                         {`

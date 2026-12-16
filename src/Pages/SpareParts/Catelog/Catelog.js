@@ -67,7 +67,13 @@ const Catelog = () => {
     }
   })
 
-  console.log("treeCategories", treeCategories)
+  const car_info = localStorage.getItem('car_info') ? JSON.parse(localStorage.getItem('car_info')) : null;
+
+  const selectedVehicle =
+    car_info?.[0]?.car ||
+    car_info?.[0]?.truck ||
+    car_info?.[0] ||
+    null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -144,7 +150,6 @@ const Catelog = () => {
     }
   }
 
-  const car_info = localStorage.getItem('car_info') ? JSON.parse(localStorage.getItem('car_info')) : null;
 
   const handleShow = (subs, title, STR_ID, index) => {
     setPTitle(title);
@@ -178,17 +183,18 @@ const Catelog = () => {
                 treeCategories &&
                 treeCategories.length > 0 &&
                 (
-                  <center
-                    className='mb-4'>
+                  <center className="mb-4">
                     <h3
                       style={{
                         fontWeight: 500,
-                        textTransform: 'uppercase'
-                      }}>
-                      {car_info ?
-                        t('choose_car_parts_category_for', { car: car_info[0].TYPEL })
-                        :
-                        t('choose_car_parts_category')}
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {car_info?.[0]?.TYPEL
+                        ? t("choose_car_parts_category_for", {
+                          car: car_info[0].TYPEL,
+                        })
+                        : t("choose_car_parts_category")}
                     </h3>
                   </center>
                 )}
@@ -319,7 +325,14 @@ const Catelog = () => {
 
               }
               {isMobile && <section className="feature-boxes-container" style={{ background: '#FFF' }}>
-                <h3 style={{ fontWeight: 500 }}>{car_info ? t('please_choose_proper_group', { value: car_info[0].TYPEL }) : t('ghayar_original_spare_parts')}</h3>
+                {/* <h3 style={{ fontWeight: 500 }}>{car_info ? t('please_choose_proper_group', { value: car_info[0].TYPEL }) : t('ghayar_original_spare_parts')}</h3> */}
+                <h3 style={{ fontWeight: 500 }}>
+                  {selectedVehicle?.TYPEL
+                    ? t("please_choose_proper_group", {
+                      value: selectedVehicle.TYPEL,
+                    })
+                    : t("ghayar_original_spare_parts")}
+                </h3>
                 <MobSection />
               </section>}
 
@@ -331,7 +344,11 @@ const Catelog = () => {
 
               {loading === false && isMobile === false && categories && categories.length > 0 &&
                 <section className="feature-boxes-container" style={{ background: '#FFF' }}>
-                  <h3 style={{ fontWeight: 500 }}>{car_info ? t('please_choose_proper_group', { value: car_info[0].TYPEL }) : t('ghayar_original_spare_parts')}</h3>
+                  <h3 style={{ fontWeight: 500 }}> {selectedVehicle?.TYPEL
+                    ? t("please_choose_proper_group", {
+                      value: selectedVehicle.TYPEL,
+                    })
+                    : t("ghayar_original_spare_parts")}</h3>
                   <div className="container-fluid" data-animation-name="fadeInUpShorter" >
                     <Tabs p_index={p_index} p_subs={p_subs} p_title={p_title} p_STR_ID={p_STR_ID} />
                   </div>
@@ -341,7 +358,12 @@ const Catelog = () => {
               {
                 car_info && treeCategories && treeCategories.map((item, indexxx) => {
                   if (item.STR_ID === 100002) {
-                    return <h3 style={{ fontWeight: 500, marginTop: "20px" }}>{t('car_department_catalogue', { car: car_info[0].TYPEL, department: item.STR_NODE_NAME })}</h3>
+                    return <h3 style={{ fontWeight: 500, marginTop: "20px" }}>
+                      {t("car_department_catalogue", {
+                        car: selectedVehicle?.TYPEL || "",
+                        department: item?.STR_NODE_NAME || "",
+                      })}
+                    </h3>
                   }
                 })
               }

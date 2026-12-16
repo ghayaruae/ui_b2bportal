@@ -110,7 +110,7 @@ const PartsHorizontalCard = ({
     try {
       const prev_qty = Number(await GetCartItemQty(part?.ART_SEARCH_NUMBER));
 
-      const stock = Number(part?.VD_QTY);
+      const stock = Number(part?.VD_QTY || part?.stock_available_qty);
       const addQty = Number(selectQty);
 
       if (stock >= prev_qty + addQty) {
@@ -263,31 +263,40 @@ const PartsHorizontalCard = ({
       ? part?.stock_before_bg_price
       : part?.stock_before_bb_price;
 
+
   const parsedCriteria = useMemo(() => {
     try {
       if (!criteria) return [];
 
-      // Already an array
-      if (Array.isArray(criteria)) {
-        return criteria;
+      let parsed = criteria;
+
+      // Parse stringified JSON
+      if (typeof parsed === "string") {
+        parsed = JSON.parse(parsed);
       }
 
-      // Stringified JSON
-      if (typeof criteria === "string") {
-        const parsed = JSON.parse(criteria);
-
-        // Handle accidentally double-stringified JSON
-        return typeof parsed === "string" ? JSON.parse(parsed) : parsed;
+      if (typeof parsed === "string") {
+        parsed = JSON.parse(parsed);
       }
 
-      // Already an object
-      return criteria;
-    } catch (err) {
-      console.error("Criteria Parse Error:", err);
-      console.log("criteria =", criteria);
+      if (!Array.isArray(parsed) && parsed && typeof parsed === "object") {
+        parsed =
+          parsed.criteria ||
+          parsed.data ||
+          parsed.items ||
+          parsed.result ||
+          [];
+      }
+
+      // Always return array
+      return Array.isArray(parsed) ? parsed : [];
+
+    } catch (error) {
+      console.error("Criteria Parse Error:", error, criteria);
       return [];
     }
   }, [criteria]);
+
 
   const batteryVoltage = parsedCriteria.find((item) =>
     ["voltage [v]", "voltage"].includes(
@@ -408,15 +417,15 @@ const PartsHorizontalCard = ({
 
     <div className="product-details responsive-width-part-desc" style={{ minHeight: '300px' }} >
 
-     
-    <h3 className="product-title">
-      <NavLink
-      onClick={saveScrollPosition}
-      to={partURL}
-      >
-      {productTitle}
-    </NavLink>
-  </h3>
+
+      <h3 className="product-title">
+        <NavLink
+          onClick={saveScrollPosition}
+          to={partURL}
+        >
+          {productTitle}
+        </NavLink>
+      </h3>
 
 
       <div className="ratings-container" style={{ margin: 0 }}>
@@ -627,7 +636,7 @@ const PartsHorizontalCard = ({
 
               <div style={{ textAlign: "left", marginBottom: "10px", marginTop: "10px", }}>
                 {
-                  beforePrice > 0 && beforePrice > numericPriceDisplay && (
+                  beforePrice > 0 && beforePrice > numericPriceDisplay && qty > 0 && (
                     <>
                       <small className="text-muted d-flex">
                         <span style={{ marginRight: "3px" }}>Was: </span>

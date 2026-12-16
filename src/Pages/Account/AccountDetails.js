@@ -111,103 +111,107 @@ const AccountDetails = () => {
                 <h1>{t("account_details")}</h1>
               </div>
             </div>
-            <div className="container-fluid account-container custom-account-container">
-              <div className="row">
-                <AccountSiderBar />
-                <div className="col-lg-9 order-lg-last order-1 tab-content">
-                  <div className="tab-pane fade show active" id="address" role="tabpanel">
-                    <div className="order-content">
-                      <h3 className="account-sub-title d-none d-md-block">
-                        <i className="sicon-user align-middle mr-3" />
-                        {t("account_details")}
-                      </h3>
-                      <div className="order-table-container">
-                        <form>
-                          <div className="form-group">
-                            <label>{t("user_name")}</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={userName}
-                              disabled
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>{t("user_email")}</label>
-                            <input
-                              type="email"
-                              className="form-control"
-                              value={userEmail}
-                              disabled
-                            />
-                          </div>
-                          <div className="form-group">
-                            <label>{t("login_id")}</label>
-                            <input
-                              type="text"
-                              className="form-control"
-                              value={loginId}
-                              disabled
-                            />
-                          </div>
+            <div className="main-container">
 
-                          <div className="change-password mt-4">
-                            <h3 className="text-uppercase mb-2">
-                              {t("password_change")}
-                            </h3>
+              <div className="container-fluid account-container custom-account-container">
+                <div className="row">
+                  <AccountSiderBar />
+                  <div className="col-lg-9 order-lg-last order-1 tab-content">
+                    <div className="tab-pane fade show active" id="address" role="tabpanel">
+                      <div className="order-content">
+                        <h3 className="account-sub-title d-none d-md-block">
+                          <i className="sicon-user align-middle mr-3" />
+                          {t("account_details")}
+                        </h3>
+                        <div className="order-table-container">
+                          <form>
                             <div className="form-group">
-                              <label>{t("current_password")}</label>
+                              <label>{t("user_name")}</label>
                               <input
-                                type="password"
+                                type="text"
                                 className="form-control"
-                                value={loginPassword}
-                                onChange={(e) => setLoginPassword(e.target.value)}
+                                value={userName}
+                                disabled
                               />
                             </div>
                             <div className="form-group">
-                              <label>{t("new_password")}</label>
+                              <label>{t("user_email")}</label>
                               <input
-                                type="password"
+                                type="email"
                                 className="form-control"
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
+                                value={userEmail}
+                                disabled
                               />
                             </div>
                             <div className="form-group">
-                              <label>{t("confirm_new_password")}</label>
+                              <label>{t("login_id")}</label>
                               <input
-                                type="password"
+                                type="text"
                                 className="form-control"
-                                value={confirmPassword}
-                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                value={loginId}
+                                disabled
                               />
                             </div>
-                          </div>
 
-                          <div className="form-footer mt-3 mb-0">
-                            {updateLoading ? (
-                              <button type="button" className="btn btn-default mr-0">
-                                {t("save_changes")}...
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setUpdateLoading(true);
-                                  UpdateProfile();
-                                }}
-                                className="btn btn-primary mr-0"
-                              >
-                                {t("save_changes")}
-                              </button>
-                            )}
-                          </div>
-                        </form>
+                            <div className="change-password mt-4">
+                              <h3 className="text-uppercase mb-2">
+                                {t("password_change")}
+                              </h3>
+                              <div className="form-group">
+                                <label>{t("current_password")}</label>
+                                <input
+                                  type="password"
+                                  className="form-control"
+                                  value={loginPassword}
+                                  onChange={(e) => setLoginPassword(e.target.value)}
+                                />
+                              </div>
+                              <div className="form-group">
+                                <label>{t("new_password")}</label>
+                                <input
+                                  type="password"
+                                  className="form-control"
+                                  value={newPassword}
+                                  onChange={(e) => setNewPassword(e.target.value)}
+                                />
+                              </div>
+                              <div className="form-group">
+                                <label>{t("confirm_new_password")}</label>
+                                <input
+                                  type="password"
+                                  className="form-control"
+                                  value={confirmPassword}
+                                  onChange={(e) => setConfirmPassword(e.target.value)}
+                                />
+                              </div>
+                            </div>
+
+                            <div className="form-footer mt-3 mb-0">
+                              {updateLoading ? (
+                                <button type="button" className="btn btn-default mr-0">
+                                  {t("save_changes")}...
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setUpdateLoading(true);
+                                    UpdateProfile();
+                                  }}
+                                  className="btn btn-primary mr-0"
+                                >
+                                  {t("save_changes")}
+                                </button>
+                              )}
+                            </div>
+                          </form>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
+              
             </div>
           </main>
       }

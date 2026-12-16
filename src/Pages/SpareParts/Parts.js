@@ -1716,7 +1716,7 @@ const Parts = () => {
 
   return (
     <div
-      className="header-bottom parts-page"
+      className="header-bottom parts-page main-container"
       dir={dir === "rtl" ? "rtl" : "ltr"}
     >
       <Helmet>

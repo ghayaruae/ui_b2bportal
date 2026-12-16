@@ -209,7 +209,7 @@
 //           str_id: strIdValue,
 //           vehicleType: Number(vehicleType)
 //         };
-        
+
 //         if (pcId) params.pc_id = pcId;
 
 //         const response = await axiosGet(url, params);
@@ -1321,10 +1321,9 @@ const NoCarSelected = () => {
       setLoading(true);
 
       const response = await axiosGet(
-        `/Parts/${
-          pc_id
-            ? "GetDepartmentPartsByWithCars"
-            : "GetDepartmentPartsByWithoutCars"
+        `/Parts/${pc_id
+          ? "GetDepartmentPartsByWithCars"
+          : "GetDepartmentPartsByWithoutCars"
         }`,
         {
           str_id: STR_ID,
@@ -1377,10 +1376,9 @@ const NoCarSelected = () => {
       isLoadMoreRef.current = true;
 
       const response = await axiosGet(
-        `/Parts/${
-          pc_id
-            ? "GetDepartmentPartsByWithCars"
-            : "GetDepartmentPartsByWithoutCars"
+        `/Parts/${pc_id
+          ? "GetDepartmentPartsByWithCars"
+          : "GetDepartmentPartsByWithoutCars"
         }`,
         {
           str_id: STR_ID,
@@ -1541,9 +1539,8 @@ const NoCarSelected = () => {
       <div className="carousel-button-group">
         <button
           type="button"
-          className={`btn btn-outline-dark btn-sm no-car-carousel-prev ${
-            currentSlide === 0 ? "disabled" : ""
-          }`}
+          className={`btn btn-outline-dark btn-sm no-car-carousel-prev ${currentSlide === 0 ? "disabled" : ""
+            }`}
           onClick={() => previous()}
           aria-label="Previous brands"
         >
@@ -1611,9 +1608,8 @@ const NoCarSelected = () => {
           .map((brand, index) => (
             <div
               key={`brand-${brand.sup_id}-${index}`}
-              className={`no-car-brand-item ${
-                selectedBrands.includes(brand.sup_id) ? "selected" : ""
-              }`}
+              className={`no-car-brand-item ${selectedBrands.includes(brand.sup_id) ? "selected" : ""
+                }`}
               onClick={() => {
                 const brandName = (brand.sup_brand || "")
                   .trim()
@@ -1652,8 +1648,7 @@ const NoCarSelected = () => {
       `${slugify(`${part.ART_SEARCH_NUMBER}`.toLowerCase())}/` +
       `${part?.ART_SUP_BRAND}`;
 
-    const partSlug =
-      `${productSlug}-${part.ART_SEARCH_NUMBER}-${part?.ART_SUP_ID}`;
+    const partSlug = `${productSlug}-${part.ART_SEARCH_NUMBER}-${part?.ART_SUP_ID}`;
 
     const partImg = part.MEDIA_SOURCE || default_image;
 
@@ -1665,19 +1660,11 @@ const NoCarSelected = () => {
         <PartsHorizontalCard
           partImg={partImg}
           criteria={part.ARTICLE_CRITERIA_JSON}
-          url={
-            part.ART_TYPE === "OENumber"
-              ? `/OE-Spare-Parts/Details/${oePartSlug}`
-              : `/Spare-Parts/Details/${partSlug}`
-          }
+          url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${oePartSlug}` : `/Spare-Parts/Details/${partSlug}`}
           id={part.ART_ID}
           title={part.PRODUCT_GROUP ?? part?.ART_PRODUCT_NAME}
           number={part.ART_ARTICLE_NR}
-          price={
-            business_type === 1
-              ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2)
-              : Number(part?.VD_BB_PRICE ?? 0).toFixed(2)
-          }
+          price={business_type === 1 ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2) : Number(part?.VD_BB_PRICE ?? 0).toFixed(2)}
           display_price={part.display_price ?? 0}
           mrp={
             part.VD_PRICE_MRP ??
@@ -1711,7 +1698,7 @@ const NoCarSelected = () => {
 
   return (
     <div
-      className="header-bottom no-car-parts-page"
+      className="header-bottom no-car-parts-page main-container"
       dir={dir === "rtl" ? "rtl" : "ltr"}
     >
       <Helmet>
@@ -1737,9 +1724,8 @@ const NoCarSelected = () => {
               <h2 className="no-car-page-title">{title}</h2>
 
               <div
-                className={`no-car-filter-section ${
-                  isSticky ? "no-car-filter-sticky" : ""
-                }`}
+                className={`no-car-filter-section ${isSticky ? "no-car-filter-sticky" : ""
+                  }`}
               >
                 {isSticky ? (
                   <div className="no-car-sticky-inner">
@@ -1800,11 +1786,10 @@ const NoCarSelected = () => {
                     {positions.map((position, index) => (
                       <div
                         key={`${position.position}-${index}`}
-                        className={`no-car-position-item ${
-                          selectedPositions.includes(position.position)
-                            ? "selected"
-                            : ""
-                        }`}
+                        className={`no-car-position-item ${selectedPositions.includes(position.position)
+                          ? "selected"
+                          : ""
+                          }`}
                         onClick={() =>
                           togglePosition(position.position)
                         }
@@ -1883,9 +1868,8 @@ const NoCarSelected = () => {
                       <nav>
                         <ul className="selected-pagination">
                           <li
-                            className={`selected-page-btn ${
-                              page === 1 ? "disabled" : ""
-                            }`}
+                            className={`selected-page-btn ${page === 1 ? "disabled" : ""
+                              }`}
                             onClick={() =>
                               page > 1 && handlePageChange(page - 1)
                             }
@@ -1896,9 +1880,8 @@ const NoCarSelected = () => {
                           {getPageNumbers().map((item, index) => (
                             <li
                               key={`${item}-${index}`}
-                              className={`selected-page-btn ${
-                                item === page ? "active" : ""
-                              } ${item === "..." ? "dots" : ""}`}
+                              className={`selected-page-btn ${item === page ? "active" : ""
+                                } ${item === "..." ? "dots" : ""}`}
                               onClick={() =>
                                 item !== "..." &&
                                 handlePageChange(item)
@@ -1909,9 +1892,8 @@ const NoCarSelected = () => {
                           ))}
 
                           <li
-                            className={`selected-page-btn ${
-                              page === totalPages ? "disabled" : ""
-                            }`}
+                            className={`selected-page-btn ${page === totalPages ? "disabled" : ""
+                              }`}
                             onClick={() =>
                               page < totalPages &&
                               handlePageChange(page + 1)
