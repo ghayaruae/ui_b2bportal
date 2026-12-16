@@ -1323,7 +1323,8 @@ const NoCarSelected = () => {
       const response = await axiosGet(
         `/Parts/${pc_id
           ? "GetDepartmentPartsByWithCars"
-          : "GetDepartmentPartsByWithoutCars"
+          // : "GetDepartmentPartsByWithoutCars"
+          : "GetDepartmentPartsList"
         }`,
         {
           str_id: STR_ID,
