@@ -804,6 +804,7 @@ const ByBrands = () => {
                             </button>
                           </div>
                         </td>
+                        
                         <td style={{ verticalAlign: 'middle' }}>
                           <div onClick={() => {
                             if (isFavorite) {

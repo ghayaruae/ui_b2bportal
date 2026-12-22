@@ -110,9 +110,6 @@ const ShopByGradesOptions = ({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // ✅ Reset the carousel back to slide 0 whenever filters are cleared
-    // (brand selected / clear-all-filters → selectedGrades becomes empty).
-    // User's requirement: "reset hoga agar filter tu starting me hi rehna".
     useEffect(() => {
         const wasSelected = prevGradesCountRef.current > 0;
         const isNowEmpty = selectedGrades.length === 0;
@@ -205,15 +202,6 @@ const ShopByGradesOptions = ({
                         key={`${grade.value}-${index}`}
                         className="grade-carousel-item-wrapper"
                     >
-                        {/* <button
-                            type="button"
-                            className={`grade-carousel-item ${selectedGrades?.includes(grade.value) ? "active" : ""
-                                }`}
-                            onClick={() => onGradeSelect?.(grade.value)}
-                        >
-                            {grade.value} ({grade.stock_available_qty || 0})
-                        </button> */}
-
                         <button
                             type="button"
                             className={`grade-carousel-item ${selectedGrades?.includes(grade.value) ? "active" : ""

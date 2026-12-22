@@ -86,7 +86,7 @@ const SearchWithMultiPart = ({ onMultiPartClick, stacked = false }) => (
       <SearchBar />
     </div>
 
-    <button
+    {/* <button
       type="button"
       className="ghx-multipart-btn"
       onClick={onMultiPartClick}
@@ -94,7 +94,21 @@ const SearchWithMultiPart = ({ onMultiPartClick, stacked = false }) => (
     >
       <i className="fas fa-layer-group"></i>
       <span>Multiple Part Search</span>
-    </button>
+    </button> */}
+
+    <div className="ghx-multipart-wrapper">
+      <span className="ghx-multipart-new-badge">NEW</span>
+
+      <button
+        type="button"
+        className="ghx-multipart-btn"
+        onClick={onMultiPartClick}
+        aria-label="Multiple Part Search"
+      >
+        <i className="fas fa-layer-group"></i>
+        <span>Multiple Part Search</span>
+      </button>
+    </div>
   </div>
 );
 
@@ -431,20 +445,22 @@ const Header = ({ openDrawer, isMobile }) => {
 
               {/* MY CREDIT INFO */}
               <div className="ghx-user-option">
-                <i className="fas fa-wallet"></i>
+                <i className="fas fa-wallet" style={{
+                  color: "#1e2f3f"
+                }}></i>
                 <div
                   className="ghx-user-details"
                   onClick={() => navigate("/MyAccount/CreditStatement")}
                 >
-                  <strong>My Credit Info</strong>
-                  <small>Check Credit Balance
+                  <strong style={{ color: "#1e2f3f" }}>My Credit Info</strong>
+                  <small style={{ color: "#1e2f3f" }}>Check Credit Balance
                     <i className="fas fa-chevron-down"></i>
                   </small>
                 </div>
               </div>
 
               <div className="ghx-user-option" ref={garageRef}>
-                <i className={vehicleIcon}></i>
+                <i className={vehicleIcon} style={{ color: "#1e2f3f" }}></i>
                 <div
                   className="ghx-user-details"
                   id="dropdownMenuButton"
@@ -454,8 +470,8 @@ const Header = ({ openDrawer, isMobile }) => {
                   }}
                   aria-expanded={showGarageDropdown}
                 >
-                  <strong>{vehicleLabel}</strong>
-                  <small>
+                  <strong style={{ color: "#1e2f3f" }}>{vehicleLabel}</strong>
+                  <small style={{ color: "#1e2f3f" }}>
                     {vehicleSubtitle}
                     <i className="fas fa-chevron-down"></i>
                   </small>
@@ -468,13 +484,13 @@ const Header = ({ openDrawer, isMobile }) => {
 
               {/* MY ACCOUNT */}
               <div className="ghx-user-option">
-                <i className="far fa-user"></i>
+                <i className="far fa-user" style={{ color: "#1e2f3f" }}></i>
                 <div
                   className="ghx-user-details"
                   onClick={() => navigate("/MyAccount")}
                 >
-                  <strong>My Account</strong>
-                  <small>
+                  <strong style={{ color: "#1e2f3f" }}>My Account</strong>
+                  <small style={{ color: "#1e2f3f" }}>
                     Login / Register
                     <i className="fas fa-chevron-down"></i>
                   </small>
@@ -489,12 +505,12 @@ const Header = ({ openDrawer, isMobile }) => {
                 onClick={() => navigate("/basket")}
               >
                 <div className="ghx-cart-icon">
-                  <i className="fas fa-shopping-cart"></i>
+                  <i className="fas fa-shopping-cart" style={{ color: "#1e2f3f" }}></i>
                   <span>{cartItems?.length || 0}</span>
                 </div>
 
                 <div className="ghx-user-details">
-                  <strong>Cart</strong>
+                  <strong >Cart</strong>
                 </div>
 
                 {isCartDropdownOpen && (

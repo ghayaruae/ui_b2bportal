@@ -19,7 +19,6 @@ const TrainingModal = ({ show, onClose }) => {
     const videoUrl =
         Config.country === "ksa"
             ? "https://www.youtube.com/embed/GqzTseUQrHc?autoplay=1"
-            // : "https://www.youtube.com/embed/K2WF6Qsn_q8?autoplay=1";
             : "https://www.youtube.com/embed/LqjBCilZJIc?autoplay=1";
 
     return (

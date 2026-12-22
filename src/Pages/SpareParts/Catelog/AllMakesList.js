@@ -3,9 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ConfigContext } from '../../../Context/ConfigContext';
 import { Helmet } from 'react-helmet';
-import RecentViews from '../../Home/RecentViews';
 import CarInfoBox from '../../Cars/CarInfoBox';
-import Offers from "../../Home/Offers";
 
 const AllMakesList = () => {
   const { t } = useTranslation();
@@ -61,8 +59,6 @@ const AllMakesList = () => {
               })
             }
           </div>
-          {/* <Offers />
-          <RecentViews /> */}
 
         </div>
       </div>

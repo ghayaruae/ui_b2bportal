@@ -22,6 +22,7 @@ import SimilarCharacteristics from '../PartDetails/SimilarCharacteristics';
 import OESimilarParts from './OESimilarParts';
 import { UseRewardsPoints } from '../../../Components/GlobalFunctions';
 import { axiosGet } from '../../../Apis/axiosMethods';
+import OEGroupsSection from '../PartDetails/OEGroupsSection';
 
 const OEPartDetails = () => {
 
@@ -1015,6 +1016,7 @@ const OEPartDetails = () => {
 
                       {partInfo && <CompatibilityCars ART_ID={partInfo?.ART_ID} invalidPartMatch={invalidPartMatch} />}
                       {partInfo && <OESimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
+                      {Number(business_id) === 250801 && partInfo && <OEGroupsSection ART_ID={partInfo?.ART_ID} part={partInfo} />}
                       {partInfo && <SimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
 
 

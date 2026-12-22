@@ -2548,6 +2548,7 @@ const Wiper = () => {
                                                                     SUP_WARRANTY={part?.SUP_WARRANTY ? part?.SUP_WARRANTY : part?.stock_warranty}
                                                                     stock_delivery_days={part?.stock_delivery_days}
                                                                     saveScrollPosition={saveScrollPosition}
+                                                                    index={index}
                                                                 />
                                                             </div>
                                                         );

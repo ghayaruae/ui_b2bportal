@@ -31,20 +31,41 @@ const OESimilarParts = ({ ART_ID, part }) => {
             }
             );
 
+            // if (data?.success) {
+            //     const uniqueCrosses = Array.from(
+            //         new Map(
+            //             (data.data || []).map((cross) => [
+            //                 `${cross.ART_SUP_BRAND || ""}-${cross.ARL_SEARCH_NUMBER || ""}`
+            //                     .trim()
+            //                     .toLowerCase(),
+            //                 cross,
+            //             ])
+            //         ).values()
+            //     );
+
+            //     setCrosses(uniqueCrosses);
+            // }
+
             if (data?.success) {
                 const uniqueCrosses = Array.from(
                     new Map(
-                        (data.data || []).map((cross) => [
-                            `${cross.ART_SUP_BRAND || ""}-${cross.ARL_SEARCH_NUMBER || ""}`
-                                .trim()
-                                .toLowerCase(),
-                            cross,
-                        ])
+                        (data.data || [])
+                            .filter((cross) =>
+                                String(cross.ARL_SEARCH_NUMBER || "").trim().toLowerCase() !==
+                                String(part_number || "").trim().toLowerCase()
+                            )
+                            .map((cross) => [
+                                `${cross.ART_SUP_BRAND || ""}-${cross.ARL_SEARCH_NUMBER || ""}`
+                                    .trim()
+                                    .toLowerCase(),
+                                cross,
+                            ])
                     ).values()
                 );
 
                 setCrosses(uniqueCrosses);
             }
+
         } catch (error) {
             console.error("Error fetching cross OE parts:", error);
         } finally {

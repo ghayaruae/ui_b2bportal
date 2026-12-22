@@ -28,6 +28,7 @@ import { UseRewardsPoints } from '../../../Components/GlobalFunctions';
 import { axiosGet } from '../../../Apis/axiosMethods';
 import { default_image } from '../../../Images';
 import Config from '../../../appConfig';
+import OEGroupsSection from './OEGroupsSection';
 
 const PartDetails = () => {
   const { t } = useTranslation();
@@ -45,6 +46,8 @@ const PartDetails = () => {
     business_type,
     business_id
   } = useContext(ConfigContext);
+
+  console.log("business_id", business_id)
 
   const {
     AddToCart,
@@ -1349,6 +1352,14 @@ const PartDetails = () => {
 
                   {partInfo && <CompatibilityCars ART_ID={partInfo[0].ART_ID} invalidPartMatch={invalidPartMatch} />}
                   {partInfo && <OESection ART_ID={partInfo[0].ART_ID} part={partInfo[0]} />}
+
+                  {
+                    Number(business_id) === 250801 &&
+                    partInfo && <OEGroupsSection
+                      ART_ID={partInfo[0].ART_ID}
+                      part={partInfo[0]}
+                    />
+                  }
                   {partInfo && <SimilarParts ART_ID={partInfo[0].ART_ID} part={partInfo[0]} />}
 
                   {

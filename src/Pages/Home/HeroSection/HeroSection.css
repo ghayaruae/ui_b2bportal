@@ -19,6 +19,14 @@
    HERO BANNER
 ========================================= */
 
+.truck-banner {
+  background-image: url("https://business.ghayar.com/assets/images/resize/top_bar_truck_v004.png");
+}
+
+.car-banner {
+  background-image: url("https://business.ghayar.com/assets/images/resize/top_bar_car_v004.png");
+}
+
 .hero-banner {
   position: relative;
 
@@ -27,7 +35,6 @@
   min-height: 0;
   aspect-ratio: 10.83 / 1;
 
-  background-image: url("https://business.ghayar.com/assets/images/HeroSection/strip_with_icon_v001.png");
   background-position: center center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -79,10 +86,11 @@
   gap: 0.75cqw;
 
   font-size: max(11px, 1.15cqw);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.2;
 
-  color: #ffffff;
+  /* color: #ffffff; */
+  color: #34465a;
 
   white-space: nowrap;
   overflow: hidden;
@@ -198,10 +206,10 @@
   margin: 0.23cqw 0 0;
 
   font-size: max(9px, 1cqw);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.2;
 
-  color: #ffffff;
+  color: #34465a;
   text-align: center;
 
   white-space: nowrap;

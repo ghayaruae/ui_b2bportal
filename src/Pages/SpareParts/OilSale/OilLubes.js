@@ -830,11 +830,7 @@ const OilLubes = () => {
         setSelectedBrandTags(selectedFilters?.brands || []);
         setSelectedProductId(nextProductId);
 
-        const gradeValues = (shopByGrades || [])
-            .map((g) => g?.value)
-            .filter(
-                (v) => v !== null && v !== undefined
-            );
+        const gradeValues = (shopByGrades || []).map((g) => g?.value).filter((v) => v !== null && v !== undefined);
 
         const isGradeValue = (v) =>
             gradeValues.some(
@@ -1568,7 +1564,7 @@ const OilLubes = () => {
                 </div>
             ) : (
                 <div
-                    className="header-bottom oil-lubes-page main-container" 
+                    className="header-bottom oil-lubes-page main-container"
                     style={{
                         borderBottom: "1px solid rgb(226, 226, 226)",
                         marginBottom: "10px",
@@ -1859,32 +1855,13 @@ const OilLubes = () => {
                                                                 <PartsHorizontalCard
                                                                     partImg={partImg}
                                                                     criteria={part.ARTICLE_CRITERIA_JSON}
-                                                                    url={
-                                                                        part.ART_TYPE === "OENumber"
-                                                                            ? `/OE-Spare-Parts/Details/${OE_part_slug}`
-                                                                            : `/Spare-Parts/Details/${part_slug}`
-                                                                    }
+                                                                    url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
                                                                     id={part.ART_ID}
-                                                                    title={
-                                                                        part.PRODUCT_GROUP ??
-                                                                        part?.ART_PRODUCT_NAME
-                                                                    }
+                                                                    title={part.PRODUCT_GROUP ?? part?.ART_PRODUCT_NAME}
                                                                     number={part.ART_ARTICLE_NR}
-                                                                    price={
-                                                                        business_type === 1
-                                                                            ? Number(
-                                                                                part?.VD_BG_PRICE ?? 0
-                                                                            ).toFixed(2)
-                                                                            : Number(
-                                                                                part?.VD_BB_PRICE ?? 0
-                                                                            ).toFixed(2)
-                                                                    }
+                                                                    price={business_type === 1 ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2) : Number(part?.VD_BB_PRICE ?? 0).toFixed(2)}
                                                                     display_price={part.display_price ?? 0}
-                                                                    mrp={
-                                                                        part.VD_PRICE_MRP ??
-                                                                        part?.stock_price_mrp ??
-                                                                        0
-                                                                    }
+                                                                    mrp={part.VD_PRICE_MRP ?? part?.stock_price_mrp ?? 0}
                                                                     display_price_mrp={part.display_price_mrp ?? 0}
                                                                     qty={part.VD_QTY}
                                                                     imgUrl={partImg}
@@ -1901,6 +1878,7 @@ const OilLubes = () => {
                                                                     SUP_WARRANTY={part?.SUP_WARRANTY}
                                                                     stock_delivery_days={part?.stock_delivery_days}
                                                                     saveScrollPosition={saveScrollPosition}
+                                                                    index={index}
                                                                 />
                                                             </div>
                                                         );

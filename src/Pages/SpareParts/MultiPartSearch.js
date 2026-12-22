@@ -1,4 +1,3 @@
-
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { axiosPost } from "../../Apis/axiosMethods";
 import { ConfigContext } from "../../Context/ConfigContext";
@@ -9,12 +8,19 @@ import { default_image } from "../../Images";
 import slugify from "slugify";
 import * as XLSX from "xlsx";
 
+import {
+    saveMultiplePartFile,
+    getMultiplePartFile,
+    deleteMultiplePartFile
+} from "../../Helper/MultiplePartSearchStorage";
+
 const API_ENDPOINT = "/Parts/UploadMultiplePartSearch";
 const LIMIT = 50;
 
 const MultiPartSearch = () => {
     const fileInputRef = useRef(null);
     const hasRestoredScroll = useRef(false);
+    const hasStartedFileRestore = useRef(false);
 
     const {
         apiHeaderFile,
@@ -30,6 +36,12 @@ const MultiPartSearch = () => {
 
     const [totalParts, setTotalParts] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
+
+    const [totalUploaded, setTotalUploaded] = useState(0);
+    const [totalFound, setTotalFound] = useState(0);
+    const [totalNotFound, setTotalNotFound] = useState(0);
+
+    const [notFoundParts, setNotFoundParts] = useState([]);
 
     const [page, setPage] = useState(pageFromUrl);
     const [next, setNext] = useState(false);
@@ -48,9 +60,9 @@ const MultiPartSearch = () => {
     // Download Sample
     const downloadSample = () => {
         const csvContent = [
-            "PART NUMBER,QTY",
-            "33526764418,1",
-            "17127799184,1"
+            "PART NUMBER",
+            "33526764418",
+            "17127799184"
         ].join("\r\n");
 
         const blob = new Blob(["\uFEFF" + csvContent], {
@@ -116,7 +128,11 @@ const MultiPartSearch = () => {
                 };
             }
 
-            const headerIndex = rows[0].findIndex(value => String(value).trim().toUpperCase() === "PART NUMBER");
+            const headerIndex = rows[0].findIndex(
+                value =>
+                    String(value).replace(/^\uFEFF/, "").trim().toUpperCase() ===
+                    "PART NUMBER"
+            );
 
             if (headerIndex === -1) {
                 return {
@@ -165,24 +181,52 @@ const MultiPartSearch = () => {
         }
     };
 
+    // Reset Search Data
+    const resetSearchData = () => {
+        setParts([]);
+
+        setTotalParts(0);
+        setTotalPages(0);
+
+        setTotalUploaded(0);
+        setTotalFound(0);
+        setTotalNotFound(0);
+
+        setNotFoundParts([]);
+
+        setPage(1);
+        setNext(false);
+        setPrev(false);
+
+        setError("");
+        setSuccessMessage("");
+    };
+
     // Upload / Pagination API
-    const fetchParts = async (file, requestedPage = 1, isNewUpload = false) => {
+    const fetchParts = async (
+        file,
+        requestedPage = 1,
+        isNewUpload = false,
+        scrollToTop = true
+    ) => {
         if (!file || isUploading || isLoadingParts) return;
 
         if (isNewUpload) {
+            const saved = await saveMultiplePartFile(file);
+
+            if (!saved) {
+                setError("Unable to save uploaded file. Please try again.");
+                return;
+            }
+
             setIsUploading(true);
             setSelectedFile(file);
-            setParts([]);
-            setTotalParts(0);
-            setTotalPages(0);
-            setPage(1);
-            setNext(false);
-            setPrev(false);
-            setError("");
-            setSuccessMessage("");
-            hasRestoredScroll.current = true;
 
+            resetSearchData();
+
+            hasRestoredScroll.current = true;
             sessionStorage.removeItem("no_car_page_scroll");
+
         } else {
             setIsLoadingParts(true);
             setError("");
@@ -208,6 +252,12 @@ const MultiPartSearch = () => {
             if (result?.success) {
                 setParts(result?.data || []);
 
+                setTotalUploaded(Number(result?.total_uploaded || 0));
+                setTotalFound(Number(result?.total_found || 0));
+                setTotalNotFound(Number(result?.total_not_found || 0));
+
+                setNotFoundParts(result?.not_found_parts || []);
+
                 setTotalParts(Number(result?.total_records || 0));
                 setTotalPages(Number(result?.total_pages || 0));
 
@@ -218,16 +268,18 @@ const MultiPartSearch = () => {
 
                 setSuccessMessage(
                     isNewUpload
-                        ? "File uploaded and parts loaded successfully."
+                        ? "File uploaded and parts processed successfully."
                         : ""
                 );
 
                 updatePageUrl(Number(result?.page || requestedPage));
 
-                window.scrollTo({
-                    top: 0,
-                    behavior: "smooth"
-                });
+                if (scrollToTop) {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                }
 
             } else {
                 setError(
@@ -264,9 +316,11 @@ const MultiPartSearch = () => {
 
         if (!allowedExtensions.includes(extension)) {
             setSelectedFile(null);
+
             setError(
                 "Please upload only Excel (.xlsx, .xls) or CSV files."
             );
+
             return;
         }
 
@@ -295,20 +349,20 @@ const MultiPartSearch = () => {
     };
 
     // Remove File
-    const removeFile = () => {
+    const removeFile = async () => {
         if (isUploading || isLoadingParts) return;
 
+        await deleteMultiplePartFile();
+
         setSelectedFile(null);
-        setParts([]);
-        setTotalParts(0);
-        setTotalPages(0);
-        setPage(1);
-        setNext(false);
-        setPrev(false);
-        setError("");
-        setSuccessMessage("");
+
+        resetSearchData();
 
         updatePageUrl(1);
+
+        sessionStorage.removeItem("no_car_page_scroll");
+
+        hasRestoredScroll.current = false;
     };
 
     // File Size
@@ -381,40 +435,70 @@ const MultiPartSearch = () => {
         );
     };
 
+    // Restore Previously Uploaded File
+    useEffect(() => {
+        if (hasStartedFileRestore.current) return;
+
+        hasStartedFileRestore.current = true;
+
+        const restoreFile = async () => {
+            const savedFile = await getMultiplePartFile();
+
+            if (!savedFile) return;
+
+            setSelectedFile(savedFile);
+
+            fetchParts(
+                savedFile,
+                pageFromUrl,
+                false,
+                false
+            );
+        };
+
+        restoreFile();
+    }, []);
+
     // Restore Scroll Position
     useEffect(() => {
-        if (hasRestoredScroll.current) return;
+        if (isLoadingParts || !selectedFile) return;
 
         const savedPosition = sessionStorage.getItem("no_car_page_scroll");
 
         if (savedPosition === null) return;
 
         const targetPosition = Number(savedPosition);
+
         let attempts = 0;
+        let animationFrame;
 
         const restoreScroll = () => {
             window.scrollTo(0, targetPosition);
+
             attempts++;
 
             const reachedPosition =
                 Math.abs(window.scrollY - targetPosition) <= 2;
 
-            const reachedPageHeight =
-                document.documentElement.scrollHeight >=
-                targetPosition + window.innerHeight;
-
-            if (reachedPosition || reachedPageHeight || attempts >= 20) {
+            if (reachedPosition || attempts >= 30) {
                 hasRestoredScroll.current = true;
+
                 sessionStorage.removeItem("no_car_page_scroll");
+
                 return;
             }
 
-            requestAnimationFrame(restoreScroll);
+            animationFrame = requestAnimationFrame(restoreScroll);
         };
 
-        requestAnimationFrame(restoreScroll);
+        animationFrame = requestAnimationFrame(restoreScroll);
 
-    }, [parts.length]);
+        return () => {
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+            }
+        };
+    }, [isLoadingParts, selectedFile, parts.length]);
 
     return (
         <div className="main-container mt-5">
@@ -436,33 +520,12 @@ const MultiPartSearch = () => {
                                         </h5>
                                     </div>
 
-                                    <div className="d-flex align-items-center flex-wrap ml-auto mt-2 mt-md-0">
-
-                                        <button
-                                            type="button"
-                                            className="btn btn-sm btn-primary mr-2"
-                                            onClick={downloadSample}
-                                        >
-                                            <i className="fas fa-download mr-2"></i>
-                                            Download Sample
-                                        </button>
-
-                                        <button
-                                            type="button"
-                                            className="btn btn-sm btn-outline-success"
-                                            disabled={isUploading || isLoadingParts}
-                                            onClick={() => fileInputRef.current?.click()}
-                                        >
-                                            <i className="fas fa-file-import mr-2"></i>
-                                            Import Excel
-                                        </button>
-
-                                    </div>
                                 </div>
                             </div>
 
                             {/* Card Body */}
                             <div className="card-body">
+
                                 <div className="row justify-content-center">
                                     <div className="col-12">
 
@@ -519,10 +582,9 @@ const MultiPartSearch = () => {
 
                                             <div className="mb-1">
                                                 <i
-                                                    className="fas fa-cloud-upload-alt"
+                                                    className="fas fa-cloud-upload-alt text-success"
                                                     style={{
                                                         fontSize: "55px",
-                                                        color: "#cc000b"
                                                     }}
                                                 ></i>
                                             </div>
@@ -537,19 +599,14 @@ const MultiPartSearch = () => {
 
                                             <button
                                                 type="button"
-                                                className="btn btn-sm text-white px-4 mb-1"
-                                                style={{
-                                                    backgroundColor: "#cc000b",
-                                                    borderColor: "#cc000b"
-                                                }}
-                                                disabled={isUploading || isLoadingParts}
+                                                className="btn mb-1 btn-sm btn-primary mr-2"
                                                 onClick={(e) => {
                                                     e.stopPropagation();
-                                                    fileInputRef.current?.click();
+                                                    downloadSample();
                                                 }}
                                             >
-                                                <i className="fas fa-folder-open mr-1"></i>
-                                                Browse Files
+                                                <i className="fas fa-download mr-2"></i>
+                                                Download Sample
                                             </button>
 
                                             <div>
@@ -622,8 +679,143 @@ const MultiPartSearch = () => {
                                                 {successMessage}
                                             </div>
                                         )}
+
                                     </div>
                                 </div>
+
+                                {/* Upload Summary */}
+                                {selectedFile && !isUploading && totalUploaded > 0 && (
+                                    <div className="row justify-content-center mt-1">
+                                        <div className="col-12">
+
+                                            <div className="card border-0 shadow-sm">
+                                                <div className="card-body">
+
+                                                    <h6 className="font-weight-bold mb-1">
+                                                        <i className="fas fa-chart-pie mr-2 text-primary"></i>
+                                                        Upload Summary
+                                                    </h6>
+
+                                                    <div className="row mb-1">
+
+                                                        {/* Total Uploaded */}
+                                                        <div className="col-12 col-md-4">
+                                                            <div className="border rounded p-3">
+                                                                <div className="text-muted small">
+                                                                    Total Uploaded
+                                                                </div>
+
+                                                                <h3 className="font-weight-bold mb-0">
+                                                                    {totalUploaded}
+                                                                </h3>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Found */}
+                                                        <div className="col-12 col-md-4">
+                                                            <div
+                                                                className="border rounded p-3"
+                                                                style={{
+                                                                    background: "#f0fff5",
+                                                                    borderColor: "#c3e6cb"
+                                                                }}
+                                                            >
+                                                                <div className="text-success small">
+                                                                    Parts Found
+                                                                </div>
+
+                                                                <h3 className="font-weight-bold text-success mb-0">
+                                                                    {totalFound}
+                                                                </h3>
+                                                            </div>
+                                                        </div>
+
+                                                        {/* Not Found */}
+                                                        <div className="col-12 col-md-4">
+                                                            <div
+                                                                className="border rounded p-3"
+                                                                style={{
+                                                                    background: "#fff5f5",
+                                                                    borderColor: "#f5c6cb"
+                                                                }}
+                                                            >
+                                                                <div className="text-danger small">
+                                                                    Parts Not Found
+                                                                </div>
+
+                                                                <h3 className="font-weight-bold text-danger mb-0">
+                                                                    {totalNotFound}
+                                                                </h3>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                    {/* Missing Part Numbers */}
+                                                    {notFoundParts.length > 0 ? (
+
+                                                        <div
+                                                            className="rounded p-3"
+                                                            style={{
+                                                                background: "#fff8f8",
+                                                                border: "1px solid #f5c6cb"
+                                                            }}
+                                                        >
+
+                                                            <div className="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+                                                                <h6 className="font-weight-bold text-danger mb-0">
+                                                                    <i className="fas fa-exclamation-circle mr-2"></i>
+                                                                    Not Found Part Numbers
+                                                                </h6>
+
+                                                                <span className="badge badge-danger">
+                                                                    {notFoundParts.length} Missing
+                                                                </span>
+
+                                                            </div>
+
+                                                            <div
+                                                                className="d-flex flex-wrap"
+                                                                style={{
+                                                                    gap: "8px",
+                                                                    maxHeight: "180px",
+                                                                    overflowY: "auto"
+                                                                }}
+                                                            >
+
+                                                                {notFoundParts.map((partNumber, index) => (
+                                                                    <span
+                                                                        key={`${partNumber}-${index}`}
+                                                                        className="badge badge-light border text-danger p-2"
+                                                                        style={{
+                                                                            fontSize: "12px",
+                                                                            fontWeight: 600
+                                                                        }}
+                                                                    >
+                                                                        {partNumber}
+                                                                    </span>
+                                                                ))}
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    ) : (
+
+                                                        <div className="alert alert-success mb-0 mt-2">
+                                                            <i className="fas fa-check-circle mr-2"></i>
+                                                            All uploaded part numbers have matching parts.
+                                                        </div>
+
+                                                    )}
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                )}
 
                                 {/* Parts Section */}
                                 {selectedFile && !isUploading && (
@@ -652,21 +844,11 @@ const MultiPartSearch = () => {
 
                                                             const partImg = part.MEDIA_SOURCE || default_image;
 
-                                                            const productSlug = slugify(
-                                                                (part?.ART_PRODUCT_NAME || "-")
-                                                                    .replace(/,/g, "")
-                                                                    .toLowerCase()
-                                                            );
+                                                            const productSlug = slugify((part?.ART_PRODUCT_NAME || "-").replace(/,/g, "").toLowerCase());
+                                                            const oePartSlug = `${slugify(productSlug.toLowerCase())}-` + `${slugify(`${part.ART_SEARCH_NUMBER}`.toLowerCase())}/` + `${part?.ART_SUP_BRAND}`;
 
-                                                            const oePartSlug =
-                                                                `${slugify(productSlug.toLowerCase())}-` +
-                                                                `${slugify(`${part.ART_SEARCH_NUMBER}`.toLowerCase())}/` +
-                                                                `${part?.ART_SUP_BRAND}`;
-
-                                                            const price =
-                                                                business_type === 1
-                                                                    ? Number(part?.stock_bg_price ?? 0).toFixed(2)
-                                                                    : Number(part?.stock_bb_price ?? 0).toFixed(2);
+                                                            const partSlug = `${productSlug}-${part.ART_SEARCH_NUMBER}-${part?.ART_SUP_ID}`;
+                                                            const price = business_type === 1 ? Number(part?.stock_bg_price ?? 0).toFixed(2) : Number(part?.stock_bb_price ?? 0).toFixed(2);
 
                                                             return (
                                                                 <div
@@ -675,7 +857,7 @@ const MultiPartSearch = () => {
                                                                     <PartsHorizontalCard
                                                                         partImg={partImg}
                                                                         criteria={part.ARTICLE_CRITERIA_JSON}
-                                                                        url={`/OE-Spare-Parts/Details/${oePartSlug}`}
+                                                                        url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${oePartSlug}` : `/Spare-Parts/Details/${partSlug}`}
                                                                         id={part.ART_ID}
                                                                         title={part?.ART_PRODUCT_NAME}
                                                                         number={part.ART_ARTICLE_NR}
@@ -695,13 +877,11 @@ const MultiPartSearch = () => {
                                                                         art_type={part.ART_TYPE}
                                                                         mfa_id={part.E_MFA_ID}
                                                                         part={part}
-                                                                        SUP_WARRANTY={
-                                                                            part?.SUP_WARRANTY
-                                                                                ? part.SUP_WARRANTY
-                                                                                : part?.stock_warranty
-                                                                        }
+                                                                        SUP_WARRANTY={part?.SUP_WARRANTY ? part.SUP_WARRANTY : part?.stock_warranty}
                                                                         stock_delivery_days={part?.stock_delivery_days}
                                                                         saveScrollPosition={saveScrollPosition}
+                                                                        index={index}
+                                                                        isMultiSearch={true}
                                                                     />
                                                                 </div>
                                                             );

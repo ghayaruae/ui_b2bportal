@@ -1547,9 +1547,8 @@ const Parts = () => {
       <div className="carousel-button-group">
         <button
           type="button"
-          className={`btn btn-outline-dark btn-sm parts-carousel-prev ${
-            currentSlide === 0 ? "disabled" : ""
-          }`}
+          className={`btn btn-outline-dark btn-sm parts-carousel-prev ${currentSlide === 0 ? "disabled" : ""
+            }`}
           onClick={() => previous()}
           aria-label="Previous brands"
         >
@@ -1625,9 +1624,8 @@ const Parts = () => {
           .map((brand, index) => (
             <div
               key={`brand-${brand.sup_id}-${index}`}
-              className={`parts-brand-item ${
-                selectedBrands.includes(brand.sup_id) ? "selected" : ""
-              }`}
+              className={`parts-brand-item ${selectedBrands.includes(brand.sup_id) ? "selected" : ""
+                }`}
               onClick={() => {
                 const brandName = (brand.sup_brand || "")
                   .trim()
@@ -1709,6 +1707,7 @@ const Parts = () => {
           SUP_WARRANTY={part?.SUP_WARRANTY}
           stock_delivery_days={part?.stock_delivery_days}
           saveScrollPosition={saveScrollPosition}
+          index={index}
         />
       </div>
     );
@@ -1757,9 +1756,8 @@ const Parts = () => {
 
                 {/* Brand filters */}
                 <div
-                  className={`parts-filter-section ${
-                    isSticky ? "parts-filter-sticky" : ""
-                  }`}
+                  className={`parts-filter-section ${isSticky ? "parts-filter-sticky" : ""
+                    }`}
                 >
                   {isSticky ? (
                     <div className="parts-sticky-inner">
@@ -1818,11 +1816,10 @@ const Parts = () => {
                       {positions.map((position, index) => (
                         <div
                           key={`${position.position}-${index}`}
-                          className={`parts-position-item ${
-                            selectedPositions.includes(position.position)
+                          className={`parts-position-item ${selectedPositions.includes(position.position)
                               ? "selected"
                               : ""
-                          }`}
+                            }`}
                           onClick={() =>
                             togglePosition(position.position)
                           }
@@ -1902,9 +1899,8 @@ const Parts = () => {
                         <nav>
                           <ul className="selected-pagination">
                             <li
-                              className={`selected-page-btn ${
-                                page === 1 ? "disabled" : ""
-                              }`}
+                              className={`selected-page-btn ${page === 1 ? "disabled" : ""
+                                }`}
                               onClick={() =>
                                 page > 1 && handlePageChange(page - 1)
                               }
@@ -1915,9 +1911,8 @@ const Parts = () => {
                             {getPageNumbers().map((item, index) => (
                               <li
                                 key={`${item}-${index}`}
-                                className={`selected-page-btn ${
-                                  item === page ? "active" : ""
-                                } ${item === "..." ? "dots" : ""}`}
+                                className={`selected-page-btn ${item === page ? "active" : ""
+                                  } ${item === "..." ? "dots" : ""}`}
                                 onClick={() =>
                                   item !== "..." &&
                                   handlePageChange(item)
@@ -1928,9 +1923,8 @@ const Parts = () => {
                             ))}
 
                             <li
-                              className={`selected-page-btn ${
-                                page === totalPages ? "disabled" : ""
-                              }`}
+                              className={`selected-page-btn ${page === totalPages ? "disabled" : ""
+                                }`}
                               onClick={() =>
                                 page < totalPages &&
                                 handlePageChange(page + 1)

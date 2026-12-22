@@ -13,7 +13,9 @@ import { default_image } from "../../../Images";
 
 const SimilarParts = ({ ART_ID, STR_ID, part }) => {
 
-    const { setIsCartDropdownOpen, apiURL, currency,vehicleType } = useContext(ConfigContext);
+    console.log("part", part)
+
+    const { setIsCartDropdownOpen, apiURL, currency, vehicleType } = useContext(ConfigContext);
 
     const dir = localStorage.getItem('dir');
     const { t } = useTranslation();
@@ -84,7 +86,7 @@ const SimilarParts = ({ ART_ID, STR_ID, part }) => {
                 currency: currency,
                 limit: 50,
                 page: 1,
-          vehicleType: Number(vehicleType)
+                vehicleType: Number(vehicleType)
 
             });
 
@@ -98,32 +100,30 @@ const SimilarParts = ({ ART_ID, STR_ID, part }) => {
 
 
 
-    // useEffect(() => {
-    //     if (!part?.OEM_NUMBERS) return;
-
-    //     const firstLine = part.OEM_NUMBERS.split("\n")[0];
-
-    //     const oemNumber = firstLine.split(":")[1]?.trim();
-
-    //     if (oemNumber) {
-    //         GetParts(oemNumber);
-    //     }
-    // }, [part]);
-
     useEffect(() => {
-        if (!part?.OEM_NUMBERS) return;
+        if (!part?.OE_NUMBERS_CROSS) return;
 
-        const firstLine = part.OEM_NUMBERS.split("\n")[0];
+        try {
+            const oeNumbers = typeof part.OE_NUMBERS_CROSS === "string"
+                ? JSON.parse(part.OE_NUMBERS_CROSS)
+                : part.OE_NUMBERS_CROSS;
 
-        const oemNumber = firstLine
-            .split(":")[1]
-            ?.replace(/[\s-]+/g, "")
-            .trim();
+            if (!Array.isArray(oeNumbers) || oeNumbers.length === 0) return;
 
-        if (oemNumber) {
-            GetParts(oemNumber);
+            const oemNumber = oeNumbers[0]?.ARL_SEARCH_NUMBER
+                ?.replace(/[\s-]+/g, "")
+                .trim();
+
+            if (oemNumber) {
+                GetParts(oemNumber);
+            }
+
+        } catch (error) {
+            console.error("OE_NUMBERS_CROSS JSON Parse Error:", error);
         }
-    }, [part]);
+
+    }, [part?.OE_NUMBERS_CROSS]);
+
 
     const filteredParts = parts.filter(
         item => item.ART_SEARCH_NUMBER !== part?.ART_SEARCH_NUMBER
@@ -181,7 +181,6 @@ const SimilarParts = ({ ART_ID, STR_ID, part }) => {
                             >
                                 {/* IMAGE */}
                                 <Link
-                                    // onClick={() => navigate(`${url}`)}
                                     to={url}
                                     style={{
                                         height: '180px',

@@ -1323,8 +1323,7 @@ const NoCarSelected = () => {
       const response = await axiosGet(
         `/Parts/${pc_id
           ? "GetDepartmentPartsByWithCars"
-          // : "GetDepartmentPartsByWithoutCars"
-          : "GetDepartmentPartsList"
+          : "GetDepartmentPartsByWithoutCars"
         }`,
         {
           str_id: STR_ID,
@@ -1692,6 +1691,7 @@ const NoCarSelected = () => {
           }
           stock_delivery_days={part?.stock_delivery_days}
           saveScrollPosition={saveScrollPosition}
+          index={index}
         />
       </div>
     );
@@ -1712,7 +1712,7 @@ const NoCarSelected = () => {
         </div>
       ) : (
         <div className="container-fluid no-car-container">
-          <div className="row no-car-main-row">
+          <div className="row no-car-main-row mt-5">
             {/* Left section */}
             <aside className="col-12 col-lg-3 no-car-sidebar">
               <UniCarSearch

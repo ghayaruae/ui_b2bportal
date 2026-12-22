@@ -156,7 +156,7 @@
   display: grid;
   grid-template-columns:
     minmax(150px, 1fr)
-    minmax(300px, 560px)
+    minmax(300px, 620px)
     minmax(350px, 1fr);
   align-items: center;
   column-gap: 20px;
@@ -241,7 +241,7 @@
 
 .ghx-search-wrapper {
   width: 100%;
-  max-width: 560px;
+  max-width: 620px;
   min-width: 0;
   margin: 0 auto;
   padding: 0;
@@ -261,6 +261,101 @@
 .ghx-search-wrapper input {
   min-width: 0;
   max-width: 100%;
+}
+
+/* =========================================
+   SEARCH ROW: SearchBar + Multiple Part Search
+========================================= */
+.ghx-search-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ghx-search-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ghx-search-main > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ghx-header .ghx-multipart-btn {
+  position: relative;
+  z-index: 1000000000;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 7px;
+  margin: 0;
+  background: #cc000b;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  border: 1px solid #cc000b;
+  border-radius: 6px;
+  opacity: 1;
+  filter: none;
+  text-shadow: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.ghx-header .ghx-multipart-btn i {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #fff;
+}
+
+.ghx-header .ghx-multipart-btn span {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+
+.ghx-header .ghx-multipart-btn:hover {
+  background: #a90009;
+  border-color: #a90009;
+}
+
+.ghx-header .ghx-multipart-btn:active {
+  transform: scale(0.97);
+}
+
+.ghx-header .ghx-multipart-btn:focus-visible {
+  outline: 2px solid #cc000b;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   SEARCH INPUT FOCUS FIX
+   - allow text selection / caret inside the
+     header (parent has .prevent-select)
+========================================= */
+.ghx-header input,
+.ghx-header textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+  pointer-events: auto;
+  caret-color: auto;
 }
 
 .ghx-user-options {
@@ -357,6 +452,7 @@
   padding: 5px 15px;
   background: #fff;
   border-top: 1px solid #eee;
+  background: #0b1823;
 }
 
 .ghx-navigation > .container-fluid {
@@ -381,15 +477,15 @@
   min-width: 0;
   height: 40px;
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 10px;
   border-right: 1px solid #dedede;
   border-bottom: 2px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  color: #171717;
+  color: #fff;
   transition:
     color 0.25s ease,
     border-color 0.25s ease,
@@ -412,12 +508,12 @@
 }
 
 .ghx-navigation-item:hover {
-  color: #cc000b;
+  /* color: #cc000b; */
   border-bottom-color: #cc000b;
 }
 
 .ghx-navigation-item:hover i {
-  color: #cc000b;
+  /* color: #cc000b; */
   transform: translateY(-2px);
 }
 
@@ -432,9 +528,7 @@
 }
 
 .ghx-special-offer-item {
-  border-radius: 6px;
   z-index: 2;
-  border-right: 1px solid transparent !important;
   border-bottom: 2px solid transparent;
   background: transparent !important;
   transform: none !important;
@@ -443,23 +537,50 @@
 
 .ghx-special-offer-item i {
   display: inline-block;
-  color: #cc000b !important;
-  animation: specialOfferIconPulse 1.5s ease-in-out infinite;
+  /* color: #cc000b !important; */
+  color: #fff !important;
+  animation:
+    specialOfferIconPulse 1.5s ease-in-out infinite,
+    specialOfferIconShine 2s linear infinite;
 }
 
 .ghx-special-offer-item span {
   display: inline-block;
-  color: #172433 !important;
-  -webkit-text-fill-color: #172433 !important;
   font-weight: 900;
-  animation: none !important;
-  transform: none !important;
-  text-shadow: none !important;
-  filter: none !important;
+
+  /* background: linear-gradient(90deg, #cc000b 0%, #ffffff 50%, #cc000b 100%); */
+  background: #fff;
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    specialOfferIconPulse 1.5s ease-in-out infinite,
+    specialOfferIconShine 2s linear infinite;
+}
+
+@keyframes specialOfferTextBlink {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
 }
 
 .ghx-special-offer-item:hover {
   border-bottom-color: #cc000b !important;
+}
+
+@keyframes specialOfferIconShine {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
 }
 
 @keyframes specialOfferIconPulse {
@@ -511,25 +632,31 @@
 }
 
 .ghx-training-action {
-  background: #fff;
-  color: #cc000b;
-  border: 1px solid #cc000b;
+  background: #0b1823;
+  color: #fff;
+  border: 1px solid #fff;
+  /* color: #cc000b;
+  border: 1px solid #cc000b; */
 }
 
 .ghx-training-action i,
 .ghx-training-action span {
-  color: #cc000b;
+  /* color: #cc000b; */
+  color: #fff;
 }
 
 .ghx-training-action:hover {
-  background: #cc000b;
+  background: #fff;
+  border-color: #fff;
+  color: #cc000b;
+  /* background: #cc000b;
   border-color: #cc000b;
-  color: #fff;
+  color: #fff; */
 }
 
 .ghx-training-action:hover i,
 .ghx-training-action:hover span {
-  color: #fff;
+  color: #0b1823;
 }
 
 .ghx-mobile-bar {
@@ -599,6 +726,8 @@
   border-radius: 50%;
 }
 
+/* SMALL LAPTOPS 992px - 1250px */
+
 @media (min-width: 992px) and (max-width: 1250px) {
   .ghx-top-wrapper {
     padding-left: 12px;
@@ -608,7 +737,7 @@
   .ghx-top-content {
     grid-template-columns:
       minmax(125px, 0.7fr)
-      minmax(220px, 1.3fr)
+      minmax(200px, 1.15fr)
       minmax(330px, 1.5fr);
     column-gap: 10px;
   }
@@ -632,9 +761,27 @@
 
   .ghx-search-wrapper {
     width: 100%;
-    max-width: 100%;
+    max-width: 92%;
     margin-left: 0;
     margin-right: 0;
+  }
+
+  /* compact two-line button */
+  .ghx-search-row {
+    gap: 6px;
+  }
+
+  .ghx-header .ghx-multipart-btn {
+    min-height: 34px;
+    max-width: 92px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .ghx-header .ghx-multipart-btn i {
+    font-size: 11px;
   }
 
   .ghx-user-options {
@@ -702,11 +849,13 @@
   }
 }
 
+/* LAPTOPS 1251px - 1599px */
+
 @media (min-width: 1251px) and (max-width: 1599px) {
   .ghx-top-content {
     grid-template-columns:
       minmax(160px, 1fr)
-      minmax(350px, 560px)
+      minmax(350px, 620px)
       minmax(360px, 1fr);
     column-gap: 18px;
   }
@@ -716,8 +865,13 @@
   }
 
   .ghx-search-wrapper {
-    max-width: 560px;
+    max-width: 620px;
     margin: 0 auto;
+  }
+
+  .ghx-header .ghx-multipart-btn {
+    padding: 0 7px;
+    font-size: 9px;
   }
 
   .ghx-user-options {
@@ -738,7 +892,7 @@
     max-width: none;
     grid-template-columns:
       minmax(200px, 1fr)
-      minmax(400px, 600px)
+      minmax(400px, 680px)
       minmax(400px, 1fr);
     column-gap: 25px;
   }
@@ -748,8 +902,14 @@
   }
 
   .ghx-search-wrapper {
-    max-width: 600px;
+    max-width: 680px;
     margin: 0 auto;
+  }
+
+  .ghx-header .ghx-multipart-btn {
+    min-height: 35px;
+    padding: 0 8px;
+    font-size: 13px;
   }
 
   .ghx-user-options {
@@ -856,6 +1016,21 @@
 .ghx-sidebar-search .ghx-vehicle-img-btn img {
   height: 100%;
   width: auto;
+}
+
+/* MOBILE SIDEBAR: stacked search + multiple part search */
+
+.ghx-search-row--stacked {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ghx-search-row--stacked .ghx-multipart-btn {
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 /* SIDEBAR DESKTOP VISIBILITY */
@@ -1193,16 +1368,24 @@
   .ghx-sidebar-item,
   .ghx-sidebar-action,
   .ghx-hamburger,
-  .ghx-sidebar-close {
+  .ghx-sidebar-close,
+  .ghx-header .ghx-multipart-btn {
     transition: none;
   }
 }
 
+/* LAPTOP SEARCH SHIFT
+   IMPORTANT: use position/left, NOT transform.
+   A transform on this wrapper traps SearchBar's
+   position:fixed dark overlay inside this box, which
+   caused the broken dim/dark strip on laptops. */
 @media (min-width: 992px) and (max-width: 1599px) {
   .ghx-search-section {
-    transform: translateX(-20px);
+    position: relative;
+    left: -20px;
   }
 }
+
 .ghx-special-offer-item img {
   height: clamp(30px, 3vw, 46px);
   width: auto;

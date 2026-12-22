@@ -513,21 +513,21 @@ const CrossFitParts = () => {
                 </h2>
 
                 <div className="table-responsive">
-                <table className="table table-bordered" style={{ fontSize: '12px', color: '#132530', fontFamily: 'Montserrat, Arial, sans-serif', lineHeight: '1.5' }}>
-                  <tbody>
-                    <tr>
-                      <td>
-                        An OEM number is a unique code containing letters and digits. Car manufacturers use them to mark every part inside their cars. A non-original car part carrying an OEM number demonstrates that the part meets stringent car manufacturer standards and its parameters and technical specifications are identical to original equipment.
-                      </td>
-                    </tr>
+                  <table className="table table-bordered" style={{ fontSize: '12px', color: '#132530', fontFamily: 'Montserrat, Arial, sans-serif', lineHeight: '1.5' }}>
+                    <tbody>
+                      <tr>
+                        <td>
+                          An OEM number is a unique code containing letters and digits. Car manufacturers use them to mark every part inside their cars. A non-original car part carrying an OEM number demonstrates that the part meets stringent car manufacturer standards and its parameters and technical specifications are identical to original equipment.
+                        </td>
+                      </tr>
 
-                    <tr >
-                      <td className="card-body">
-                        All spare parts in the list below are equivalent to OEM number: <strong>{ART_NUMBER}</strong>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                      <tr >
+                        <td className="card-body">
+                          All spare parts in the list below are equivalent to OEM number: <strong>{ART_NUMBER}</strong>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
                 <h5 className="mt-4" style={{ color: '#132530', fontFamily: 'Montserrat, Arial, sans-serif', lineHeight: '1.4' }}>
@@ -540,13 +540,13 @@ const CrossFitParts = () => {
                   parts?.length > 0 ?
                     <div className="col-12 px-0">
                       <div className="table-responsive">
-                      <table className="table table-bordered" style={{ fontSize: '12px', color: '#132530', fontFamily: 'Montserrat, Arial, sans-serif', lineHeight: '1.5' }}>
-                        <tbody>
-                        <tr> <td>Price</td> <td>{parts && GetPriceRange()}</td> </tr>
-                        <tr> <td>OEM Brand</td> <td>{parts && GetBrandList()}</td> </tr>
-                        <tr> <td>Car Make</td> <td>{parts && GetCarMakers()}</td> </tr>
-                        </tbody>
-                      </table>
+                        <table className="table table-bordered" style={{ fontSize: '12px', color: '#132530', fontFamily: 'Montserrat, Arial, sans-serif', lineHeight: '1.5' }}>
+                          <tbody>
+                            <tr> <td>Price</td> <td>{parts && GetPriceRange()}</td> </tr>
+                            <tr> <td>OEM Brand</td> <td>{parts && GetBrandList()}</td> </tr>
+                            <tr> <td>Car Make</td> <td>{parts && GetCarMakers()}</td> </tr>
+                          </tbody>
+                        </table>
                       </div>
 
                       <div className={isSticky ? "ghx-sticky-bar" : ""} style={isSticky ? {
@@ -591,73 +591,67 @@ const CrossFitParts = () => {
                           {Array.isArray(parts) && parts.length > 0 && t('total_items', { total: parts.length })}
                         </div>
                         <div className="col-12">
-                        <div className="row pb-4">
+                          <div className="row pb-4">
 
-                          {parts && parts.length > 0 && parts.map((part, index) => {
+                            {parts && parts.length > 0 && parts.map((part, index) => {
 
-                            const OE_part_slug = slugify(`${part.ART_PRODUCT_NAME}`.toLowerCase()) +
-                              "-" +
-                              slugify(`${part.ART_SEARCH_NUMBER}`.toLowerCase())
-                              +
-                              `/${part?.stock_brand_name}`
-                              ;
+                              const OE_part_slug = slugify(`${part.ART_PRODUCT_NAME}`.toLowerCase()) +
+                                "-" +
+                                slugify(`${part.ART_SEARCH_NUMBER}`.toLowerCase())
+                                +
+                                `/${part?.stock_brand_name}`
+                                ;
 
-                            const part_slug =
-                              slugify(
-                                part?.ART_PRODUCT_NAME
-                                  ?.toString()
-                                  .trim()
-                                  .replace(/,/g, "")
-                                  .replace(/\s+/g, "-")
-                                  .toLowerCase()
-                              ) +
-                              "-" +
-                              slugify(part?.ART_SEARCH_NUMBER?.toString().toLowerCase()) +
-                              "-" +
-                              slugify(part?.ART_SUP_ID?.toString().toLowerCase());
+                              const part_slug =
+                                slugify(
+                                  part?.ART_PRODUCT_NAME
+                                    ?.toString()
+                                    .trim()
+                                    .replace(/,/g, "")
+                                    .replace(/\s+/g, "-")
+                                    .toLowerCase()
+                                ) +
+                                "-" +
+                                slugify(part?.ART_SEARCH_NUMBER?.toString().toLowerCase()) +
+                                "-" +
+                                slugify(part?.ART_SUP_ID?.toString().toLowerCase());
 
-                            const partImg = part.MEDIA_SOURCE ? part.MEDIA_SOURCE : default_image
+                              const partImg = part.MEDIA_SOURCE ? part.MEDIA_SOURCE : default_image
 
-                            return (
-                              <PartsHorizontalCard
-                                key={`r-part - id - ${part.ART_ID} -${index} `}
-                                partImg={partImg}
-                                criteria={part?.ARTICLE_CRITERIA_JSON}
-                                url={part.ART_TYPE === 'OENumber' ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
-                                id={part.ART_ID}
+                              return (
+                                <PartsHorizontalCard
+                                  key={`r-part-id-${part.ART_ID}-${index} `}
+                                  partImg={partImg}
+                                  criteria={part?.ARTICLE_CRITERIA_JSON}
+                                  url={part.ART_TYPE === 'OENumber' ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
+                                  id={part.ART_ID}
+                                  title={part.ART_PRODUCT_NAME}
+                                  number={part.ART_ARTICLE_NR}
+                                  price={business_type === 1 ? part?.VD_BG_PRICE : part.VD_BB_PRICE ?? 0}
+                                  display_price={part?.display_price}
+                                  mrp={part.VD_PRICE_MRP ?? 0}
+                                  display_price_mrp={`AED ${part.VD_PRICE_MRP ? part.VD_PRICE_MRP.toFixed(2) : 0} `}
+                                  qty={part.VD_QTY}
+                                  imgUrl={partImg}
+                                  action={true}
+                                  brand={part.stock_brand_name}
+                                  suplogo={part.SUP_LOGO_NAME}
+                                  supid={part.SUP_ID}
+                                  redLabel={3 === 3 ? `Aftermarket` : "Genuine"}
+                                  partInfo={part.ART_INFO}
+                                  pt_intl={part.PT_INTL}
+                                  art_type={part.ART_TYPE}
+                                  mfa_id={part.E_MFA_ID}
+                                  part={part}
+                                  SUP_WARRANTY={part?.SUP_WARRANTY ? part?.SUP_WARRANTY : part?.stock_warranty}
+                                  stock_delivery_days={part?.stock_delivery_days}
+                                  saveScrollPosition={saveScrollPosition}
+                                  index={index}
 
-                                title={part.ART_PRODUCT_NAME}
-                                number={part.ART_ARTICLE_NR}
-
-                                price={business_type === 1 ? part?.VD_BG_PRICE : part.VD_BB_PRICE ?? 0}
-
-                                display_price={part?.display_price}
-
-                                mrp={part.VD_PRICE_MRP ?? 0}
-                                display_price_mrp={`AED ${part.VD_PRICE_MRP ? part.VD_PRICE_MRP.toFixed(2) : 0} `}
-                                qty={part.VD_QTY}
-                                imgUrl={partImg}
-                                action={true}
-                                brand={part.stock_brand_name}
-                                suplogo={part.SUP_LOGO_NAME}
-                                supid={part.SUP_ID}
-                                redLabel={3 === 3 ? `Aftermarket` : "Genuine"}
-                                partInfo={part.ART_INFO}
-                                pt_intl={part.PT_INTL}
-                                art_type={part.ART_TYPE}
-                                mfa_id={part.E_MFA_ID}
-                                part={part}
-
-                                SUP_WARRANTY={part?.SUP_WARRANTY ? part?.SUP_WARRANTY : part?.stock_warranty}
-                                // SUP_WARRANTY={part?.SUP_WARRANTY}
-                                stock_delivery_days={part?.stock_delivery_days}
-
-                                saveScrollPosition={saveScrollPosition}
-
-                              />
-                            );
-                          })}
-                        </div>
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
 

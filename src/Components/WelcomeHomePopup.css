@@ -233,8 +233,6 @@
 .welcome-home-popup-close-btn:hover {
   background: #e53935;
   color: #ffffff;
-
-  transform: rotate(90deg) scale(1.08);
 }
 
 /* =========================================

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import Select, { components } from "react-select";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -39,6 +39,124 @@ const BannerSlider = ({
     } = useContext(ConfigContext);
 
     const isTruck = Number(vehicleType) === 1;
+    const bannerRef = useRef(null);
+    const videoRef = useRef(null);
+    const seekFrameRef = useRef(null);
+    const pendingProgressRef = useRef(null);
+
+
+    const bannerVideoSrc = isTruck ? "https://business.ghayar.com/assets/images/resize/top_car_banners.mp4" : "https://business.ghayar.com/assets/images/resize/top_banner_car_animation_V001.mp4";
+
+    const handleBannerMouseMove = (event) => {
+        if (isMobile || isModal || !bannerRef.current) return;
+
+        const rect = bannerRef.current.getBoundingClientRect();
+
+        if (!rect.width) return;
+
+        const relativeX = (event.clientX - rect.left) / rect.width;
+
+        // Only right-side vehicle section activates video
+        if (relativeX < 0.42) {
+            resetCarVideo();
+            return;
+        }
+
+        const progress = Math.max(
+            0,
+            Math.min(1, (relativeX - 0.42) / 0.58)
+        );
+
+        pendingProgressRef.current = progress;
+
+        const video = videoRef.current;
+
+        if (!video || !Number.isFinite(video.duration) || video.duration <= 0) {
+            return;
+        }
+
+        if (seekFrameRef.current !== null) {
+            cancelAnimationFrame(seekFrameRef.current);
+        }
+
+        seekFrameRef.current = requestAnimationFrame(() => {
+            const currentVideo = videoRef.current;
+
+            if (
+                !currentVideo ||
+                pendingProgressRef.current === null ||
+                !Number.isFinite(currentVideo.duration)
+            ) {
+                seekFrameRef.current = null;
+                return;
+            }
+
+            const targetTime =
+                pendingProgressRef.current *
+                Math.max(0, currentVideo.duration - 0.04);
+
+            currentVideo.pause();
+            currentVideo.currentTime = targetTime;
+
+            seekFrameRef.current = null;
+        });
+    };
+
+
+    const resetCarVideo = () => {
+        pendingProgressRef.current = null;
+
+        if (seekFrameRef.current !== null) {
+            cancelAnimationFrame(seekFrameRef.current);
+            seekFrameRef.current = null;
+        }
+
+        const video = videoRef.current;
+        if (!video) return;
+
+        video.pause();
+        if (video.readyState >= 1) {
+            video.currentTime = 0;
+        }
+    };
+
+    const handleBannerMouseLeave = () => {
+        resetCarVideo();
+    };
+
+    useEffect(() => {
+        const video = videoRef.current;
+
+        if (!video || isMobile || isModal) return undefined;
+
+        const handleLoadedMetadata = () => {
+            if (pendingProgressRef.current === null) return;
+
+            const targetTime =
+                pendingProgressRef.current *
+                Math.max(0, video.duration - 0.04);
+
+            video.currentTime = targetTime;
+            video.pause();
+        };
+
+        video.addEventListener("loadedmetadata", handleLoadedMetadata);
+
+        video.load();
+
+        return () => {
+            video.removeEventListener(
+                "loadedmetadata",
+                handleLoadedMetadata
+            );
+
+            if (seekFrameRef.current !== null) {
+                cancelAnimationFrame(seekFrameRef.current);
+                seekFrameRef.current = null;
+            }
+        };
+    }, [bannerVideoSrc, isMobile, isModal]);
+
     const currentVehicleType = Number(vehicleType);
     const dir = localStorage.getItem("dir");
     const locale = localStorage.getItem("lang");
@@ -998,16 +1116,36 @@ const BannerSlider = ({
     return (
         <div dir={dir} className="container-fluid">
             <div
+                ref={bannerRef}
                 className={
                     !isModal
                         ? `uni-car-banner ${isTruck
-                            ? "uni-car-banner-truck"
-                            : "uni-car-banner-car"
+                            ? "uni-car-banner-truck uni-car-banner-has-video"
+                            : "uni-car-banner-car uni-car-banner-has-video"
                         }`
                         : ""
                 }
+                onMouseMove={handleBannerMouseMove}
+                onMouseLeave={handleBannerMouseLeave}
             >
-                {/* {(isMobile === false || !isModal) && <HeroSection />} */}
+                {!isModal && !isMobile && (
+                    <div className="uni-car-banner-visual" aria-hidden="true">
+                        <video
+                            ref={videoRef}
+                            className="uni-car-banner-video"
+                            muted
+                            playsInline
+                            preload="auto"
+                        >
+                            <source
+                                src={bannerVideoSrc}
+                                type="video/mp4"
+                            />
+                        </video>
+                    </div>
+                )}
+
+                {/* Existing hero content remains unchanged */}
                 {!isModal && !isMobile && <HeroSection />}
 
                 {/* VEHICLE SEARCH */}

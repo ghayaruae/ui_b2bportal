@@ -14,17 +14,14 @@ const StatItem = ({ number, label }) => (
 );
 
 const HeroSection = () => {
-    const { business_id } = useContext(ConfigContext);
+    const { business_id, vehicleType } = useContext(ConfigContext);
 
     const [businessInfo, setBusinessInfo] = useState({});
     const [dashboardData, setDashboardData] = useState({});
 
     const BusinessInfo = async () => {
         try {
-            const response = await axiosGet(
-                `/Users/GetBusinessInfo`,
-                { business_id }
-            );
+            const response = await axiosGet(`/Users/GetBusinessInfo`, { business_id });
 
             if (response?.data?.success) {
                 setBusinessInfo(response?.data?.data?.[0] || {});
@@ -62,7 +59,7 @@ const HeroSection = () => {
 
     return (
         <div className="container-fluid hero-main-container">
-            <div className="hero-banner">
+            <div className={`hero-banner ${Number(vehicleType) === 1 ? "truck-banner" : "car-banner"}`}>
 
                 {/* Business Name */}
                 <div className="hero-welcome">
@@ -86,7 +83,7 @@ const HeroSection = () => {
                 </div>
 
             </div>
-        </div>
+        </div >
     );
 };
 

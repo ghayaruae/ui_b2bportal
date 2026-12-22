@@ -4386,8 +4386,8 @@ const Batteries = () => {
 
                                                 <div
                                                     className={`sticky-spacer ${isSticky
-                                                            ? "col-12 col-md-4 mb-2 mb-md-0"
-                                                            : ""
+                                                        ? "col-12 col-md-4 mb-2 mb-md-0"
+                                                        : ""
                                                         }`}
 
                                                     style={
@@ -4607,71 +4607,32 @@ const Batteries = () => {
 
                                                                 <PartsHorizontalCard
                                                                     partImg={partImg}
-
                                                                     criteria={part.ARTICLE_CRITERIA_JSON}
-
-                                                                    url={
-                                                                        part.ART_TYPE === "OENumber"
-                                                                            ? `/OE-Spare-Parts/Details/${OE_part_slug}`
-                                                                            : `/Spare-Parts/Details/${part_slug}`
-                                                                    }
-
+                                                                    url={part.ART_TYPE === "OENumber" ? `/OE-Spare-Parts/Details/${OE_part_slug}` : `/Spare-Parts/Details/${part_slug}`}
                                                                     id={part.ART_ID}
-
-                                                                    title={
-                                                                        part.PRODUCT_GROUP ??
-                                                                        part?.ART_PRODUCT_NAME
-                                                                    }
-
+                                                                    title={part.PRODUCT_GROUP ?? part?.ART_PRODUCT_NAME}
                                                                     number={part.ART_ARTICLE_NR}
-
-                                                                    price={
-                                                                        business_type === 1
-                                                                            ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2)
-                                                                            : Number(part?.VD_BB_PRICE ?? 0).toFixed(2)
-                                                                    }
-
+                                                                    price={business_type === 1 ? Number(part?.VD_BG_PRICE ?? 0).toFixed(2) : Number(part?.VD_BB_PRICE ?? 0).toFixed(2)}
                                                                     display_price={part.display_price ?? 0}
-
-                                                                    mrp={
-                                                                        `${part.VD_PRICE_MRP}` ||
-                                                                        `${part?.stock_price_mrp}` ||
-                                                                        0
-                                                                    }
-
+                                                                    mrp={`${part.VD_PRICE_MRP}` || `${part?.stock_price_mrp}` || 0}
                                                                     display_price_mrp={part.display_price_mrp ?? 0}
-
                                                                     qty={part.VD_QTY}
-
                                                                     imgUrl={partImg}
-
                                                                     action={true}
-
                                                                     brand={part.stock_brand_name}
-
                                                                     suplogo={part.SUP_LOGO_NAME}
-
                                                                     supid={part.SUP_ID}
-
                                                                     redLabel="Aftermarket"
-
                                                                     partInfo={part.ART_INFO}
-
                                                                     pt_intl={part.PT_INTL}
-
                                                                     art_type={part.ART_TYPE}
-
                                                                     mfa_id={part.E_MFA_ID}
-
                                                                     part={part}
-
                                                                     SUP_WARRANTY={part?.SUP_WARRANTY}
-
                                                                     stock_delivery_days={part?.stock_delivery_days}
-
                                                                     isBattery={true}
-
                                                                     saveScrollPosition={saveScrollPosition}
+                                                                    index={index}
                                                                 />
 
                                                             </div>
