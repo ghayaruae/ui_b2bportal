@@ -1351,10 +1351,9 @@ const PartDetails = () => {
                       </svg> IMPORTANT <br /><br />{partInfo[0].PT_NOTE}</div><br /><br /></div>}
 
                   {partInfo && <CompatibilityCars ART_ID={partInfo[0].ART_ID} invalidPartMatch={invalidPartMatch} />}
-                  {partInfo && <OESection ART_ID={partInfo[0].ART_ID} part={partInfo[0]} />}
+                  {/* {partInfo && <OESection ART_ID={partInfo[0].ART_ID} part={partInfo[0]} />} */}
 
                   {
-                    Number(business_id) === 250801 &&
                     partInfo && <OEGroupsSection
                       ART_ID={partInfo[0].ART_ID}
                       part={partInfo[0]}

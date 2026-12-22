@@ -13,8 +13,6 @@ import { default_image } from "../../../Images";
 
 const SimilarParts = ({ ART_ID, STR_ID, part }) => {
 
-    console.log("part", part)
-
     const { setIsCartDropdownOpen, apiURL, currency, vehicleType } = useContext(ConfigContext);
 
     const dir = localStorage.getItem('dir');
@@ -79,7 +77,8 @@ const SimilarParts = ({ ART_ID, STR_ID, part }) => {
 
     const GetParts = async (oe_number) => {
         try {
-            const response = await axiosGet(`/Parts/GetMergeCrossFitParts`, {
+            // const response = await axiosGet(`/Parts/GetMergeCrossFitParts`, {
+            const response = await axiosGet(`/Parts/GetOEGroupsCrossFitParts`, {
                 oe_number: oe_number,
                 art_id: ART_ID,
                 lang: "en",

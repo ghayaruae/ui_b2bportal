@@ -459,10 +459,10 @@ const ByBrands = () => {
               parts.length > 0 &&
               <div className="container-fluid">
 
-              <h4 className="mt-3" id="parts-table-top">
-                {brand_name} Part List
-                {parts.length > 0 && <small> (Total Parts: {TotalParts ? TotalParts : parts?.length})</small>}
-              </h4>
+                <h4 className="mt-3" id="parts-table-top">
+                  {brand_name} Part List
+                  {parts.length > 0 && <small> (Total Parts: {TotalParts ? TotalParts : parts?.length})</small>}
+                </h4>
               </div>
             }
 
@@ -677,9 +677,9 @@ const ByBrands = () => {
                           {(() => {
                             try {
                               const oeNumbers =
-                                typeof part.OE_NUMBERS_CROSS === "string"
-                                  ? JSON.parse(part.OE_NUMBERS_CROSS || "[]")
-                                  : part.OE_NUMBERS_CROSS || [];
+                                typeof part.OE_NUMBERS === "string"
+                                  ? JSON.parse(part.OE_NUMBERS || "[]")
+                                  : part.OE_NUMBERS || [];
 
                               const seen = new Set();
                               const uniqueOEs = [];
@@ -804,7 +804,7 @@ const ByBrands = () => {
                             </button>
                           </div>
                         </td>
-                        
+
                         <td style={{ verticalAlign: 'middle' }}>
                           <div onClick={() => {
                             if (isFavorite) {

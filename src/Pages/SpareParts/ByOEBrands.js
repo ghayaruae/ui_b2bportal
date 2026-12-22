@@ -592,9 +592,9 @@ const ByOEBrands = () => {
                                                     {(() => {
                                                         // const oeNumbers = part.OEM_NUMBERS || [];
                                                         const oeNumbers =
-                                                            typeof part.OE_NUMBERS_CROSS === "string"
-                                                                ? JSON.parse(part.OE_NUMBERS_CROSS || "[]")
-                                                                : part.OE_NUMBERS_CROSS || [];
+                                                            typeof part.OE_NUMBERS === "string"
+                                                                ? JSON.parse(part.OE_NUMBERS || "[]")
+                                                                : part.OE_NUMBERS || [];
 
                                                         const seen = new Set();
                                                         const uniqueOEs = [];

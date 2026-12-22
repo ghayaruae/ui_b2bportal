@@ -30,21 +30,6 @@ const OEGroupsSection = ({ ART_ID, part }) => {
                 group_id: part?.ART_OE_GROUP_ID
             });
 
-            // if (data?.success) {
-            //     const uniqueParts = Array.from(
-            //         new Map(
-            //             (data.data || []).map(item => [
-            //                 `${item.ARL_SEARCH_NUMBER?.trim().toUpperCase()}_${item.ART_SUP_BRAND?.trim().toUpperCase()}`,
-            //                 item
-            //             ])
-            //         ).values()
-            //     );
-
-            //     setCrosses(uniqueParts);
-            // } else {
-            //     setCrosses([]);
-            // }
-
             if (data?.success) {
                 const uniqueParts = Array.from(
                     new Map(
@@ -83,7 +68,7 @@ const OEGroupsSection = ({ ART_ID, part }) => {
             {
                 crosses?.length > 0 &&
                 <div className="pb-5 mt-5" dir={dir} style={{ textAlign: dir === 'rtl' ? 'right' : 'left' }}>
-                    <h4>TEST OE Number</h4>
+                    <h4>OE Number</h4>
                     <div className="row">
                         {
                             crosses && (showAll ? crosses : crosses.slice(0, 12)).map((cross, index) => {

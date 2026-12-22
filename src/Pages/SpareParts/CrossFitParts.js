@@ -84,7 +84,8 @@ const CrossFitParts = () => {
 
       setLoading(true);
 
-      const response = await axiosGet(`/Parts/GetMergeCrossFitParts`,
+      // const response = await axiosGet(`/Parts/GetMergeCrossFitParts`,
+      const response = await axiosGet(`/Parts/GetOEGroupsCrossFitParts`,
         {
           business_id,
           oe_number: ART_NUMBER,
@@ -120,7 +121,8 @@ const CrossFitParts = () => {
 
   const LoadMoreParts = async () => {
     try {
-      const response = await axiosGet(`Parts/GetMergeCrossFitParts`,
+      // const response = await axiosGet(`Parts/GetMergeCrossFitParts`,
+      const response = await axiosGet(`Parts/GetOEGroupsCrossFitParts`,
         {
           oe_number: ART_NUMBER,
           lang: locale,

@@ -1015,8 +1015,8 @@ const OEPartDetails = () => {
 
 
                       {partInfo && <CompatibilityCars ART_ID={partInfo?.ART_ID} invalidPartMatch={invalidPartMatch} />}
-                      {partInfo && <OESimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
-                      {Number(business_id) === 250801 && partInfo && <OEGroupsSection ART_ID={partInfo?.ART_ID} part={partInfo} />}
+                      {/* {partInfo && <OESimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />} */}
+                      {partInfo && <OEGroupsSection ART_ID={partInfo?.ART_ID} part={partInfo} />}
                       {partInfo && <SimilarParts ART_ID={partInfo?.ART_ID} part={partInfo} />}
 
 

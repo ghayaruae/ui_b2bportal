@@ -371,11 +371,11 @@ const PartsHorizontalCard = ({
   let oeData = [];
 
   try {
-    oeData = part?.OE_CROSS_NUMBERS
-      ? JSON.parse(part.OE_CROSS_NUMBERS)
+    oeData = part?.OE_NUMBERS
+      ? JSON.parse(part.OE_NUMBERS)
       : [];
   } catch (error) {
-    console.error("Invalid OE_CROSS_NUMBERS:", part?.OE_CROSS_NUMBERS);
+    console.error("Invalid OE_NUMBERS:", part?.OE_NUMBERS);
   }
 
   const SimilarParts = async () => {
@@ -588,7 +588,7 @@ const PartsHorizontalCard = ({
             }
           </p>
 
-          {part?.OE_CROSS_NUMBERS && (
+          {/* {part?.OE_NUMBERS && (
             <div className="mt-0 mb-3" style={{ width: "100%" }}>
               <div
                 className="d-flex align-items-center text-primary cursor-pointer"
@@ -632,7 +632,7 @@ const PartsHorizontalCard = ({
                   <tbody>
                     {(() => {
                       try {
-                        const oemData = JSON.parse(part.OE_CROSS_NUMBERS);
+                        const oemData = JSON.parse(part.OE_NUMBERS);
                         return oemData.map((item, index) => (
                           <tr key={index}>
                             <td
@@ -650,6 +650,95 @@ const PartsHorizontalCard = ({
                         ));
                       } catch (error) {
                         console.error("Failed to parse OE_NUMBERS_CROSS:", error);
+                        return null;
+                      }
+                    })()}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )} */}
+
+          {part?.OE_NUMBERS && (
+            <div className="mt-0 mb-3" style={{ width: "100%" }}>
+              <div
+                className="d-flex align-items-center text-primary cursor-pointer"
+                style={{ gap: "5px" }}
+                onClick={(e) => {
+                  const target = e.currentTarget;
+                  const content = target.nextElementSibling;
+
+                  content.classList.toggle("d-none");
+
+                  const isVisible = !content.classList.contains("d-none");
+
+                  target.querySelector("i").className =
+                    `product-description__item-title fas ${isVisible ? "fa-minus-circle" : "fa-plus-circle"
+                    }`;
+                }}
+              >
+                <i
+                  style={{ fontSize: "18px" }}
+                  className="product-description__item-title fas fa-plus-circle"
+                ></i>
+
+                <span
+                  className="product-description__item-title"
+                  style={{ cursor: "pointer" }}
+                >
+                  {t("show_oem_numbers")}
+                </span>
+              </div>
+
+              <div
+                className="d-none"
+                style={{
+                  maxHeight: "80px",
+                  overflowY: "auto",
+                  padding: "5px",
+                  marginTop: "5px",
+                  width: "100%",
+                }}
+              >
+                <table style={{ width: "100%" }}>
+                  <tbody>
+                    {(() => {
+                      try {
+                        const oemData = JSON.parse(part.OE_NUMBERS);
+
+                        const uniqueOEMData = Array.from(
+                          new Map(
+                            oemData.map((item) => {
+                              const brand = (item.ARL_BRA_BRAND || "")
+                                .trim()
+                                .toUpperCase();
+
+                              const partNumber = (item.ARL_DISPLAY_NR || "")
+                                .trim()
+                                .toUpperCase();
+
+                              return [`${brand}_${partNumber}`, item];
+                            })
+                          ).values()
+                        );
+
+                        return uniqueOEMData.map((item, index) => (
+                          <tr key={index}>
+                            <td
+                              style={{
+                                paddingTop: "3px",
+                                borderTop: "1px solid #f1f2f4",
+                                paddingBottom: "3px",
+                              }}
+                            >
+                              <span className="product-description__item-value">
+                                {item.ARL_BRA_BRAND} - {item.ARL_DISPLAY_NR}
+                              </span>
+                            </td>
+                          </tr>
+                        ));
+                      } catch (error) {
+                        console.error("Failed to parse OE_NUMBERS:", error);
                         return null;
                       }
                     })()}
