@@ -1114,7 +1114,7 @@ const BannerSlider = ({
     // =========================================
 
     return (
-        <div dir={dir} className="container-fluid">
+        <div dir={dir} className="">
             <div
                 ref={bannerRef}
                 className={
