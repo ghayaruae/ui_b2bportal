@@ -45,7 +45,7 @@ const BannerSlider = ({
     const pendingProgressRef = useRef(null);
 
 
-    const bannerVideoSrc = isTruck ? "https://business.ghayar.com/assets/images/resize/text_truck_banner.mp4" : "https://business.ghayar.com/assets/images/resize/https://business.ghayar.com/assets/images/resize/best_car.mp4.mp4";
+    const bannerVideoSrc = isTruck ? "https://business.ghayar.com/assets/images/resize/top_car_banners.mp4" : "https://business.ghayar.com/assets/images/resize/top_banner_car_animation_V001.mp4";
 
     const handleBannerMouseMove = (event) => {
         if (isMobile || isModal || !bannerRef.current) return;
